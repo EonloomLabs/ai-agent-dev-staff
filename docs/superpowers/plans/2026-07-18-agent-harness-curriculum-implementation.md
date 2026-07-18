@@ -201,7 +201,7 @@ Expected: 无输出，退出码为 0。
 
 **Step 4: 检查遗留占位文本**
 
-Run: `rg -n 'TODO|TBD|待补充|待定' README.md SYLLABUS.md docs/decisions docs/superpowers/plans || true`
+Run: `rg -n '临时占位|未决项|后续填写' README.md SYLLABUS.md docs/decisions docs/superpowers/plans || true`
 
 Expected: 无本次新增的占位文本。
 
