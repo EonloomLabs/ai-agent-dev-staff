@@ -1,0 +1,120 @@
+# AI Agent 工程师学习打卡表 · 进阶版（Senior / Staff）
+
+> 配套 [`COURSE-ADVANCED.md`](./COURSE-ADVANCED.md) 使用。前置要求：完成基础版主线（见 [`SYLLABUS-BASIC.md`](./SYLLABUS-BASIC.md)）。  
+> 目标不变：在 Agent 开发工程师就业目标之上，建立 Senior / Staff 级差异化竞争力。
+
+## 进度总览
+
+- [ ] **A1** Pi Harness 源码精读与最小 Coding Agent（总课表第 5 周）
+- [ ] **A1+** Skills / Extensions 与 pi-adapter Session 映射（第 6 周进阶档）
+- [ ] **A2** LangChain 生态与 Framework Adapter（第 12 周，建议 2–3 天）
+- [ ] **A3** Runtime 平台化全集与 framework exit drill（第 17 周全集）
+- [ ] **A4** Multi-Agent 设计（第 21 周）
+- [ ] **A5** A2A、远程 Agent 与平台互操作（第 22 周）
+- [ ] **附录 B** 各周进阶档验收回填
+- [ ] **附录 C** 贯穿对照实验与实验方法
+- [ ] **F 轨道** 模型基础 F1–F6（选修）
+- [ ] **E 模块** E1–E4（选修）
+
+---
+
+## A1 · Pi Harness 架构与最小 Coding Agent
+- [ ] 源码：阅读 Pi `packages/ai`、`packages/agent`、`packages/coding-agent` 的入口、状态和失败路径
+- [ ] 代码：`pi-adapter` + 受控 read / search / edit / bash Coding Agent
+- [ ] 测试：Native / Pi 共用 Tool、Policy、Dataset 与事件快照；注入模型 / 工具 / 取消 / 越权失败
+- [ ] 文档：Pi 包边界、Event Mapping、权限边界与 Native 对照报告
+- [ ] 验收：同一 Agent Definition 可经 Native / Pi 运行；Workspace 与 Secret 攻击测试通过
+
+## A1+ · Skills、Extensions 与 pi-adapter Session 映射
+- [ ] 代码：Skill Registry + Extension Runtime + Pi headless RPC / JSON Demo
+- [ ] 安全：Skill / Extension 版本、来源、信任等级、权限与 Secret 隔离
+- [ ] 验收：未信任 Skill / Extension 无写权限；Extension 故障不破坏 Session Event Log
+
+## A2 · LangChain 生态与 Framework Adapter
+- [ ] 代码：`langchain-adapter`，映射 Model / Message / Tool / Retriever / Runnable / Callback 到统一契约
+- [ ] 测试：Native / LangChain 共用 Tool Runtime、Dataset、Eval Gate 与事件快照；升级兼容测试
+- [ ] 文档：生态价值、类型反腐层、退出成本与“何时直接用原生 SDK”报告
+- [ ] 回填：第 8–9 周 Retriever / RAG 三方 Adapter Contract Test
+- [ ] 验收：同一 Definition 双 Runtime 运行；核心 packages 不导入 LangChain 类型
+
+## A3 · Runtime 平台化全集
+- [ ] 代码：Pi / LangChain Runtime Adapter 补齐五类 + Control / Data Plane + Capability Matrix
+- [ ] 测试：capability / version negotiation + feature flag / fallback + framework exit drill
+- [ ] 验收：五种 Runtime 可选；Adapter 能力不足显式失败；关闭任一 Adapter 后 Definition / Dataset / Trace / UI 不迁移
+
+## A4 · Multi-Agent 设计
+- [ ] 代码：日本电商运营多 Agent（Supervisor + 4 子 Agent），任选 LangGraph 或 Mastra 实现（另一框架交设计评估，可选双实现）
+- [ ] 文档：Multi-Agent Cost / Quality 对比
+- [ ] 测试：Context / Tool / Memory / Credential 隔离 + budget propagation + partial failure / bulkhead
+- [ ] 验收：父子 Run 可追踪；递归委派受限；失败不耗尽全局预算；有量化收益否则回退单 Agent
+
+## A5 · A2A、远程 Agent 与平台互操作
+- [ ] 代码：发布远程研究 Agent，被 Mastra 与 LangGraph Agent 调用
+- [ ] 测试：Task lifecycle / cancel / reconnect / duplicate callback / version mismatch / forged Agent Card
+- [ ] 验收：内部工具不暴露；能力发现可信；远程 Task 幂等可恢复；Artifact 含来源并关联本地 Trace / Budget
+
+## 附录 B · 各周进阶档验收回填
+- [ ] 第 2 周：双 Provider Contract Test + 事件快照 + 配对基准报告
+- [ ] 第 3 周：网络隔离 / 进程树清理 / Tool Description 投毒测试
+- [ ] 第 4 周：Hook 顺序 / 取消传播契约测试；Validator 全路径可回放
+- [ ] 第 8–9 周：Retriever / RAG 三方 Adapter 对照（随 A2 与第 15 周回填）
+- [ ] 第 13 周：四方配对 + Framework Decision Matrix
+- [ ] 第 18 周：Pi / LangChain Trace Adapter，五类 Runtime 映射统一 OTel
+- [ ] 第 19 周：框架配对 + 消融 + Prompt 扰动 + effect size / 置信区间
+- [ ] 第 20 周：供应链签名 / SBOM / DNS rebinding / break-glass
+- [ ] 第 24 周：Adapter 关闭演练 + 四框架选型与退出策略报告
+
+## 附录 C · 对照实验
+- [ ] 实验 1（必做）：Native / Pi / LangChain / Mastra 四方 Tool Calling Agent 配对
+- [ ] 实验 2 或 3（二选一）：LangGraph vs Mastra Workflow 恢复语义 / 统一事件流全链路验收
+- [ ] 报告：实现复杂度、类型安全、恢复语义、事件完整性、延迟、成本、可观测性、退出成本
+
+## F 轨道（选修）
+
+### F1 数学与机器学习最小基础（可选）
+- [ ] 笔记：线代 / 概率 / 梯度下降 / 过拟合 / 评估指标
+- [ ] 实验：逻辑回归完成一次“训练—评估—调参”闭环
+
+### F2 深度学习与 Transformer 机制
+- [ ] 笔记：注意力（Q/K/V）、多头、位置编码、tokenization、KV Cache
+- [ ] 实验：从零实现极简注意力 / 单层 Transformer
+
+### F3 语言模型、主流架构与推理行为
+- [ ] 笔记：base / instruct / reasoning、采样参数、幻觉来源、context rot
+- [ ] 实验：三类模型 + 不同采样参数对比报告
+
+### F4 微调与参数高效方法（PEFT）
+- [ ] 实验：LoRA / QLoRA 微调小模型 + vLLM 部署 + 前后指标与成本对比
+
+### F5 对齐与偏好优化（RLHF / DPO）
+- [ ] 实验：DPO 偏好对齐 + “Prompt / 规则能否达成同样目标”的边界结论
+
+### F6 多模态基础
+- [ ] 实验：文搜图 / 图生文最小闭环，封装为 Agent 可调用工具
+
+## E 模块（选修）
+
+### E1 模型定制与微调服务
+- [ ] F4 LoRA 模型注册为 Provider；大模型 vs 微调小模型三方对比；走同一 Eval Gate
+
+### E2 推理模型、模型路由与成本 / 延迟优化
+- [ ] Model Router + 语义缓存；路由前后成本 / 延迟 / 质量对比；可配置 / 可回退
+
+### E3 多模态 Agent 与 VLM
+- [ ] 商品图片规格抽取（VLM）+ 文搜图检索 + 图文生成（仅草稿 + 审批）
+
+### E4 结构化数据 Agent（Text-to-SQL）
+- [ ] 三阶段 NL2SQL + Schema 剪枝 + 只读 / 行列级权限；50–100 条评测集（含拒答）
+
+---
+
+## 进阶作品集打卡
+
+- [ ] Native / Pi Coding Agent + Session Tree + Compaction 保真报告
+- [ ] Native / Pi / LangChain / Mastra 四方 Tool Agent 配对实验报告
+- [ ] LangGraph / Mastra Workflow 恢复、故障与退出报告
+- [ ] Tool / Sandbox / Skill / Extension / MCP 供应链安全文档
+- [ ] Eval 方法报告（配对 / 消融 / Prompt 敏感性 / 置信区间）
+- [ ] Multi-Agent Cost / Quality 对比
+- [ ] 文章《Harness-first：从 Pi 内核到 Mastra Agent OS》
+- [ ] （选修）LoRA 微调决策报告 / 模型路由实测报告 / Text-to-SQL Eval 报告
