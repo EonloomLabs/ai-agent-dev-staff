@@ -5,9 +5,16 @@
 课程分为两册，可独立交付与购买：
 
 | 册 | 定位 | 课程文件 | 打卡表 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **基础版** | 就业上岗：约 19 周，完成可演示、可部署的 Agent OS 与求职作品集 | [COURSE-BASIC.md](./COURSE-BASIC.md) | [SYLLABUS-BASIC.md](./SYLLABUS-BASIC.md) |
 | **进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A，附选修 F / E 轨道 | [COURSE-ADVANCED.md](./COURSE-ADVANCED.md) | [SYLLABUS-ADVANCED.md](./SYLLABUS-ADVANCED.md) |
+
+以下两份为独立产品，服务不同目标与读者，不属于上述就业主线，也没有对应打卡表：
+
+| 产品 | 定位 | 文件 |
+| --- | --- | --- |
+| **引流版** | 起号获客：AI/Agent 科普长文 + 短内容脚本库，面向零基础大众 | [COURSE-HOOK.md](./COURSE-HOOK.md) |
+| **超级普通版** | 非程序员岗位（产品/运营/设计/财务等）AI 实战手册，只讲会用不讲原理 | [COURSE-GENERAL.md](./COURSE-GENERAL.md) |
 
 ## 主线架构
 
@@ -18,7 +25,7 @@
 ## 24 周总课表归属
 
 | 周次 | 内容 | 归属 |
-|---|---|---|
+| --- | --- | --- |
 | 1–4 | 工程基线、Model Gateway、Tool / Sandbox Runtime、Native Harness | 基础版 |
 | 5 | Pi Harness 源码精读与最小 Coding Agent | 进阶版 A1 |
 | 6 | Session / Compaction / Prompt Registry（Skills / Extensions → 进阶版 A1+） | 基础版 |
@@ -43,3 +50,34 @@
 ## 设计决策
 
 - [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md)
+
+## 仓库结构（Monorepo）
+
+本仓库以 pnpm workspaces + Turborepo 管理：
+
+```text
+apps/
+  docs/                     # Fumadocs + Next.js 文档站，四条课程线的导航与概览页
+packages/
+  contracts/                # 框架无关核心类型：AgentDefinition/ModelRequest.../AgentEvent/SessionEvent/PolicyDecision/EvalCase（ADR-001 稳定内核）
+  tool-runtime/              # 第3周：Tool Registry、Permission Gate、Sandbox 超时执行
+  harness-native/            # 第4周：Native Agent Loop（observe-think-act）参考实现
+  harness-pi/                # 第5-6周：Pi（@earendil-works/pi-agent-core）事件适配器
+  rag-kit/                   # 第7-9周：内存向量库与余弦相似度检索
+  adapter-langgraph/         # 第10-11周：LangGraph.js StateGraph 适配
+  adapter-langchain/         # 第12周：LangChain.js 工具/消息 Anti-Corruption Layer
+  adapter-mastra/            # 第13-15周：Mastra Agent OS 主实现适配
+  eval-kit/                  # 第18-19周：统一 EvalCase/EvalResult 对照实验工具
+```
+
+技术栈：TS-only（全仓 TypeScript），pnpm workspaces + Turborepo。语言与 LangGraph/LangChain 用 JS 版本、Mastra 用 `@mastra/core`（不是 CLI 包 `mastra`）、Pi 用 `@earendil-works/pi-ai` / `@earendil-works/pi-agent-core`（注意：npm 上无 scope 的 `pi-ai` / `pi-agent-core` 是无关的占位包，不要误装）。每个包都已验证 `pnpm typecheck` / `pnpm test` 通过，`adapter-*` 与 `harness-pi` 都在跑真实的 LangGraph / LangChain / Mastra / Pi 依赖，只是还不需要真实模型 API Key（工具执行走 `@agent-os/tool-runtime`，模型调用点留给对应周次的课程练习去接真实 Provider）。
+
+```bash
+pnpm install
+pnpm docs:dev      # 启动文档站开发服务器
+pnpm docs:build    # 构建文档站
+pnpm build         # 通过 turbo 跑全仓 build（含所有 packages 的 typecheck）
+pnpm test          # 跑全仓测试
+```
+
+文档站目前只是 infra 骨架：每条课程线一个概览页，正文仍以根目录 `COURSE-*.md` / `SYLLABUS-*.md` 为唯一权威版本；是否将完整内容迁移进文档站、按周拆分为 MDX，是后续独立决定的事。

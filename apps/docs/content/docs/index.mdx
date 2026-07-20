@@ -1,0 +1,24 @@
+---
+title: 总览
+description: 四条课程产品线导航
+---
+
+本仓库目前有四份独立课程产品，服务不同目标读者：
+
+<Cards>
+  <Card title="基础版" description="就业上岗：约 19 周，交付可演示、可部署的 Agent OS" href="/docs/basic" />
+  <Card title="进阶版" description="Senior / Staff 竞争力：Pi 源码、多框架配对、平台化、Multi-Agent、A2A" href="/docs/advanced" />
+  <Card title="引流版" description="起号获客：AI/Agent 科普长文 + 短内容脚本库" href="/docs/hook" />
+  <Card title="超级普通版" description="非程序员岗位 AI 实战手册，只讲会用不讲原理" href="/docs/general" />
+</Cards>
+
+## 当前状态
+
+这个文档站目前是 **infra 骨架**：每条课程线只有一个概览页，正文内容仍以仓库根目录的 `COURSE-*.md` / `SYLLABUS-*.md` 为唯一权威版本。是否要把完整内容迁移进这里（拆成分周 MDX 页面）、还是保持根目录 Markdown 为准、这里只做发布渲染，是后续需要单独决定的事，不在这次 infra 搭建范围内。
+
+## 本地开发
+
+```bash
+pnpm install
+pnpm docs:dev
+```
