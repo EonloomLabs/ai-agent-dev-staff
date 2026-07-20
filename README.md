@@ -9,12 +9,12 @@
 | **基础版** | 就业上岗：约 19 周，完成可演示、可部署的 Agent OS 与求职作品集 | [COURSE-BASIC.md](./COURSE-BASIC.md) | [SYLLABUS-BASIC.md](./SYLLABUS-BASIC.md) |
 | **进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A，附选修 F / E 轨道 | [COURSE-ADVANCED.md](./COURSE-ADVANCED.md) | [SYLLABUS-ADVANCED.md](./SYLLABUS-ADVANCED.md) |
 
-以下两份为独立产品，服务不同目标与读者，不属于上述就业主线，也没有对应打卡表：
+以下两份为独立产品，服务不同目标与读者，不属于上述就业主线，也没有对应打卡表。根目录的 `COURSE-HOOK.md` / `COURSE-GENERAL.md` 是**内部制作手稿**（写作/起号素材，不部署），对外发布的完整版本在文档站 `/docs/hook`、`/docs/general`，与基础版/进阶版同级展示：
 
-| 产品 | 定位 | 文件 |
-| --- | --- | --- |
-| **引流版** | 起号获客：AI/Agent 科普长文 + 短内容脚本库，面向零基础大众 | [COURSE-HOOK.md](./COURSE-HOOK.md) |
-| **超级普通版** | 非程序员岗位（产品/运营/设计/财务等）AI 实战手册，只讲会用不讲原理 | [COURSE-GENERAL.md](./COURSE-GENERAL.md) |
+| 产品 | 定位 | 内部手稿（不部署） | 对外页面 |
+| --- | --- | --- | --- |
+| **小白科普版** | 写给完全不懂技术的人，10 分钟看懂 AI 和 AI Agent | [COURSE-HOOK.md](./COURSE-HOOK.md) | `/docs/hook` |
+| **超级普通版** | 非程序员岗位（产品/运营/设计/财务等）AI 实战手册，只讲会用不讲原理 | [COURSE-GENERAL.md](./COURSE-GENERAL.md) | `/docs/general` |
 
 ## 主线架构
 
@@ -80,4 +80,4 @@ pnpm build         # 通过 turbo 跑全仓 build（含所有 packages 的 typec
 pnpm test          # 跑全仓测试
 ```
 
-文档站目前只是 infra 骨架：每条课程线一个概览页，正文仍以根目录 `COURSE-*.md` / `SYLLABUS-*.md` 为唯一权威版本；是否将完整内容迁移进文档站、按周拆分为 MDX，是后续独立决定的事。
+文档站四个页面（`/docs/basic`、`/docs/advanced`、`/docs/general`、`/docs/hook`）同级展示。基础版/进阶版页面目前是课表摘要，正文仍以根目录 `COURSE-BASIC.md` / `COURSE-ADVANCED.md` 为唯一权威版本；超级普通版/小白科普版页面是完整对外内容，不含"内部手稿"标注，也不引用 `/docs/manuscripts` 或"成品区"概念——根目录同名 `.md` 文件是内部编辑手稿，只保留在项目目录中，不会被这个文档站部署出去。
