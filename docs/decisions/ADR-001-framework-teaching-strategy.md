@@ -2,11 +2,24 @@
 
 ## Status
 
-Accepted
+Amended（见下方 2026-07-21 Amendment，原决策的稳定内核与 Pi/Mastra/LangChain 教学边界保持 Accepted）
 
 ## Date
 
-2026-07-18
+2026-07-18（Amendment：2026-07-21）
+
+## Amendment（2026-07-21）：LangGraph 与 AG-UI 深度实现整体迁移进阶版
+
+触发条件对应 Review Triggers 中的“每个课程大版本发布前”一条：基础版需要从约 19 周压缩到约 10 周精简主线，以缩短求职上岗周期。压缩后基础版只保留找工作面试高频考察的最小必要能力，原属于基础版的以下内容整体迁移进阶版，不再回填基础版：
+
+- **LangGraph（原总课表第 10–11 周）**：状态图、Checkpoint、Interrupt、HITL、Replay、time travel、Subgraph 全部内容整体移入进阶版新模块 A3，基础版不再教授 LangGraph，主线不再要求学习者掌握第二个编排框架。
+- **AG-UI 自定义前端（原总课表第 23 周）**：整体移入进阶版新模块 A8，基础版毕业项目改用简化 API / CLI 演示替代自定义流式前端。
+- **Session / Compaction 深度实现**（JSONL 树、branch / fork / replay、压缩保真度测试）：基础版第 6 周只保留精简版（Context Assembly + 基本 Session Log），深度实现并入进阶版 A2（原 A1+）。
+- **Eval 四层方法论与统计显著性全集**、**Security 完整攻击测试集与供应链治理**：基础版第 18–20 周只保留基本追踪、自动化回归测试与基本权限沙箱，方法论全集保留在进阶版附录 B / C（该部分本就以进阶版为主，此次进一步收窄基础版范围）。
+
+进阶版模块字母因插入 LangGraph（A3）与 AG-UI（A8）整体重新编号：A1 Pi（不变）、A2 Session/Compaction/Skills/Extensions 深度实现（原 A1+）、A3 LangGraph（新增）、A4 LangChain（原 A2）、A5 Runtime 平台化全集（原 A3）、A6 Multi-Agent（原 A4）、A7 A2A（原 A5）、A8 AG-UI 深度版（新增）。
+
+本次修订不改变“稳定内核”“Pi 双核心”“Mastra 主实现框架”“LangChain 生态适配专项”的原始决策，只收窄基础版覆盖范围、加深进阶版覆盖范围，详见 [README 24 周总课表归属](../../README.md#24-周总课表归属内容基准不代表基础版实际学习周期) 与 [基础版精简学习节奏](../../README.md#基础版精简学习节奏约-10-周)。
 
 ## Context
 
@@ -66,9 +79,9 @@ Mastra 占三周主线，重点讲授：
 
 Durable Agents、Goals、Signals、Agent Controller 等 Beta 或快速演进能力只用于对照实验和趋势观察，不成为毕业项目的不可替换前提。
 
-### LangGraph：持久状态编排专项
+### LangGraph：持久状态编排专项（进阶版 A3，2026-07-21 起不再是基础版内容）
 
-LangGraph 占两周主线，重点讲授 StateGraph、条件与循环、Checkpoint、Interrupt、Human-in-the-loop、Replay、time travel、Subgraph、幂等副作用和错误恢复。不重复讲授通用 Model、Tool、Retriever 入门。
+LangGraph 占两周，重点讲授 StateGraph、条件与循环、Checkpoint、Interrupt、Human-in-the-loop、Replay、time travel、Subgraph、幂等副作用和错误恢复。不重复讲授通用 Model、Tool、Retriever 入门。基础版毕业不要求掌握 LangGraph，只需理解“显式状态图编排”这一类问题的存在，具体实现留给进阶版。
 
 ### LangChain：生态适配专项
 
@@ -81,13 +94,13 @@ LangChain 占一周主线，重点讲授 Chat Model、Message、Structured Outpu
 ```text
 原生模型协议
 → Native Agent Harness
-→ Pi Harness 与 Context / Session / Extension
+→ Pi Harness 与 Context / Session / Extension（进阶版）
 → RAG
-→ LangGraph 持久状态专项
-→ LangChain 生态 Adapter
-→ Mastra Agent OS
-→ Runtime / Observability / Eval / Security
-→ Multi-Agent / A2A / AG-UI
+→ LangGraph 持久状态专项（进阶版，2026-07-21 起不含基础版）
+→ LangChain 生态 Adapter（进阶版）
+→ Mastra Agent OS（基础版主线）
+→ Runtime / Observability / Eval / Security（基础版精简 + 进阶版全集）
+→ Multi-Agent / A2A / AG-UI（进阶版）
 → Production
 ```
 

@@ -1,39 +1,31 @@
 ---
 title: 基础版
-description: 就业上岗，约 19 周，交付可演示、可部署的 Agent OS
+description: 就业上岗，约 10 周精简主线，交付可演示、可部署的 Agent OS
 ---
 
 > 北极星准则：帮助学习者找到并胜任一份 AI Agent 开发工程师的工作。
 
-主线架构：原生模型协议 → Native Agent Harness → Session / RAG → LangGraph 专项 → Mastra Agent OS → Production。
+主线架构：原生模型协议 → Native Agent Harness → RAG → Mastra Agent OS → Production。
 
-毕业项目是 **Agent OS（Agent Platform）**，基础版交付可上线的基础形态（Native / LangGraph / Mastra 三 Runtime）。
+毕业项目是 **Agent OS（Agent Platform）**，基础版交付可上线的精简形态（Native / Mastra 双 Runtime）。
 
-## 课表
+> **2026-07-21 修订**：基础版从约 19 周压缩为约 10 周精简主线。LangGraph、AG-UI 自定义前端整体迁移[进阶版](/docs/advanced)；Session/Compaction、RAG 评测、Eval、Security 只保留精简版，深度全集在进阶版。
 
-第 5、12、21、22 周属于[进阶版](/docs/advanced)内容，基础版学习者可跳过。
+## 课表（约 10 周）
 
 | 周次 | 主题 | 核心产出 |
-|---|---|---|
+| --- | --- | --- |
 | 1 | AI Agent 工程基线 | Monorepo、CI、ADR、统一事件词典 |
 | 2 | 原生模型 API 与 Model Gateway | 多 Provider、流式取消、成本追踪 |
 | 3 | Tool Runtime、Sandbox 与 Permission | Tool Registry、Executor、Permission Gate |
 | 4 | Native Agent Harness 与事件协议 | Agent Loop、Budget/Stop/Validator、事件快照 |
-| 6 | Context、Session、Compaction 与 Prompt Registry | JSONL SessionStore、Compaction、Prompt 版本管理 |
-| 7 | RAG 数据管道 | Upload→Index 全链路、Chunk 溯源 |
-| 8 | 检索系统 | Dense/BM25/Metadata 融合 + Reranker |
-| 9 | RAG 生成、引用与评测 | Context Packing、引用绑定、无答案检测 |
-| 10 | LangGraph 状态图 | 商品上架 Workflow、条件/并行节点 |
-| 11 | LangGraph 持久化与 HITL | Checkpointer、审批中心 |
-| 13 | Mastra Agent、Tool 与 Workspace | mastra-adapter、商品运营 Agent |
-| 14 | Mastra Workflow、Durable 与异步能力 | Suspend/Resume、故障注入 |
-| 15 | Mastra Memory、RAG、MCP 与生产服务 | 三层 Memory、MCP Server、Mastra Server |
-| 16 | 事件驱动异步 Agent | BullMQ Job Center、steering/follow-up |
-| 17 | Agent Runtime 平台化（最小实现） | Agent Registry、三类 Runtime Adapter |
-| 18 | Tracing 与 Observability | OTel、Trace Explorer |
-| 19 | Eval Center（核心档） | 四层 Eval、CI 门禁 |
-| 20 | Agent Security（核心档） | Policy Center、攻击测试集 |
-| 23 | AG-UI、流式协议与产品体验 | ag-ui-adapter、Session Tree UI |
-| 24 | 部署、压测、故障演练与毕业答辩 | 生产部署、压测报告、技术答辩 |
+| 5 | Session/Context 精简版 + RAG 数据管道 | 基本 Session Log、Upload→Index 全链路、Chunk 溯源 |
+| 6 | 检索系统 + RAG 生成与引用（评测精简版） | Dense/BM25/Metadata 融合 + Reranker、Context Packing、引用绑定 |
+| 7 | Mastra Agent/Tool/Workspace + Workflow/Durable | mastra-adapter、商品运营 Agent、Suspend/Resume |
+| 8 | Mastra Memory/RAG/MCP/Server + 事件驱动异步 Agent | 三层 Memory、MCP Server、BullMQ Job Center |
+| 9 | Runtime 平台化最小实现 + 可观测性/Eval/Security 基线 | Agent Registry（Native/Mastra 双 Adapter）、OTel、基本回归测试、Policy Center 基础版 |
+| 10 | 部署、压测、故障演练与毕业答辩 | 生产部署、压测报告、简化 API/CLI Demo、技术答辩 |
+
+对应原 24 周总课表编号：第 5、10–12、17（全集）、18–20（全集）、21–23 周为[进阶版](/docs/advanced)内容，基础版不再教授或只保留精简版。
 
 完整正文维护在仓库根目录的 `COURSE-BASIC.md`（配套打卡表 `SYLLABUS-BASIC.md`），本页课表摘自打卡表，尚未拆分为逐周 MDX 页面。

@@ -1,22 +1,26 @@
 # AI Agent 工程师课程 · 进阶版（Senior / Staff 竞争力）
 
-> **前置要求：完成基础版（COURSE-BASIC.md）主线，Agent OS 基础形态可运行、可观测、可评测。**
+> **前置要求：完成基础版（COURSE-BASIC.md）主线（约 10 周精简版），Agent OS 精简形态可运行、可观测、可评测。**
 >
 > **课程总目标不变：帮助学习者拿到并胜任一份 AI Agent 开发工程师的工作；进阶版负责在候选人中建立 Senior / Staff 级差异化竞争力。**
 >
-> **建议周期：主线深化约 5 周（对应总课表第 5、12、17 全集、21、22 周）+ 各周进阶档验收回填 + 选修轨道（F1–F6、E1–E4）**
+> **建议周期：主线深化约 7 周（对应总课表第 5、6 进阶档、10–11、12、17 全集、21、22、23 周）+ 各周进阶档验收回填 + 选修轨道（F1–F6、E1–E4）**
+>
+> **2026-07-21 修订**：基础版从约 19 周压缩为约 10 周精简主线后，LangGraph（原总课表第 10–11 周）与 AG-UI 自定义前端（原第 23 周）整体迁移进阶版；Session / Compaction 深度实现、Eval 方法论全集、Security 完整攻击测试集也只在进阶版覆盖。模块字母因此重新编号，详见 [ADR-001 Amendment](docs/decisions/ADR-001-framework-teaching-strategy.md)。
 
 ## 进阶版结构
 
 | 模块 | 对应总课表 | 内容 |
 |---|---|---|
 | A1 | 第 5 周 | Pi Harness 源码精读与最小 Coding Agent |
-| A1+ | 第 6 周进阶档 | Skills / Extensions Registry 与 pi-adapter Session 映射 |
-| A2 | 第 12 周 | LangChain 生态与 Framework Adapter（建议压缩为 2–3 天） |
-| A3 | 第 17 周全集 | 五类 Runtime Adapter、Control / Data Plane、framework exit drill |
-| A4 | 第 21 周 | Multi-Agent 设计 |
-| A5 | 第 22 周 | A2A、远程 Agent 与平台互操作 |
-| 附录 B | 各周 | 进阶档验收清单汇总（回填） |
+| A2 | 第 6 周进阶档 | Session / Compaction 深度实现 + Skills / Extensions Registry 与 pi-adapter Session 映射 |
+| A3 | 第 10–11 周 | LangGraph 状态图、持久化与 HITL（原基础版内容整体迁移） |
+| A4 | 第 12 周 | LangChain 生态与 Framework Adapter（建议压缩为 2–3 天） |
+| A5 | 第 17 周全集 | 五类 Runtime Adapter、Control / Data Plane、framework exit drill |
+| A6 | 第 21 周 | Multi-Agent 设计 |
+| A7 | 第 22 周 | A2A、远程 Agent 与平台互操作 |
+| A8 | 第 23 周 | AG-UI、流式协议与产品体验深度版（原基础版内容整体迁移） |
+| 附录 B | 各周 | 进阶档验收清单汇总（回填，含 Eval 方法论全集、Security 完整攻击测试集） |
 | 附录 C | — | 三组贯穿式对照实验与实验方法全集 |
 | 第四部分 | 选修 | 模型与训练基础轨道 F1–F6 |
 | 第五部分 | 选修 | 扩展模块 E1–E4（微调服务、模型路由、多模态、Text-to-SQL） |
@@ -34,7 +38,7 @@
 
 精读一个最小 Agent Harness 参考实现的包边界与源码（默认 Pi），并构建可控的 Coding Agent。
 
-> **本周属于进阶版。** 参考实现默认使用 Pi；若 Pi 停止维护或大幅重构，可替换为 Claude Agent SDK、OpenAI Agents SDK 或 OpenCode 等最小 Harness 级实现做同等源码分析，学习目标与验收不变。基础版学习者可跳过本周，直接进入第 6 周的 Native 实现。
+> **本周属于进阶版。** 参考实现默认使用 Pi；若 Pi 停止维护或大幅重构，可替换为 Claude Agent SDK、OpenAI Agents SDK 或 OpenCode 等最小 Harness 级实现做同等源码分析，学习目标与验收不变。基础版学习者不学本周，直接从第 6 周（基础版新编号第 5 周）的 Native 实现开始。
 
 #### 课程内容
 
@@ -56,7 +60,7 @@
 完成以下任务：
 
 - 阅读 Pi `packages/ai`、`packages/agent` 与 `packages/coding-agent` 的关键入口；
-- 用 Pi Agent Core 接入第 2–3 周的 Model Gateway 与 Tool Runtime；
+- 用 Pi Agent Core 接入基础版第 2–3 周的 Model Gateway 与 Tool Runtime；
 - 实现一个只允许在测试 Workspace 内 read / search / edit / bash 的最小 Coding Agent；
 - 编写 `pi-adapter`，把 Pi 事件转换为统一 `AgentEvent`；
 - 注入模型失败、工具失败、取消和越权写入，验证失败路径。
@@ -83,9 +87,44 @@
 
 ---
 
-## 模块 A1+（总课表第 6 周进阶档）：Skills、Extensions 与 pi-adapter Session 映射
+## 模块 A2（总课表第 6 周进阶档）：Session / Compaction 深度实现 + Skills、Extensions 与 pi-adapter Session 映射
 
-在基础版第 6 周 Native Session / Compaction / Prompt Registry 之上补齐：
+> 基础版第 5 周（新编号）只教精简版 `ContextEngine`（budget / transform）+ 基本 JSONL Session Log，不要求 branch / fork / replay 或压缩保真度测试。本模块是进阶版与基础版的核心分水岭之一，补齐完整的 Session 深度实现，再叠加 Skills / Extensions。
+
+### Session / Compaction 深度实现
+
+#### 学习目标
+
+把基础版的基本 Session Log 升级为可分支、可压缩、可回放的完整会话系统。
+
+#### 课程内容
+
+1. Session JSONL Event Log 的 append-only 设计
+2. 树形历史、branch、fork、resume 与 replay
+3. 自动 Compaction 与 Branch Summarization
+4. 压缩前后事实、指令、开放任务与来源保真
+5. Context Rot、Lost-in-the-middle 与敏感性测试
+6. Session 数据保留、删除和租户隔离
+7. Prompt Registry、版本、变量、依赖和回滚（若基础版未覆盖，在此补齐）
+
+#### 实施任务
+
+实现 `SessionStore`：append-only JSONL、branch、fork、replay，事件哈希可校验；补齐 `PromptRegistry`（版本、变量 Schema、依赖、发布和回滚）。
+
+#### Agent OS 里程碑
+
+Web Console 可浏览 Session Tree、对比分支、查看 compaction 摘要并发布 Prompt 版本。
+
+#### 验收标准
+
+- Session 可 branch / fork / resume / replay，事件哈希可校验
+- Compaction 后关键事实、约束、来源和未完成任务保真率达到门禁
+- 建立 50 条商品抽取测试集与 30 条 Compaction 保真测试集
+- Prompt 发布前必须通过测试，运行记录包含 Prompt Version，可回滚上一版本
+
+### Skills、Extensions 与 pi-adapter Session 映射
+
+在上述 Session / Compaction 深度实现之上补齐：
 
 - `SkillRegistry`：metadata 预览、按需正文加载、版本和信任等级；
 - `ExtensionRuntime`：生命周期 Hook、动态工具、超时和隔离；
@@ -99,7 +138,112 @@
 
 ---
 
-## 模块 A2（总课表第 12 周）
+## 模块 A3（总课表第 10–11 周）：LangGraph 状态图、持久化与 HITL
+
+> 原总课表第 10–11 周内容，2026-07-21 起整体迁移进阶版，基础版不再教授。学习目标与验收标准与修订前完全一致，只是不再属于基础版毕业要求。
+
+### 第 10 周：LangGraph 状态图
+
+#### 学习目标
+
+掌握确定性 Workflow 和显式状态管理。
+
+#### 课程内容
+
+1. State
+2. Reducer
+3. Node
+4. Edge
+5. Conditional Edge
+6. Parallel Branch
+7. Loop
+8. Subgraph
+9. Input / Output Schema
+10. Error Node
+11. Retry Node
+12. Interrupt
+13. Stream
+14. Graph Visualization
+
+#### 实施任务
+
+实现日本电商商品上架 Workflow：
+
+```text
+抓取商品
+→ 结构化
+→ 市场分析
+→ 竞品检索
+→ 利润计算
+→ 定价建议
+→ 日语内容
+→ 合规检查
+→ 人工审批
+→ 创建上架草稿
+```
+
+#### Agent OS 里程碑
+
+完成 `langgraph-adapter`。
+
+#### 验收标准
+
+- 每个节点有强类型输入输出
+- 节点可独立测试
+- 支持条件分支和并行
+- 中间状态可查看
+- 失败节点可单独重试
+
+### 第 11 周：LangGraph 持久化与 HITL
+
+#### 学习目标
+
+让 Workflow 可跨进程、跨重启运行。
+
+#### 课程内容
+
+1. Checkpointer
+2. Thread
+3. Checkpoint
+4. Resume
+5. Interrupt
+6. Approval
+7. Rejection
+8. Compensation
+9. Time Travel
+10. Replay
+11. Idempotency
+12. Durable Execution
+13. Timeout
+14. Dead Letter
+15. Side-effect Node 的幂等与两阶段提交
+16. Checkpoint Schema Migration
+17. Replay / fork 与统一 Session Event 的映射
+
+#### 实施任务
+
+- 高风险工具前暂停
+- Web Console 审批
+- 审批后从原节点恢复
+- 服务重启后继续执行
+- 支持拒绝和修改后重试
+
+#### Agent OS 里程碑
+
+完成 Approval Center。
+
+#### 验收标准
+
+- 审批请求有超时时间
+- 审批人和操作人可审计
+- 服务重启不丢任务
+- 重放不会产生重复副作用
+- Checkpoint 升级、损坏和并发恢复有故障注入测试
+- LangGraph 事件可转换为统一 `AgentEvent` 与 OTel Span
+
+---
+
+## 模块 A4（总课表第 12 周）
 
 ### 第 12 周：LangChain 生态与 Framework Adapter
 
@@ -107,7 +251,7 @@
 
 掌握 LangChain 最有价值的组件生态，并用反腐层接入而不污染平台核心类型。
 
-> **本周属于进阶版。** 建议把 LangChain Adapter 压缩为 2–3 天完成，剩余时间补做第 6 周延后的 Skills / Extensions（进阶档）。基础版学习者可跳过本周，第 8–9 周对应的 LangChain 回填验收一并跳过。
+> **本周属于进阶版。** 建议把 LangChain Adapter 压缩为 2–3 天完成，剩余时间补做模块 A2 延后的 Skills / Extensions。
 
 #### 课程内容
 
@@ -131,7 +275,7 @@
 实现 `langchain-adapter`：
 
 - 把统一 `ModelRequest`、`ToolContract`、`RetrieverContract` 转换为 LangChain 类型；
-- 使用 Runnable 组合商品研究流程，但复用第 3 周 Tool Runtime；
+- 使用 Runnable 组合商品研究流程，但复用基础版第 3 周 Tool Runtime；
 - 将 Callback / Stream Event 转换为统一 `AgentEvent`；
 - 运行 Native 与 LangChain 配对基准，并执行升级兼容测试。
 
@@ -158,11 +302,11 @@
 
 ---
 
-## 模块 A3（总课表第 17 周全集）：Runtime 平台化与 framework exit drill
+## 模块 A5（总课表第 17 周全集）：Runtime 平台化与 framework exit drill
 
-基础版已完成 Agent Registry / Run API 的最小实现（Native / LangGraph / Mastra 三种 Runtime）。进阶版补齐：
+基础版已完成 Agent Registry / Run API 的最小实现（Native / Mastra 两种 Runtime）。进阶版补齐：
 
-1. Pi 与 LangChain Runtime Adapter，形成五类 Adapter 全集
+1. Pi、LangGraph、LangChain Runtime Adapter，形成五类 Adapter 全集
 2. Control Plane 与 Data Plane 分离
 3. Adapter Capability Matrix 与版本协商
 4. Tenant Quota、Concurrency、Rate Limit 与 Fairness 的平台化策略
@@ -177,7 +321,7 @@
 
 ---
 
-## 阶段 9：Multi-Agent 与分布式 Agent（进阶版）
+## 模块 A6（总课表第 21 周）：Multi-Agent 设计
 
 ### 第 21 周：Multi-Agent 设计
 
@@ -236,6 +380,8 @@
 
 ---
 
+## 模块 A7（总课表第 22 周）：A2A、远程 Agent 与平台互操作
+
 ### 第 22 周：A2A、远程 Agent 与平台互操作
 
 #### 学习目标
@@ -288,6 +434,74 @@
 
 ---
 
+## 模块 A8（总课表第 23 周）：AG-UI、流式协议与产品体验深度版
+
+> 原总课表第 23 周内容，2026-07-21 起整体迁移进阶版；基础版毕业项目改用简化 API / CLI 演示替代（展示 steering / follow-up / cancel / approval 基本流程，不要求自定义流式前端）。学习目标与验收标准与修订前完全一致。
+
+### 第 23 周：AG-UI、流式协议与产品体验
+
+#### 学习目标
+
+把统一 Runtime Event 通过 AG-UI Adapter 转换成可恢复、可 steering、可人工协作的产品体验。
+
+> **为什么选 AG-UI**：它是目前最框架中立的 Agent 前端事件协议，与课程统一 `AgentEvent` 的映射成本最低；Vercel AI SDK UI 生态更大，但与其模型抽象耦合更深。若团队已在 AI SDK 技术栈上，可用 AI SDK UI 替代实现本周任务，事件映射、恢复与 steering 语义要求不变。
+
+#### 课程内容
+
+1. AG-UI Event 与 Agent / Client State
+2. Snapshot、Delta 与 Patch
+3. Text / Thinking / Tool / State 事件
+4. Activity、Artifact、Citation 与 Custom Event
+5. SSE、WebSocket 与 transport 取舍
+6. Runtime Event → AG-UI Adapter
+7. Native / Pi / LangGraph / Mastra Event 归一化
+8. steering、follow-up 与 interrupt
+9. Approval、Human-in-the-loop 与 editable state
+10. reconnect、resume、event cursor 与去重
+11. optimistic UI、backpressure 与 slow consumer
+12. Conversation / Run / Session Tree UI
+13. Error Recovery、Partial Result 与 Offline State
+14. Accessibility、Sensitive Data 与前端权限边界
+
+#### 实施任务
+
+实现统一事件协议：
+
+```ts
+type AgentEvent =
+  | { type: 'run.started'; runId: string }
+  | { type: 'text.delta'; text: string }
+  | { type: 'tool.started'; tool: string; input: unknown }
+  | { type: 'tool.completed'; tool: string; output: unknown }
+  | { type: 'workflow.step'; step: string; status: string }
+  | { type: 'approval.required'; approvalId: string }
+  | { type: 'artifact.created'; artifact: Artifact }
+  | { type: 'citation'; citation: Citation }
+  | { type: 'run.completed'; result: unknown }
+  | { type: 'run.failed'; error: PublicError }
+```
+
+实现 `ag-ui-adapter`，将统一 `AgentEvent` 映射为 AG-UI snapshot / delta 事件；前端通过 cursor 恢复流，能在运行中发送 steering、排队 follow-up、完成审批，并浏览 Session branch / replay。自定义事件必须命名空间化和版本化。
+
+#### Agent OS 里程碑
+
+完成用户可用的 Web Console。
+
+#### 验收标准
+
+- 页面刷新后可恢复 Run
+- 工具调用可折叠查看
+- 审批可在 UI 完成
+- 文档引用可打开
+- 长任务可离开后返回查看
+- snapshot + delta 可在断线、重复包和乱序包后重建一致状态
+- steering、follow-up、cancel 与 approval 的语义在所有已注册 Runtime 中一致
+- 页面不直接依赖 Pi、LangGraph 或 Mastra 私有事件
+- 慢客户端不会阻塞 Runtime，敏感 Tool 输入默认不发送到浏览器
+- 通过键盘可完成运行、检查、审批和恢复流程
+
+---
+
 # 第二部分：附录 B——各周进阶档验收清单（回填）
 
 以下条目按总课表周次回填到基础版已有的模块上；完成后基础版的对应能力升级为生产级。
@@ -310,9 +524,9 @@
 
 **第 6 周（Session / Skills / Extensions）**
 
-- 见模块 A1+
+- 见模块 A2
 
-**第 8–9 周（RAG，随模块 A2 与总课表第 15 周回填）**
+**第 8–9 周（RAG，随模块 A4 与总课表第 15 周回填）**
 
 - Native、LangChain、Mastra Retriever Adapter 通过同一 Contract Test
 - 同一 Dataset 可比较 Native、LangChain 与 Mastra RAG 适配层
@@ -324,25 +538,28 @@
 
 **第 17 周（平台化）**
 
-- 见模块 A3
+- 见模块 A5
 
 **第 18 周（Tracing）**
 
-- 补齐 Pi / LangChain Trace Adapter，五类 Runtime 事件映射统一 OTel Semantic Convention
+- 补齐 Pi / LangGraph / LangChain Trace Adapter，五类 Runtime 事件映射统一 OTel Semantic Convention
 
-**第 19 周（Eval）**
+**第 19 周（Eval，方法论全集——基础版只做基本确定性 + 语义回归，不含以下内容）**
 
 - Framework 可对比，所有框架对照使用同一输入、工具桩、随机种子策略与版本锁
-- 结论包含 effect size 与置信区间；样本不足时明确标注不确定性
-- 任一框架、Memory、RAG 或 Multi-Agent 能力可通过 feature flag 做消融
+- 配对样本 + Bootstrap 置信区间，报告 effect size，不只报告平均分
+- 至少一次框架消融、一次 Tool / Memory 消融、一次 Prompt 扰动实验
+- LLM Judge 有校准集与一致性监控；注意 Multiple Comparison 风险
 - Prompt 轻微改写和外部环境扰动不会造成未解释的质量断崖
 
-**第 20 周（Security）**
+**第 20 周（Security，完整攻击测试集——基础版只做基本权限沙箱与输入校验，不含以下内容）**
 
 - Skill / Extension 供应链：manifest、hash、签名校验与版本固定；未签名扩展不加载
 - Dependency / Model / Prompt Provenance 与 SBOM
 - Sandbox Escape、符号链接、DNS rebinding 与 egress 绕过攻击测试被阻断
 - 审批疲劳、双人复核与 break-glass 流程
+- Confused Deputy、Capability Token 与最小授权
+- Credential Broker、短期凭据与 egress policy
 
 **第 24 周（毕业）**
 
@@ -361,12 +578,18 @@
 
 对照报告至少量化：实现复杂度、类型安全、恢复语义、事件完整性、延迟、成本、可观测性与退出成本。所有框架能力必须能通过 feature flag 关闭，以 Native Harness 作为消融基线。
 
-实验方法要求（对应总课表第 19 周进阶档）：
+实验方法要求（Eval 方法论全集，对应总课表第 19 周进阶档——基础版第 6 周（新编号）只做基本固定测试集回归，不含以下方法论）：
 
+- 确定性评测（JSON Schema、字段完整性、Tool 参数、权限、SQL 安全、引用格式）
+- 语义评测（Relevance、Completeness、Groundedness、Style、Compliance）
+- Agent 轨迹评测（Tool 选择、Tool 顺序、重复调用、步骤数、是否完成任务）
+- 业务评测（人工修改率、审批通过率、Listing 发布成功率、平均任务成本、平均完成时间）
 - 配对样本 + Bootstrap 置信区间，报告 effect size，不只报告平均分
 - 至少一次框架消融、一次 Tool / Memory 消融、一次 Prompt 扰动实验
 - LLM Judge 有校准集与一致性监控；注意 Multiple Comparison 风险
 - 所有对照使用同一输入、工具桩、随机种子策略与版本锁
+- Simulation、User Model 与 Environment Stub（模拟真实使用场景）
+- Evaluator Agreement、Bias 与 Drift 监控
 
 ---
 
@@ -377,7 +600,7 @@
 
 Senior / Staff 级别的架构决策，很多都建立在“知道模型内部大致如何工作”之上：为什么长上下文会“中间遗忘”、为什么同一 Prompt 换模型行为差异巨大、为什么某任务微调一个小模型比堆大模型更划算、为什么推理模型更慢更贵但更准。**这条轨道的目标是决策级 + 轻量动手级，不是从零训练大模型。** 语言以 Python 为主（模型侧生态在 Python），与主线的 TypeScript 平台通过服务接口对接。
 
-> 完成本轨道后，主线第 2 周“原生模型 API”会从“会调 API”升级为“理解自己在调什么”。已具备扎实 ML/DL 背景者可跳过 F1–F2，直接从 F3 开始。
+> 完成本轨道后，基础版第 2 周“原生模型 API”会从“会调 API”升级为“理解自己在调什么”。已具备扎实 ML/DL 背景者可跳过 F1–F2，直接从 F3 开始。
 
 ## 前置轨道产物总纲
 
@@ -418,7 +641,7 @@ Senior / Staff 级别的架构决策，很多都建立在“知道模型内部�
 - **目的**：理解对齐三阶段与偏好优化，能判断何时需要对齐。
 - **关键主题**：强化学习基础（MDP、策略梯度、Actor-Critic，了解即可）；RLHF 三阶段（SFT → 奖励模型 → PPO）；DPO / GRPO 与“无需奖励模型”的偏好优化；KL 惩罚 / GAE / PPO-Clip 等稳定性技巧的作用；对齐与安全 / 合规 / 风格控制的关系。
 - **产物**：用 DPO（或最小 PPO）在一个小模型上做一次偏好对齐实验（如“稳定输出正向 / 合规文案”），并说明“同样目标用 Prompt / 规则能否达成、边界在哪”。
-- **对 Agent 的意义**：为主线第 20 周 Security 与业务风格 / 合规控制提供“模型层手段”的判断力。
+- **对 Agent 的意义**：为进阶版 Security（模块 A8 附录 B 第 20 周）与业务风格 / 合规控制提供“模型层手段”的判断力。
 
 ### F6：多模态基础
 
@@ -616,6 +839,19 @@ Senior / Staff 级别的架构决策，很多都建立在“知道模型内部�
 - OpenAI Agents SDK：https://developers.openai.com/api/docs/guides/agents
 - OpenCode：https://github.com/sst/opencode
 
+## LangChain / LangGraph（进阶版模块 A3 / A4）
+
+- LangChain 文档：https://docs.langchain.com
+- LangGraph JS：https://docs.langchain.com/oss/javascript/langgraph/overview
+- Workflow 与 Agent：https://docs.langchain.com/oss/python/langgraph/workflows-agents
+- Persistence：https://docs.langchain.com/oss/python/langgraph/persistence
+- Interrupts：https://docs.langchain.com/oss/python/langgraph/interrupts
+- Agentic RAG：https://docs.langchain.com/oss/python/langgraph/agentic-rag
+
+## AG-UI（进阶版模块 A8）
+
+- AG-UI 文档：https://docs.ag-ui.com/
+
 ## A2A
 
 - A2A 协议规范（早期演进中，按当期版本复核）：https://a2a-protocol.org/latest/
@@ -632,4 +868,3 @@ Senior / Staff 级别的架构决策，很多都建立在“知道模型内部�
 - Diffusers（文生图 / ControlNet / LoRA）：https://huggingface.co/docs/diffusers
 
 ---
-

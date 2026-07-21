@@ -1,23 +1,27 @@
 ---
 title: 进阶版
-description: Senior / Staff 竞争力，Pi 源码、多框架配对、平台化、Multi-Agent、A2A
+description: Senior / Staff 竞争力，Pi 源码、LangGraph、多框架配对、平台化、Multi-Agent、A2A、AG-UI 深度版
 ---
 
-> 前置要求：完成基础版主线，Agent OS 基础形态可运行、可观测、可评测。
+> 前置要求：完成基础版主线（约 10 周精简版），Agent OS 精简形态可运行、可观测、可评测。
 
 进阶版负责在候选人中建立 Senior / Staff 级差异化竞争力，模块对应总课表：
+
+> **2026-07-21 修订**：LangGraph（新增 A3）与 AG-UI 深度版（新增 A8）从基础版整体迁移进阶版，模块字母因此重新编号，详见 [ADR-001 Amendment](https://github.com/chuhemiao/ai-agent-dev-staff/blob/main/docs/decisions/ADR-001-framework-teaching-strategy.md)。
 
 ## 主线模块
 
 | 模块 | 对应总课表 | 内容 |
 | --- | --- | --- |
 | A1 | 第 5 周 | Pi Harness 源码精读与最小 Coding Agent |
-| A1+ | 第 6 周进阶档 | Skills / Extensions Registry 与 pi-adapter Session 映射 |
-| A2 | 第 12 周 | LangChain 生态与 Framework Adapter |
-| A3 | 第 17 周全集 | 五类 Runtime Adapter、Control / Data Plane、framework exit drill |
-| A4 | 第 21 周 | Multi-Agent 设计 |
-| A5 | 第 22 周 | A2A、远程 Agent 与平台互操作 |
-| 附录 B | 各周 | 进阶档验收清单回填 |
+| A2 | 第 6 周进阶档 | Session / Compaction 深度实现（JSONL 树、branch/fork/replay、压缩保真度）+ Skills / Extensions Registry |
+| A3 | 第 10–11 周 | LangGraph 状态图、Checkpoint 与 HITL（原基础版内容整体迁移） |
+| A4 | 第 12 周 | LangChain 生态与 Framework Adapter |
+| A5 | 第 17 周全集 | 五类 Runtime Adapter、Control / Data Plane、framework exit drill |
+| A6 | 第 21 周 | Multi-Agent 设计 |
+| A7 | 第 22 周 | A2A、远程 Agent 与平台互操作 |
+| A8 | 第 23 周 | AG-UI、流式协议与产品体验深度版（原基础版内容整体迁移） |
+| 附录 B | 各周 | 进阶档验收清单回填（含 Eval 方法论全集、Security 完整攻击测试集） |
 | 附录 C | — | 贯穿式对照实验与实验方法全集 |
 
 ## 选修：模型与训练基础轨道（F1–F6）

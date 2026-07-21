@@ -2,23 +2,31 @@
 
 > **课程总目标：帮助学习者拿到并胜任一份 AI Agent 开发工程师的工作。基础版解决“够格上岗”；进阶版（另册《COURSE-ADVANCED.md》）解决 Senior / Staff 竞争力。**
 >
-> **主线架构：原生模型协议 → Native Agent Harness → Session / RAG → LangGraph 专项 → Mastra Agent OS → Production**
+> **主线架构：原生模型协议 → Native Agent Harness → RAG → Mastra Agent OS → Production**
 >
-> **毕业项目：Agent OS（Agent Platform）**  
-> **建议周期：约 19 周（沿用 24 周总课表编号；第 5、12、21、22 周为进阶版模块，本册只保留占位说明）**  
-> **学习强度：每周 15–20 小时，只需满足各周核心档验收**  
+> **毕业项目：Agent OS（Agent Platform）**
+> **建议周期：约 10 周精简主线（原沿用 24 周总课表编号；2026-07-21 起压缩为独立 10 周编号，括号内标注对应原周次）**
+> **学习强度：每周 15–20 小时，只需满足各周核心档验收**
 > **适用人群：具备全栈、Node.js / TypeScript、后端或 AI 应用开发经验的工程师**
+
+> **2026-07-21 精简修订说明**
+>
+> 为了让学习者更快达到上岗标准，基础版从约 19 周压缩为约 10 周：
+>
+> 1. **LangGraph（原第 10–11 周）与 AG-UI 自定义前端（原第 23 周）整体迁移进阶版**——基础版不再要求掌握第二个编排框架或自定义流式前端，毕业 Demo 改用简化 API / CLI 演示。
+> 2. **Session/Compaction、RAG 评测、Eval、Security 只保留精简版**——深度实现（JSONL 树、branch/fork/replay、压缩保真度、四层评测方法论、完整攻击测试集）全部移入进阶版，基础版只要求“够用、可验证”的最小实现。
+> 3. **相邻周次合并**，减少上下文切换成本。
+>
+> 详细决策见 [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md) 的 Amendment。
 
 > **2026 Harness-first 强化说明**
 >
-> 本次修订保持 24 周与 Senior / Staff 定位，将课程核心从“依次学习框架 API”调整为“先掌握稳定 Agent Harness，再用框架完成专项和产品化”：
+> 本次修订将课程核心从“依次学习框架 API”调整为“先掌握稳定 Agent Harness，再用框架完成专项和产品化”：
 >
-> 1. **Pi 是 Harness 教材与参考实现**：主讲 Agent Loop、事件、Context、Session Tree、Compaction、Skills、Extensions 与 headless 协议。
-> 2. **Mastra 是 Agent OS 主实现框架**：主讲 Agent、Tool、Workflow、Memory、Workspace、异步任务、Server、Eval 与 Observability。
-> 3. **LangGraph 与 LangChain 专项化**：前者深挖持久状态图和人工中断，后者聚焦生态 Adapter，避免重复讲四套 Agent API。
-> 4. **模型层继续作为前置轨道**：保留 Transformer、PEFT、对齐、多模态和推理成本，服务于 Agent 架构决策。
->
-> 详细决策见 [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md)。
+> 1. **Pi 是 Harness 教材与参考实现**：主讲 Agent Loop、事件、Context、Session Tree、Compaction、Skills、Extensions 与 headless 协议（进阶版）。
+> 2. **Mastra 是 Agent OS 主实现框架**：主讲 Agent、Tool、Workflow、Memory、Workspace、异步任务、Server、Eval 与 Observability（基础版主线）。
+> 3. **LangGraph 与 LangChain 专项化，均为进阶版内容**：前者深挖持久状态图和人工中断，后者聚焦生态 Adapter，避免重复讲多套 Agent API。
+> 4. **模型层继续作为前置轨道**：保留 Transformer、PEFT、对齐、多模态和推理成本，服务于 Agent 架构决策（进阶版选修）。
 
 ---
 
@@ -32,22 +40,22 @@
 
 1. 不依赖框架实现模型调用、结构化输出、工具调用和 Agent Loop。
 2. 能够判断一个业务问题应使用普通程序、Workflow、单 Agent 还是 Multi-Agent。
-3. 能够借鉴 Pi 设计 Agent Harness、统一事件协议、Context Engine、Session、Compaction、Skill 与 Extension Runtime。
-4. 能够使用 LangGraph 构建持久状态图，使用 LangChain Adapter 接入生态组件，并能解释何时不应使用它们。
+3. 能够设计统一事件协议、Context Engine、基本 Session 管理机制（深度 Session Tree / Compaction 保真属于进阶版）。
+4. 能够理解何时需要 LangGraph 这类显式状态图框架、何时用 LangChain 接入生态组件（具体实现属于进阶版，基础版只需理解决策边界）。
 5. 能够使用 Mastra 构建 TypeScript 原生的 Agent、Workflow、Memory、Workspace、RAG、MCP、Eval 与生产服务。
-6. 能够设计 Agent Runtime、Tool Runtime、Sandbox Runtime、Memory Service、Workflow Engine、RAG Service、MCP Hub 和 Eval Center。
+6. 能够设计 Agent Runtime、Tool Runtime、Sandbox Runtime、Memory Service、Workflow Engine、RAG Service、MCP Hub 和基本 Eval 能力。
 7. 能够控制 Agent 的成本、权限、步骤、延迟和副作用。
-8. 能够建立统一 Dataset、框架对照实验、自动评测、线上监控和质量回归机制。
+8. 能够建立统一 Dataset、基本自动评测、线上监控和质量回归机制（完整框架配对实验与统计方法论属于进阶版）。
 9. 能够把 Agent 能力嵌入真实业务，而不是只做聊天页面。
-10. 能够做架构权衡、技术选型、标准制定和跨团队平台建设，达到 Senior / Staff 级别要求。
-11. **能够理解 Transformer、注意力、上下文窗口、tokenization、采样参数与推理（reasoning）模型的工作机制，并据此做出模型选型、上下文工程与失败归因决策。**
-12. **能够判断一个能力应通过 Prompt、RAG、工具、参数高效微调（LoRA / QLoRA）还是更换模型来获得，并能动手用 LoRA 微调小模型完成分类 / 抽取 / 风格化等任务。**
-13. **能够理解对齐（SFT → RM → PPO / DPO）的原理与适用边界，判断何时需要对齐、何时用 Prompt / 规则即可。**
-14. **能够处理多模态输入（VLM 图文理解）、把文生图 / 图文生成作为工具接入 Agent，并构建多模态检索。**
-15. **能够在模型层做成本与延迟优化：模型路由（小模型分流）、量化部署、Prompt / 语义缓存、推理模型的按需使用。**
-16. **能够构建企业最高频的结构化数据 Agent（Text-to-SQL / 问数），并处理其 Schema 剪枝、混合召回与安全约束。**
+10. 能够做基础架构权衡与技术选型，为进阶版的 Senior / Staff 级平台建设打基础。
+11. **（进阶版）能够理解 Transformer、注意力、上下文窗口、tokenization、采样参数与推理（reasoning）模型的工作机制，并据此做出模型选型、上下文工程与失败归因决策。**
+12. **（进阶版）能够判断一个能力应通过 Prompt、RAG、工具、参数高效微调（LoRA / QLoRA）还是更换模型来获得，并能动手用 LoRA 微调小模型完成分类 / 抽取 / 风格化等任务。**
+13. **（进阶版）能够理解对齐（SFT → RM → PPO / DPO）的原理与适用边界，判断何时需要对齐、何时用 Prompt / 规则即可。**
+14. **（进阶版）能够处理多模态输入（VLM 图文理解）、把文生图 / 图文生成作为工具接入 Agent，并构建多模态检索。**
+15. **（进阶版）能够在模型层做成本与延迟优化：模型路由（小模型分流）、量化部署、Prompt / 语义缓存、推理模型的按需使用。**
+16. **（进阶版）能够构建企业最高频的结构化数据 Agent（Text-to-SQL / 问数），并处理其 Schema 剪枝、混合召回与安全约束。**
 
-> 第 11–16 条为模型层能力，对应进阶版的 F 轨道与 E 模块（选修）；基础版毕业以第 1–10 条为准。
+> 第 11–16 条为模型层能力，对应进阶版的 F 轨道与 E 模块（选修）；基础版毕业以第 1–10 条为准，且第 3、4、8 条只要求精简版实现，深度实现在进阶版补齐。
 
 ---
 
@@ -55,15 +63,15 @@
 
 本课程分为两册，目标一致：**找到一份 AI Agent 开发工程师的工作**。
 
-- **基础版（本册，约 19 周）**：就业核心。Model Gateway、Tool / Sandbox Runtime、Native Agent Harness、Session / Compaction、RAG、LangGraph 可恢复 Workflow、Mastra Agent OS、异步 Agent、观测 / 评测 / 安全基线、AG-UI 与生产部署，毕业交付一个可演示、可部署的 Agent OS 与求职作品集。
-- **进阶版（另册《COURSE-ADVANCED.md》）**：Senior / Staff 竞争力。Pi Harness 源码精读、LangChain 生态 Adapter、Runtime 平台化全集与 framework exit drill、Multi-Agent、A2A 互操作、各周进阶档验收、多框架配对实验方法，以及选修的模型基础轨道 F1–F6 与扩展模块 E1–E4。
+- **基础版（本册，约 10 周精简主线）**：就业核心。Model Gateway、Tool / Sandbox Runtime、Native Agent Harness、Session / Context 精简版、RAG、Mastra Agent OS、异步 Agent、观测 / 评测 / 安全基线（精简版）与生产部署，毕业交付一个可演示、可部署的 Agent OS 与求职作品集。
+- **进阶版（另册《COURSE-ADVANCED.md》）**：Senior / Staff 竞争力。Pi Harness 源码精读、Session/Compaction 深度实现、LangGraph 状态图与持久化、LangChain 生态 Adapter、Runtime 平台化全集与 framework exit drill、Multi-Agent、A2A 互操作、AG-UI 深度版、各周进阶档验收、多框架配对实验方法，以及选修的模型基础轨道 F1–F6 与扩展模块 E1–E4。
 
 本册使用规则：
 
-1. 周次编号沿用 24 周总课表；第 5、12、21、22 周为进阶版模块，本册只保留占位说明，可跳过或用作缓冲消化时间。
+1. 周次编号是压缩后的独立编号（第 1–10 周），括号内标注对应原 24 周总课表编号，方便和进阶版、README 对照。
 2. 各周验收只需完成**核心档**；标注“进阶版”的条目在进阶版完成。
 3. 框架对照只保留一组：Native Harness 与 Mastra 运行同一个 Tool Calling Agent。
-4. Runtime Adapter、Trace Adapter 只需 Native、LangGraph、Mastra 三种。
+4. Runtime Adapter、Trace Adapter 只需 Native、Mastra 两种（五类全集在进阶版）。
 5. 第 1 周交付的 Monorepo 骨架与各周接口契约（TypeScript interface）就是后续每周的“桩”：先抄契约、再填实现；允许先交教学级实现（单机、内存态、少量测试），需要时再增量强化，不要求一步到位生产级。
 
 ---
@@ -77,24 +85,24 @@
 | 层级 | 核心能力 | 主实现 / 专项 | 学习目的 |
 |---|---|---|---|
 | Model Gateway | Provider、capability、stream、structured output、cost / latency | 原生 SDK | 理解模型协议差异，建立可路由、可降级的模型入口 |
-| Agent Harness | Agent Loop、Context、Tool Runtime、Session、Event、Compaction、Skill、Extension、Sandbox | Native + Pi | 掌握框架之下最稳定、最可迁移的 Agent 内核 |
-| Durable Orchestration | State、Checkpoint、Interrupt、Replay、Suspend / Resume、幂等副作用 | LangGraph 专项 + Mastra Workflow | 设计可暂停、可恢复、可审计的长流程 |
+| Agent Harness | Agent Loop、Context、Tool Runtime、基本 Session、Event、Sandbox | Native（基础版）+ Pi（进阶版深度） | 掌握框架之下最稳定、最可迁移的 Agent 内核 |
+| Durable Orchestration | State、Checkpoint、Interrupt、Replay、Suspend / Resume、幂等副作用 | Mastra Workflow（基础版）+ LangGraph 专项（进阶版） | 设计可暂停、可恢复、可审计的长流程 |
 | Agent OS | Agent Registry、Workspace、Memory、RAG、MCP、Runtime Adapter、Policy、Artifact | Mastra 主实现 | 把 Agent 能力组合成可交付的 TypeScript 产品和平台 |
-| Product & Operations | AG-UI、Observability、Eval、Security、Cost、SLO、Deployment | 框架无关协议与平台服务 | 建立从交互到上线后的完整质量与治理闭环 |
+| Product & Operations | Observability、Eval、Security、Cost、SLO、Deployment（基础版精简版）；AG-UI（进阶版深度版） | 框架无关协议与平台服务 | 建立从交互到上线后的完整质量与治理闭环 |
 
-模型训练与推理机制仍由前置轨道补充。它们服务于模型选型、能力归因与“Prompt / RAG / Tool / Fine-tune / 换模型”决策，不改变主线的 Agent 工程定位。
+模型训练与推理机制由进阶版前置轨道补充，服务于模型选型、能力归因与“Prompt / RAG / Tool / Fine-tune / 换模型”决策，不改变主线的 Agent 工程定位。
 
 ## 1.2 双核心与两个专项
 
-| 技术 | 课程角色 | 主讲 | 刻意不主讲 | 适用场景 / 退出边界 |
+| 技术 | 课程角色 | 版本归属 | 主讲 | 刻意不主讲 |
 |---|---|---|---|---|
-| Native Harness | 共同基线 | 协议、循环、事件、预算、验证、恢复 | 生产功能全集 | 用最少抽象解释机制；所有框架都必须能退回这条基线 |
-| Pi | Harness 参考实现 | Agent Core、Provider、Context Transform、Session Tree、Compaction、Skills、Extensions、RPC/JSON、Coding Tools | TUI 美化、快捷键、完整模型目录 | 最小 Coding Agent、嵌入式 Harness、源码级扩展；通过 `pi-adapter` 隔离 |
-| LangGraph | 持久状态专项 | StateGraph、Checkpoint、Interrupt、Replay、Subgraph、幂等恢复 | 重复的 Model / Tool / Retriever 入门 | 复杂显式状态图与严格恢复路径；通过 `workflow-adapter` 隔离 |
-| LangChain | 生态适配专项 | Model、Message、Runnable、Retriever、Middleware、Callback / Trace | 高层 Agent 封装和 Provider 大全 | 复用连接器与既有生态；通过反腐层隔离私有类型 |
-| Mastra | Agent OS 主实现 | Agent、Tool、Workspace、Workflow、Memory、RAG、MCP、Eval、Observability、Server | 每种 Provider / Storage、Studio 操作大全 | TypeScript Agent 产品与平台快速落地；Beta 能力只作实验 |
+| Native Harness | 共同基线 | 基础版 | 协议、循环、事件、预算、验证、恢复 | 生产功能全集 |
+| Pi | Harness 参考实现 | 进阶版 | Agent Core、Provider、Context Transform、Session Tree、Compaction、Skills、Extensions、RPC/JSON、Coding Tools | TUI 美化、快捷键、完整模型目录 |
+| LangGraph | 持久状态专项 | 进阶版（2026-07-21 起不再是基础版内容） | StateGraph、Checkpoint、Interrupt、Replay、Subgraph、幂等恢复 | 重复的 Model / Tool / Retriever 入门 |
+| LangChain | 生态适配专项 | 进阶版 | Model、Message、Runnable、Retriever、Middleware、Callback / Trace | 高层 Agent 封装和 Provider 大全 |
+| Mastra | Agent OS 主实现 | 基础版 | Agent、Tool、Workspace、Workflow、Memory、RAG、MCP、Eval、Observability、Server | 每种 Provider / Storage、Studio 操作大全 |
 
-课程不追求“四个框架都学会同样的 Hello World”，而是要求每个框架证明最有区分度的能力。详细取舍、后果和复审条件见 [ADR-001](docs/decisions/ADR-001-framework-teaching-strategy.md)。
+课程不追求“所有框架都学会同样的 Hello World”，而是要求每个框架证明最有区分度的能力。详细取舍、后果和复审条件见 [ADR-001](docs/decisions/ADR-001-framework-teaching-strategy.md)。
 
 ## 1.3 稳定契约与贯穿式对照
 
@@ -103,15 +111,11 @@ Agent OS 的业务定义、平台策略和评测数据不引用框架私有类�
 - `AgentDefinition`：目标、模型策略、工具、限制与版本；
 - `ToolContract`：输入 / 输出 Schema、权限、幂等键和副作用级别；
 - `AgentEvent`：Run、Turn、Message、Tool、Approval、Artifact 与 Error 生命周期；
-- `SessionEvent`：append、branch、fork、compact、resume 与 replay；
+- `SessionEvent`：append、branch、fork、compact、resume 与 replay（branch/fork/replay 深度实现在进阶版）；
 - `PolicyDecision`：allow、deny、require_approval 与原因；
 - `EvalCase` / `EvalResult`：输入、期望、轨迹、指标、成本和版本来源。
 
-贯穿式对照实验按版本分档：**基础版只需完成“Native Harness 与 Mastra Agent 运行同一个 Tool Calling Agent”一组**；进阶版第 1 组必做，第 2、3 组二选一（未选的一组以设计评估文档代替）：
-
-1. Native Harness、Pi Agent Core、LangChain Adapter、Mastra Agent 运行同一个 Tool Calling Agent；
-2. LangGraph 与 Mastra Workflow 运行同一个“商品上架 + 人工审批”流程；
-3. Native、Pi、LangGraph、Mastra 输出统一事件流，并由同一 Dataset、Policy Engine、Trace Schema 与 Eval Gate 验收。
+贯穿式对照实验：**基础版只需完成“Native Harness 与 Mastra Agent 运行同一个 Tool Calling Agent”一组**。进阶版补齐 Pi、LangChain、LangGraph 后做多方对照，详见《COURSE-ADVANCED.md》附录 C。
 
 对照报告至少量化实现复杂度、类型安全、恢复语义、事件完整性、延迟、成本、可观测性与退出成本。所有框架能力都必须能通过 feature flag 关闭，以 Native Harness 作为消融基线。
 
@@ -120,22 +124,18 @@ Agent OS 的业务定义、平台策略和评测数据不引用框架私有类�
 | 场景 | 推荐方案 |
 |---|---|
 | 单次模型调用、结构化抽取、少量工具 | 原生模型 API / Native Harness |
-| 最小、自定义 Coding Agent 或嵌入式 Agent | Native / Pi 思路 |
 | TypeScript Agent 产品与平台快速落地 | Mastra + 框架无关 Runtime Contract |
-| 复杂显式状态图、严格恢复和 time travel | LangGraph |
-| 需要广泛连接器或已有 LangChain 资产 | LangChain Adapter |
-| 长流程、暂停恢复、人工审批 | LangGraph 或 Mastra Workflow，以恢复语义实验选型 |
+| 复杂显式状态图、严格恢复和 time travel | LangGraph（进阶版） |
+| 需要广泛连接器或已有 LangChain 资产 | LangChain Adapter（进阶版） |
+| 长流程、暂停恢复、人工审批 | Mastra Workflow（基础版可实现，LangGraph 对照实验属进阶版） |
 | 多语言工具互操作 | MCP；Server 描述和 annotation 一律按不可信输入处理 |
-| Agent 平台底层 Runtime | 自定义 Harness + Pi / LangGraph / Mastra Adapter |
-| 通用能力、需求多变 | 强模型 + Prompt / RAG / Tool，不要过早微调 |
-| 固定、窄、高频、低延迟、可造数据的任务 | LoRA / QLoRA 微调小模型，并用基线证明收益 |
+| Agent 平台底层 Runtime | 自定义 Harness + Mastra Adapter（进阶版补齐 Pi / LangGraph / LangChain） |
+| 通用能力、需求多变 | 强模型 + Prompt / RAG / Tool，不要过早微调（微调属进阶版） |
 | 需要私有且持续更新的知识 | RAG，不把更新型知识固化进模型权重 |
-| 复杂多步推理、规划、数学 / 代码 | 按需使用 reasoning 模型，纳入成本与延迟预算 |
-| 图文理解、含图文档解析 | VLM + 多模态检索，以工具契约接入 Harness |
 
 ### 能力获取决策顺序（架构师默认心智）
 
-> Prompt / Context → RAG / Tool → 模型路由 → 参数高效微调 → 对齐 → 全参训练（通常超出 Agent 工程范围）。越往右，数据、评测、维护与不可逆成本越高，必须用可量化收益证明必要性。
+> Prompt / Context → RAG / Tool → 模型路由 → 参数高效微调 → 对齐 → 全参训练（通常超出 Agent 工程范围，属进阶版）。越往右，数据、评测、维护与不可逆成本越高，必须用可量化收益证明必要性。
 
 ## 1.5 与“全栈大模型”训练路线的边界
 
@@ -145,11 +145,11 @@ Agent OS 的业务定义、平台策略和评测数据不引用框架私有类�
 |---|---|---|
 | 核心产物 | 训练 / 微调 / 对齐后的模型权重 | 可运行、可治理的 Agent 平台与业务系统 |
 | 语言与生态 | Python / PyTorch / HF / DeepSpeed | TypeScript 为主，Python 为模型侧补充 |
-| 对模型内部 | 从零实现、分布式训练、深入算法 | 决策级理解 + 轻量微调 / 对齐动手 |
+| 对模型内部 | 从零实现、分布式训练、深入算法 | 决策级理解 + 轻量微调 / 对齐动手（进阶版） |
 | 评测重心 | 模型指标（F1、困惑度、对齐胜率） | Agent / RAG / 业务指标 + 发布门禁 |
 | 工程重心 | 训练稳定性、显存、吞吐 | 可恢复、可观测、成本 / 权限 / 副作用治理 |
 
-本次修订**不是要把本课程变成模型训练课**，而是把 Agent 工程师**必须具备的模型层最小认知与动手能力**补进来（见“模型与训练基础前置轨道”与“进阶扩展模块”）。想深入模型训练的学习者，可在前置轨道之后按上述全栈路线继续深造。
+本课程**不是要变成模型训练课**，而是把 Agent 工程师**必须具备的模型层最小认知与动手能力**放进进阶版选修（F 轨道与 E 模块）。想深入模型训练的学习者，可在选修轨道之后按上述全栈路线继续深造。
 
 ---
 
@@ -175,7 +175,7 @@ Agent OS 是一个面向企业和开发者的 Agent 平台。
 - 运行 Eval
 - 对比模型、Prompt 和 Agent 版本
 - 发布 Agent API
-- 在 Web UI 中使用 Agent
+- 通过简化 API / CLI 使用 Agent（自定义 Web UI 深度体验属于进阶版 AG-UI 模块）
 
 ## 2.2 核心子系统
 
@@ -191,33 +191,27 @@ Agent OS
 ├── Workflow Engine
 ├── Tool Runtime
 ├── Sandbox Runtime
-├── Skill Registry
-├── Extension Runtime
 ├── MCP Hub
 ├── Memory Service
 ├── RAG Service
 ├── File / Object Storage Service
-├── Evaluation Center
-├── Observability Center
+├── Evaluation Center（基础版精简版）
+├── Observability Center（基础版精简版）
 ├── Approval Center
 ├── Cost & Quota Service
 ├── Scheduler / Background Jobs
 ├── Agent Registry
-└── Web Console / Agent UI
+└── API / CLI Console（自定义 Web Console 属进阶版 AG-UI 模块）
 ```
+
+> `Skill Registry`、`Extension Runtime` 属于进阶版模块 A2，基础版不实现。
 
 ## 2.3 参考技术栈
 
 ### 前端
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- SSE
-- WebSocket
-- AG-UI Adapter、AI SDK UI 或自定义 Agent Event Protocol
+- 简化 API / CLI Demo（基础版）
+- Next.js / React / TypeScript / Tailwind CSS / shadcn/ui / SSE / WebSocket / AG-UI Adapter（进阶版模块 A8）
 
 ### API 与业务服务
 
@@ -234,11 +228,9 @@ Agent OS
 
 - 原生模型 SDK
 - Native Agent Harness
-- Pi Agent Core / Coding Agent（源码学习与 Adapter）
-- LangGraph.js（持久状态图专项）
-- LangChain.js（生态 Adapter）
 - Mastra（Agent OS 主实现）
 - MCP TypeScript SDK
+- 进阶版补充：Pi Agent Core / Coding Agent、LangGraph.js、LangChain.js
 
 ### 数据与检索
 
@@ -251,12 +243,11 @@ Agent OS
 ### 可观测与评测
 
 - OpenTelemetry
-- LangSmith
 - Mastra Observability
 - Prometheus
 - Grafana
 - Sentry
-- 自建 Eval Dataset 与 Score Store
+- 自建 Eval Dataset 与 Score Store（基础版：确定性 + 语义两层；四层方法论全集见进阶版）
 
 ### 部署
 
@@ -275,7 +266,6 @@ Agent OS
 ```text
 agent-os/
 ├── apps/
-│   ├── web-console/
 │   ├── api-gateway/
 │   ├── agent-runtime/
 │   ├── workflow-worker/
@@ -289,21 +279,15 @@ agent-os/
 │   ├── workflow-core/
 │   ├── tool-sdk/
 │   ├── sandbox-runtime/
-│   ├── skill-registry/
-│   ├── extension-runtime/
 │   ├── mcp-sdk/
 │   ├── memory-sdk/
 │   ├── rag-sdk/
 │   ├── eval-sdk/
 │   ├── observability-sdk/
 │   ├── event-protocol/
-│   ├── ag-ui-adapter/
 │   ├── shared-types/
 │   └── ui-components/
 ├── frameworks/
-│   ├── pi-adapter/
-│   ├── langchain-adapter/
-│   ├── langgraph-adapter/
 │   └── mastra-adapter/
 ├── infra/
 │   ├── docker/
@@ -315,6 +299,8 @@ agent-os/
 ├── docs/
 └── examples/
 ```
+
+> 进阶版补充 `packages/skill-registry`、`packages/extension-runtime`、`packages/ag-ui-adapter` 与 `frameworks/pi-adapter`、`frameworks/langchain-adapter`、`frameworks/langgraph-adapter`。
 
 ---
 
@@ -336,7 +322,7 @@ agent-os/
 3. **文档产物**：ADR、架构图、接口契约、运行手册。
 4. **演示产物**：录屏、Demo 页面或公开 API。
 
-> 交付节奏：代码与测试产物按周交付；文档与演示产物允许在每个阶段结束时合并交付一次，减少仪式性负担。
+> 交付节奏：代码与测试产物按周交付；文档与演示产物允许合并交付一次，减少仪式性负担。
 
 ---
 
@@ -347,13 +333,13 @@ agent-os/
 
 ---
 
-# 五、24 周完整课程目录与实施计划
+# 五、10 周精简课程目录与实施计划
+
+> 每周固定流程：设计稳定契约 → 实现（Schema First / 可取消 / 可超时 / 可追踪 / 可重试）→ 验证（测试 / 事件快照 / 基本回归）→ 复盘。凡涉及 Pi、LangGraph、LangChain、多框架配对、exit drill、Eval 方法论全集、Security 完整攻击测试集或 AG-UI 自定义前端的条目在进阶版完成，本册不要求。
 
 ---
 
-## 阶段 0：工程基线与架构准备
-
-### 第 1 周：AI Agent 工程基线
+## 第 1 周（原第 1 周）：AI Agent 工程基线
 
 #### 学习目标
 
@@ -397,9 +383,7 @@ agent-os/
 
 ---
 
-## 阶段 1：模型接口与 Agent 最小闭环
-
-### 第 2 周：原生模型 API 与 Model Gateway
+## 第 2 周（原第 2 周）：原生模型 API 与 Model Gateway
 
 #### 学习目标
 
@@ -450,8 +434,6 @@ interface ModelGateway {
 
 #### 验收标准
 
-核心档（基础版）：
-
 - 可配置切换两个模型 Provider
 - 输出通过 Zod 校验
 - 支持取消流式请求
@@ -463,7 +445,7 @@ interface ModelGateway {
 
 ---
 
-### 第 3 周：Tool Runtime、Sandbox 与 Permission
+## 第 3 周（原第 3 周）：Tool Runtime、Sandbox 与 Permission
 
 #### 学习目标
 
@@ -521,8 +503,6 @@ interface ToolDefinition<I, O> {
 
 #### 验收标准
 
-核心档（基础版）：
-
 - 非法参数无法执行
 - 写操作要求幂等键
 - 高风险工具进入审批状态
@@ -534,7 +514,7 @@ interface ToolDefinition<I, O> {
 
 ---
 
-### 第 4 周：Native Agent Harness 与事件协议
+## 第 4 周（原第 4 周）：Native Agent Harness 与事件协议
 
 #### 学习目标
 
@@ -596,8 +576,6 @@ Tool Calls?
 
 #### 验收标准
 
-核心档（基础版）：
-
 - 最大步骤数生效
 - 重复 Tool Call 可检测
 - 可中途取消
@@ -610,99 +588,42 @@ Tool Calls?
 
 ---
 
-## 阶段 2：Session 与上下文工程（第 5 周为进阶版）
-
-### 第 5 周：Pi Harness 架构与最小 Coding Agent（进阶版 · 模块 A1）
-
-> 本周为进阶版内容，见《COURSE-ADVANCED.md》模块 A1（Pi 源码精读、pi-adapter、最小 Coding Agent）。
-> 基础版学习者直接进入第 6 周，或将本周用作第 2–4 周核心档验收的缓冲与消化时间。
-
----
-
-### 第 6 周：Context、Session、Compaction、Skills 与 Extensions
+## 第 5 周（原第 6、7 周）：Session / Context 精简版 + RAG 数据管道
 
 #### 学习目标
 
-把短生命周期 Prompt 拼装升级为可分支、可压缩、可扩展和可回放的长期会话系统。
+建立够用的上下文管理机制，并完成可增量更新的知识入库系统。
 
-> **分档说明**：本册只做 Native 版 `SessionStore` / `ContextEngine` / Compaction / `PromptRegistry`；`SkillRegistry`、`ExtensionRuntime` 与 `pi-adapter` 映射在进阶版模块 A1+ / A2 完成。
+> **分档说明**：Session 深度实现（JSONL 树、branch / fork / replay、压缩保真度测试）与 Skills / Extensions 在进阶版模块 A2 完成，本周只做基本可用的上下文管理。
 
 #### 课程内容
+
+**Session / Context 精简版**
 
 1. System / Developer / User / Tool 边界
 2. Context Assembly、Transform 与 Token Budget
-3. Session JSONL Event Log
-4. 树形历史、branch、fork、resume 与 replay
-5. 自动 Compaction 与 Branch Summarization
-6. 压缩前后事实、指令、开放任务与来源保真
-7. Skills 的渐进式披露和按需加载
-8. Extensions 生命周期、Hook、Tool 注册与拦截
-9. Skill / Extension Registry、版本和信任等级
-10. RPC / JSON headless 协议
-11. Prompt Registry、版本、变量、依赖和回滚
-12. Prompt / Context Injection 与不可信边界
-13. Context Rot、Lost-in-the-middle 与敏感性测试
-14. Session 数据保留、删除和租户隔离
+3. 基本 Session Log（记录多轮对话上下文）
+4. Prompt Registry、版本、变量、依赖和回滚
+5. Context Rot、Lost-in-the-middle 的基本认知
+
+**RAG 数据管道**
+
+6. Loader / Parser / OCR 边界 / 文档清洗
+7. Chunking、Parent / Child Chunk
+8. Metadata、Document Version、Content Hash
+9. 增量更新、删除与重建
+10. 多租户隔离、文档权限
+11. 框架无关 Document / Chunk Contract
+12. 数据来源、版本与删除事件
 
 #### 实施任务
 
 实现：
 
-- `SessionStore`：append-only JSONL、branch、fork、replay；
-- `ContextEngine`：预算、选择、排序、transform 与 compaction；
-- `PromptRegistry`：版本、变量 Schema、依赖、发布和回滚。
-
-（`SkillRegistry`、`ExtensionRuntime` 与 `pi-adapter` 映射在进阶版模块 A1+ 完成。）
-
-#### Agent OS 里程碑
-
-Web Console 可浏览 Session Tree、对比分支、查看 compaction 摘要并发布 Prompt / Skill 版本。
-
-#### 验收标准
-
-核心档（基础版）：
-
-- Prompt 发布前必须通过测试
-- 运行记录包含 Prompt Version
-- 可回滚上一版本
-- Session 可 branch / fork / resume / replay，事件哈希可校验
-- Compaction 后关键事实、约束、来源和未完成任务保真率达到门禁
-- 建立 50 条商品抽取测试集与 30 条 Compaction 保真测试集
-
-> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B。
-
----
-
-## 阶段 3：RAG 与知识系统
-
-### 第 7 周：RAG 数据管道
-
-#### 学习目标
-
-完成可增量更新的知识入库系统。
-
-#### 课程内容
-
-1. Loader
-2. Parser
-3. OCR 边界
-4. 文档清洗
-5. Chunking
-6. Parent / Child Chunk
-7. Metadata
-8. Document Version
-9. Content Hash
-10. 增量更新
-11. 删除与重建
-12. 多租户隔离
-13. 文档权限
-14. 对象存储
-15. 框架无关 Document / Chunk Contract
-16. 数据来源、版本与删除事件
-
-#### 实施任务
-
-实现：
+- `ContextEngine`：预算、选择、排序、transform（不要求 compaction 全集）；
+- 基本 `SessionLog`：记录多轮对话上下文，不要求 branch / fork / replay；
+- `PromptRegistry`：版本、变量 Schema、依赖、发布和回滚；
+- RAG 管道：
 
 ```text
 Upload
@@ -726,237 +647,81 @@ Index
 
 #### Agent OS 里程碑
 
-完成知识库上传、索引任务与框架无关 `DocumentContract`。
+完成基本上下文管理、Prompt Registry，以及知识库上传、索引任务与框架无关 `DocumentContract`。
 
 #### 验收标准
 
+- Session 能正确维护多轮对话上下文
+- Prompt 发布前必须通过测试，运行记录包含 Prompt Version，可回滚上一版本
 - 同一文件重复上传不会重复索引
-- 文件更新可增量重建
-- 删除文件同步删除 Chunk
+- 文件更新可增量重建，删除文件同步删除 Chunk
 - 每个 Chunk 可追溯原文
 - 租户之间数据隔离
-- 删除和权限变化通过事件同步到所有索引
 - 入库代码不依赖 LangChain 或 Mastra Document 私有类型
 
+> 进阶档验收：见进阶版《COURSE-ADVANCED.md》模块 A2 与附录 B。
+
 ---
 
-### 第 8 周：检索系统
+## 第 6 周（原第 8、9 周）：检索系统 + RAG 生成与引用（评测精简版）
 
 #### 学习目标
 
-实现从基础向量检索到生产级混合检索。
+实现从基础向量检索到生产级混合检索，并让知识系统具备可靠回答。
+
+> **分档说明**：四层评测方法论、消融实验、统计显著性在进阶版附录 C，本周只要求基本固定测试集回归。
 
 #### 课程内容
 
-1. Embedding
-2. Cosine / Dot Product
-3. pgvector
-4. Metadata Filter
-5. BM25
-6. Elasticsearch
-7. Hybrid Search
-8. Reciprocal Rank Fusion
-9. Query Rewrite
-10. Multi-query
-11. HyDE
-12. Reranker
-13. Parent Document Retrieval
-14. Context Deduplication
-15. 框架无关 Retriever Contract
-16. Query / Result Provenance 与权限后过滤风险
+**检索系统**
+
+1. Embedding、Cosine / Dot Product、pgvector
+2. Metadata Filter、BM25、Elasticsearch
+3. Hybrid Search、Reciprocal Rank Fusion
+4. Query Rewrite、Multi-query、HyDE
+5. Reranker、Parent Document Retrieval
+6. Context Deduplication
+7. 框架无关 Retriever Contract
+8. Query / Result Provenance 与权限后过滤风险
+
+**RAG 生成与引用**
+
+9. Context Packing、Citation Binding、Source URL
+10. 无答案检测、Groundedness、Faithfulness
+11. Answer Relevance、Citation Accuracy
+12. Retrieval Recall@K、MRR、nDCG（基本认知，不要求完整方法论）
+13. RAG Dataset、基本 Error Taxonomy
 
 #### 实施任务
 
-实现三路召回：
-
-- Dense Retrieval
-- BM25 Retrieval
-- Metadata Retrieval
-
-合并后使用 RRF 和 Reranker。
+实现三路召回（Dense / BM25 / Metadata），合并后使用 RRF 和 Reranker；实现 Context Packing + Citation Binding + 无答案检测；建立一份基本固定测试集（不要求 100 条完整评测集与四层方法论）。
 
 #### Agent OS 里程碑
 
-完成框架无关 Retriever Registry；LangChain 与 Mastra 只能通过 Adapter 使用。
+完成框架无关 Retriever Registry 与 RAG Playground。
 
 #### 验收标准
 
-- 可选择检索策略
-- 返回可解释分数
-- Recall@K 有基线
-- Rerank 前后有对比
+- 可选择检索策略，返回可解释分数
+- Recall@K 有基线，Rerank 前后有对比
 - 检索延迟 P95 有记录
-- （进阶版回填验收）Native、LangChain、Mastra Retriever Adapter 通过同一 Contract Test
 - 权限过滤在召回前执行，并有跨租户泄漏测试
+- 每个回答包含引用，无证据时不猜测
+- 基本固定测试集在 CI 中执行回归
+
+> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B / C。
 
 ---
 
-### 第 9 周：RAG 生成、引用与评测
+## 第 7 周（原第 13、14 周）：Mastra Agent、Tool、Workspace + Workflow、Durable
 
 #### 学习目标
 
-让知识系统具备可靠回答和质量度量。
+使用 Mastra 构建产品级 Agent，接入统一 Tool Runtime、Workspace 与平台契约，并实现强类型、可暂停恢复的业务流程。
 
 #### 课程内容
 
-1. Context Packing
-2. Citation Binding
-3. Source URL
-4. 无答案检测
-5. Groundedness
-6. Faithfulness
-7. Answer Relevance
-8. Citation Accuracy
-9. Retrieval Recall@K
-10. MRR
-11. nDCG
-12. RAG Dataset
-13. Error Taxonomy
-14. RAG Regression
-15. Context Budget 与 Citation Event
-16. Retriever / Generator 分层消融
-
-#### 实施任务
-
-建立 100 条固定测试集。
-
-#### Agent OS 里程碑
-
-完成 RAG Playground 与 Eval 页面。
-
-#### 验收标准
-
-- 每个回答包含引用
-- 无证据时不猜测
-- 检索和生成分别评测
-- CI 中执行 RAG 回归
-- 指标下降自动阻断发布
-- （进阶版回填验收）同一 Dataset 可比较 Native、LangChain 与 Mastra RAG 适配层
-- 引用、检索结果和生成过程映射到统一 Agent Event / Trace
-
----
-
-## 阶段 4：LangGraph 与可恢复 Workflow
-
-### 第 10 周：LangGraph 状态图
-
-#### 学习目标
-
-掌握确定性 Workflow 和显式状态管理。
-
-#### 课程内容
-
-1. State
-2. Reducer
-3. Node
-4. Edge
-5. Conditional Edge
-6. Parallel Branch
-7. Loop
-8. Subgraph
-9. Input / Output Schema
-10. Error Node
-11. Retry Node
-12. Interrupt
-13. Stream
-14. Graph Visualization
-
-#### 实施任务
-
-实现日本电商商品上架 Workflow：
-
-```text
-抓取商品
-→ 结构化
-→ 市场分析
-→ 竞品检索
-→ 利润计算
-→ 定价建议
-→ 日语内容
-→ 合规检查
-→ 人工审批
-→ 创建上架草稿
-```
-
-#### Agent OS 里程碑
-
-完成 `langgraph-adapter`。
-
-#### 验收标准
-
-- 每个节点有强类型输入输出
-- 节点可独立测试
-- 支持条件分支和并行
-- 中间状态可查看
-- 失败节点可单独重试
-
----
-
-### 第 11 周：LangGraph 持久化与 HITL
-
-#### 学习目标
-
-让 Workflow 可跨进程、跨重启运行。
-
-#### 课程内容
-
-1. Checkpointer
-2. Thread
-3. Checkpoint
-4. Resume
-5. Interrupt
-6. Approval
-7. Rejection
-8. Compensation
-9. Time Travel
-10. Replay
-11. Idempotency
-12. Durable Execution
-13. Timeout
-14. Dead Letter
-15. Side-effect Node 的幂等与两阶段提交
-16. Checkpoint Schema Migration
-17. Replay / fork 与统一 Session Event 的映射
-
-#### 实施任务
-
-- 高风险工具前暂停
-- Web Console 审批
-- 审批后从原节点恢复
-- 服务重启后继续执行
-- 支持拒绝和修改后重试
-
-#### Agent OS 里程碑
-
-完成 Approval Center。
-
-#### 验收标准
-
-- 审批请求有超时时间
-- 审批人和操作人可审计
-- 服务重启不丢任务
-- 重放不会产生重复副作用
-- Checkpoint 升级、损坏和并发恢复有故障注入测试
-- LangGraph 事件可转换为统一 `AgentEvent` 与 OTel Span
-
----
-
-## 阶段 5：Mastra Agent OS（第 12 周为进阶版）
-
-### 第 12 周：LangChain 生态与 Framework Adapter（进阶版 · 模块 A2）
-
-> 本周为进阶版内容，见《COURSE-ADVANCED.md》模块 A2（LangChain Adapter，建议压缩为 2–3 天，剩余时间完成模块 A1+ 的 Skills / Extensions）。
-> 基础版学习者直接进入第 13 周，或将本周用作阶段 3–4 验收的缓冲时间。
-
----
-
-### 第 13 周：Mastra Agent、Tool 与 Workspace
-
-#### 学习目标
-
-使用 Mastra 构建产品级 Agent，并接入统一 Tool Runtime、Workspace 与平台契约。
-
-#### 课程内容
+**Mastra Agent、Tool、Workspace**
 
 1. Mastra 项目结构与 Instance
 2. Agent、Instructions 与 Model
@@ -968,67 +733,30 @@ Index
 8. Workspace Tool 和 Sandbox 边界
 9. ToolSet、动态工具与权限映射
 10. Runtime Adapter 与依赖注入
-11. Agent Network / Controller 观察项
-12. Server、Client SDK 与 API 边界
-13. Eval / Observability 接口预留
-14. Mastra Beta 能力隔离原则
+11. Server、Client SDK 与 API 边界
+12. Mastra Beta 能力隔离原则
+
+**Mastra Workflow、Durable**
+
+13. Workflow、Step 与 State
+14. Input / Output Schema
+15. branch、parallel、loop 与 composition
+16. Agent Step 与 Tool Step
+17. Snapshot、Suspend / Resume
+18. Human-in-the-loop 与修改后恢复
+19. Durable Execution 与服务重启
+20. 幂等、副作用与补偿
+21. Timeout、Retry 与 Dead Letter
+22. Workflow 版本和状态迁移
 
 #### 实施任务
 
-将第 5 周商品运营 / Coding Agent 用 Mastra 实现：
+将第 4 周的商品运营 Agent 用 Mastra 实现：
 
 - Agent 和 Tool 定义通过 `mastra-adapter` 接入统一契约；
 - Tool 最终仍由第 3 周 Tool Runtime、Sandbox 与 Permission Gate 执行；
 - Workspace 只暴露受控 Artifact 与测试目录；
 - Mastra stream 转换为统一 `AgentEvent`；
-- 与 Native 运行同一 Dataset（进阶版补齐 Pi / LangChain）。
-
-#### 对照任务
-
-基础版：比较 Native 与 Mastra 的 Agent Definition、Tool 调用、stream、取消、事件完整性、类型安全、代码量、延迟与成本。
-
-进阶版：补齐 Pi 与 LangChain 后做四方对照。
-
-#### Agent OS 里程碑
-
-完成 `mastra-adapter`，Agent Registry 可选择 Native、Pi、LangChain 或 Mastra Runtime。
-
-#### 验收标准
-
-核心档（基础版）：
-
-- Native 与 Mastra 双实现通过同一 Tool、Policy、Dataset 和事件契约测试
-- 核心业务 packages 不导入 Mastra 私有类型
-- Workspace 越权与高风险 Tool 必须被平台层阻断
-
-> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B。
-
----
-
-### 第 14 周：Mastra Workflow、Durable 与异步能力
-
-#### 学习目标
-
-使用 Mastra Workflow 实现强类型、可暂停恢复的业务流程，并验证 Durable 与异步能力的边界。
-
-#### 课程内容
-
-1. Workflow、Step 与 State
-2. Input / Output Schema
-3. branch、parallel、loop 与 composition
-4. Agent Step 与 Tool Step
-5. Snapshot、Suspend / Resume
-6. Human-in-the-loop 与修改后恢复
-7. Durable Execution 与服务重启
-8. Background Task 与进度事件
-9. Schedule、Signal 与取消
-10. 幂等、副作用与补偿
-11. Timeout、Retry 与 Dead Letter
-12. Workflow 版本和状态迁移
-13. Goals / Durable Agents 等 Beta 能力观察实验
-14. LangGraph / Mastra 恢复语义对照
-
-#### 实施任务
 
 用 Mastra 重写商品上架 Workflow：
 
@@ -1040,30 +768,38 @@ Index
                                   创建草稿
 ```
 
-执行服务重启、重复 signal、审批超时、节点失败、状态升级和重放故障注入。Beta 能力必须位于 Adapter 和 feature flag 后，关闭后主流程仍可运行。
+执行服务重启、重复 signal、审批超时、节点失败故障注入。Beta 能力必须位于 Adapter 和 feature flag 后，关闭后主流程仍可运行。
+
+#### 对照任务
+
+比较 Native 与 Mastra 的 Agent Definition、Tool 调用、stream、取消、事件完整性、类型安全、代码量、延迟与成本（进阶版补齐 Pi / LangChain / LangGraph 后做多方对照）。
 
 #### Agent OS 里程碑
 
-Workflow Designer 可选择 LangGraph 或 Mastra Runtime；完成 Background Job 与 Signal Demo。
+完成 `mastra-adapter`，Agent Registry 可选择 Native 或 Mastra Runtime；完成 Workflow Designer 与 Background Job / Signal Demo。
 
 #### 验收标准
 
-- LangGraph 与 Mastra 通过同一业务验收和故障注入测试
+- Native 与 Mastra 双实现通过同一 Tool、Policy、Dataset 和事件契约测试
+- 核心业务 packages 不导入 Mastra 私有类型
+- Workspace 越权与高风险 Tool 必须被平台层阻断
 - 服务重启、审批暂停和恢复不重复产生副作用
 - Signal 重复投递具备幂等语义
-- 状态 Schema 升级有迁移或拒绝策略
 - Beta 能力关闭后仍可退回稳定 Workflow 实现
-- 输出恢复语义、类型体验、事件完整性和锁定成本对照报告
+
+> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B。
 
 ---
 
-### 第 15 周：Mastra Memory、RAG、MCP 与生产服务
+## 第 8 周（原第 15、16 周）：Mastra Memory、RAG、MCP、生产服务 + 事件驱动异步 Agent
 
 #### 学习目标
 
-把 Mastra 接入 Memory、知识库和 MCP 生态，并形成可部署但可替换的 Agent OS 服务边界。
+把 Mastra 接入 Memory、知识库和 MCP 生态，形成可部署但可替换的服务边界，并建立支持即时 steering、排队 follow-up 与长任务恢复的异步 Agent 基础设施。
 
 #### 课程内容
+
+**Mastra Memory、RAG、MCP、生产服务**
 
 1. Message History、Thread 与 Working Memory
 2. Semantic Recall、Memory Processor 与 Summary
@@ -1074,139 +810,83 @@ Workflow Designer 可选择 LangGraph 或 Mastra Runtime；完成 Background Job
 7. MCP Client / Server 与 Tool Discovery
 8. stdio、Streamable HTTP 与 OAuth
 9. Resource、Prompt、Roots、Sampling 与 Elicitation
-10. Progress、Cancellation 与错误语义
-11. MCP annotation / description 的不可信边界
-12. Mastra Server、API、Client 与部署
-13. Eval / Observability Adapter
-14. Storage、Memory、RAG 的退出与数据迁移策略
+10. MCP annotation / description 的不可信边界
+11. Mastra Server、API、Client 与部署
+
+**事件驱动异步 Agent**
+
+12. steering 与 follow-up 的语义差异
+13. 运行中输入、优先队列与 backpressure
+14. Webhook、Hook 与外部 Event
+15. Cron、Schedule 与 Heartbeat
+16. BullMQ Queue / Worker、Retry、Backoff 与 Job Deduplication
+17. Progress、Partial Result 与 Artifact
+18. Cancellation、Abort 传播与资源回收
+19. Dead Letter Queue 与人工恢复
+20. at-least-once 投递与幂等消费者
 
 #### 实施任务
 
-实现 `ecommerce-mcp-server`：
+实现 `ecommerce-mcp-server`（`search_products`、`get_product_detail`、`calculate_profit`、`search_competitors`、`generate_listing`、`check_compliance`、`create_draft_listing`，其中 `create_draft_listing` 只能创建草稿）；实现三层记忆（当前请求上下文、短期 Session、PostgreSQL + pgvector 长期记忆），模型推测默认不可写入长期记忆。
 
-- `search_products`
-- `get_product_detail`
-- `calculate_profit`
-- `search_competitors`
-- `generate_listing`
-- `check_compliance`
-- `create_draft_listing`
-
-`create_draft_listing` 只能创建草稿。
-
-同时实现三层记忆与数据治理：当前请求上下文、短期 Session、PostgreSQL + pgvector 长期记忆。模型推测默认不可写入长期记忆；每条记录包含来源、时间、Agent / Prompt / Model 版本与删除策略。
+实现异步基础设施：文档索引异步任务、Workflow Worker、Eval Worker、定时 Agent Run、运行中 steering 和排队 follow-up、任务进度与取消事件、失败重试与死信队列。
 
 #### Agent OS 里程碑
 
-完成 MCP Hub：
-
-- 注册 Server
-- 查看 Tool
-- 测试 Tool
-- Scope 管理
-- Secret 管理
-- 健康检查
-
-通过 Mastra Server 暴露 Agent / Workflow API，但外部 API 使用平台统一 DTO，不直接暴露 Mastra 类型。
+完成 MCP Hub（注册 Server、查看 Tool、测试 Tool、Scope 管理、Secret 管理、健康检查）与 Job Center。
 
 #### 验收标准
 
-- 支持 stdio 和 HTTP
-- 工具权限最小化
-- 远程调用有 Timeout
-- MCP Server 不直接获得平台主数据库权限
-- 所有调用可审计
+- 支持 stdio 和 HTTP，工具权限最小化，远程调用有 Timeout
+- MCP Server 不直接获得平台主数据库权限，所有调用可审计
 - 用户可查看、纠正和删除长期记忆，租户隔离与保留策略通过测试
-- MCP Server 描述、annotation 与返回内容经过不可信输入和 Prompt Injection 测试
-- Roots、Sampling、Elicitation、进度与取消均有权限和超时边界
-- Mastra Storage 可导出到框架无关数据模型
-- API、Trace 与 Eval 不绑定 Mastra 私有类型
-
----
-
-## 阶段 6：异步 Agent 与运行时平台化
-
-### 第 16 周：事件驱动异步 Agent
-
-#### 学习目标
-
-建立支持即时 steering、排队 follow-up、外部事件和长任务恢复的异步 Agent 基础设施。
-
-#### 课程内容
-
-1. steering 与 follow-up 的语义差异
-2. 运行中输入、优先队列与 backpressure
-3. Webhook、Hook 与外部 Event
-4. Cron、Schedule 与 Heartbeat
-5. Redis 数据结构、TTL 与 Distributed Lock
-6. BullMQ Queue / Worker
-7. Retry、Backoff 与 Job Deduplication
-8. Progress、Partial Result 与 Artifact
-9. Cancellation、Abort 传播与资源回收
-10. Dead Letter Queue 与人工恢复
-11. Session / Run / Job 状态一致性
-12. at-least-once 投递与幂等消费者
-13. Tenant Fairness、Priority 与 Rate Limit
-14. Queue SLO、积压预测与降级
-
-#### 实施任务
-
-- 文档索引异步任务
-- Workflow Worker
-- Eval Worker
-- 定时 Agent Run、Heartbeat 与 Webhook 触发
-- 运行中 steering 和排队 follow-up
-- 任务进度、Artifact 与取消事件
-- 失败重试与死信队列
-
-#### Agent OS 里程碑
-
-完成 Job Center。
-
-#### 验收标准
-
-- 同一任务不重复执行
-- Worker 重启可恢复
-- 用户可取消任务
-- 失败原因可查看
-- 队列积压有告警
+- 同一任务不重复执行，Worker 重启可恢复，用户可取消任务
 - steering 在当前安全边界内生效，follow-up 只在当前 turn 完成后执行
 - Webhook 重放、重复 schedule 与 worker crash 不产生重复副作用
-- 高优先级任务不会导致普通租户永久饥饿
 - Session、AgentRun 与 Job 状态可通过事件日志重建
+
+> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B。
 
 ---
 
-### 第 17 周：Agent Runtime 平台化
+## 第 9 周（原第 17–20 周）：Runtime 平台化最小实现 + 可观测性 / Eval / Security 基线
 
 #### 学习目标
 
-从“一个 Agent”升级到“Agent 平台”。
+从“一个 Agent”升级到“Agent 平台”的最小可行版本，并建立基本的可观测性、评测与安全能力。
 
-> **分档说明**：基础版只需最小实现——Agent Definition 与 Runtime 解耦、Run API、每个 Run 固定版本，支持 Native / LangGraph / Mastra 三种 Runtime（约 2–3 天）；五类 Adapter 全集、Control / Data Plane、能力协商与 framework exit drill 属于进阶版。
+> **分档说明**：五 Runtime 全集（含 Pi / LangGraph / LangChain）、Eval 方法论全集、Security 完整攻击测试集与供应链治理均为进阶版内容（模块 A5、附录 B、附录 C），本周只要求最小可行版本。
 
 #### 课程内容
 
-1. Agent Definition
-2. Agent Version
-3. Runtime Adapter
-4. Runtime Context
-5. Model Policy
-6. Tool Policy
-7. Memory Policy
-8. Retrieval Policy
-9. Budget Policy
-10. Stop Policy
-11. Approval Policy
-12. Event Protocol
-13. Artifact
-14. Run Lifecycle
-15. Context / Session / Skill / Extension Policy
-16. Native / Pi / LangChain / LangGraph / Mastra Runtime Adapter
-17. Control Plane 与 Data Plane
-18. Tenant Quota、Concurrency、Rate Limit 与 Fairness
-19. Adapter Capability Matrix 与版本协商
-20. Feature Flag、fallback 与 framework exit drill
+**Runtime 平台化（最小实现）**
+
+1. Agent Definition、Agent Version、Runtime Adapter
+2. Runtime Context、Model / Tool / Memory / Retrieval Policy
+3. Budget Policy、Stop Policy、Approval Policy
+4. Event Protocol、Artifact、Run Lifecycle
+5. Native / Mastra Runtime Adapter
+
+**可观测性基线**
+
+6. Trace、Span、Parent / Child Span、OpenTelemetry
+7. Model Span、Tool Span、Retrieval Span、Workflow Span
+8. Session / Run / Turn / Step / Tool Correlation
+9. Agent Event → OTel Span 映射（Native / Mastra Trace Adapter）
+
+**Eval 基线**
+
+10. Dataset、Test Case、Deterministic Evaluator、LLM Judge
+11. Tool Trajectory Eval、RAG Eval（基本版）
+12. Regression Gate
+
+**Security 基线**
+
+13. Prompt Injection、Indirect Prompt Injection、Tool Injection
+14. SSRF、Path Traversal、Command Injection、SQL Injection
+15. Secret Isolation、PII、Tenant Isolation、RBAC / ABAC
+16. Approval、Audit
+17. Credential Broker、最小权限
 
 #### 核心数据模型
 
@@ -1229,387 +909,70 @@ Dataset
 EvaluationRun
 ApprovalRequest
 Artifact
-SkillVersion
-ExtensionVersion
 PolicyDecision
 ```
 
-#### Agent OS 里程碑
-
-完成 Agent Registry 和 Agent Run API。
-
-#### 验收标准
-
-- Agent Definition 与 Runtime 解耦
-- 可选择 Runtime：基础版支持 Native / LangGraph / Mastra，进阶版补齐 Pi / LangChain
-- 每个 Run 固定版本
-- 历史运行可复现
-- 成本和权限策略统一生效
-- Adapter 能力不足时显式失败，不能静默改变语义
-- 关闭任一框架 Adapter 后，核心 Agent Definition、Dataset、Trace 与 UI 无需迁移
-- （进阶版 A3）framework exit drill 与五类 Adapter 全集
-
----
-
-## 阶段 7：可观测性与 Eval
-
-### 第 18 周：Tracing 与 Observability
-
-#### 学习目标
-
-建立从请求到模型、工具、检索、工作流的全链路观测。
-
-#### 课程内容
-
-1. Trace
-2. Span
-3. Parent / Child Span
-4. OpenTelemetry
-5. Correlation ID
-6. Model Span
-7. Tool Span
-8. Retrieval Span
-9. Workflow Span
-10. Prompt Version
-11. Token / Cost
-12. Error
-13. P95 / P99
-14. Dashboard
-15. Session / Run / Turn / Step / Tool Correlation
-16. Agent Event → OTel Span 映射
-17. Native / Pi / LangGraph / Mastra Trace Adapter
-18. Trace Sampling、Cardinality 与成本
-19. Event / Trace 一致性校验
-
 #### 实施任务
 
-统一记录：
-
-```text
-trace_id
-tenant_id
-user_id
-session_id
-session_branch
-agent_id
-agent_version
-runtime
-run_id
-turn_id
-step_id
-model
-prompt_version
-tool_calls
-retrieved_documents
-tokens
-latency
-cost
-errors
-final_status
-human_feedback
-```
-
-接入：
-
-- LangSmith
-- Mastra Observability
-- OpenTelemetry
-
-实现 Trace Adapter（基础版：Native / LangGraph / Mastra；进阶版补齐 Pi / LangChain）。同一 `AgentEvent` 必须产生语义一致的 Span，并能从 Trace 跳回 Session Tree、Checkpoint、Artifact 与审批记录。
+- 完成 Agent Registry 和 Agent Run API（Native / Mastra 两类 Adapter）
+- 统一记录 Trace 字段（trace_id / tenant_id / session_id / agent_id / run_id / tokens / latency / cost / errors 等），实现基本 Trace Explorer
+- 用自建 Eval SDK 运行一套确定性 + 语义两层测试集，建立 CI 门禁与回归阻断
+- 建立 Policy Engine（`PolicyDecision`：allow / deny / require_approval）与 Credential Broker
+- 对 Native、Mastra Tool 与 MCP Server 运行基本攻击测试（Prompt / Tool 投毒、非法参数）
 
 #### Agent OS 里程碑
 
-完成 Trace Explorer。
+完成 Agent Registry、Trace Explorer、Eval Center 基线与 Policy Center 基础版。
 
 #### 验收标准
 
-- 一次 Agent Run 可查看完整执行树
-- 可按租户、模型、Agent 查询
-- 可定位慢节点
-- 可查看单次成本
-- Secret 和 PII 被脱敏
-- 所有已注册 Runtime 的核心事件均能映射到统一 OTel Semantic Convention
-- Event Log 与 Trace 的 run / step 数量、状态和因果关系可自动对账
-- 采样开启后仍保留错误、审批和高风险 Tool 的完整 Trace
-
----
-
-### 第 19 周：Eval Center 与实验方法
-
-#### 学习目标
-
-让 Agent 的质量变化可量化。
-
-#### 课程内容
-
-1. Dataset
-2. Test Case
-3. Deterministic Evaluator
-4. LLM Judge
-5. Pairwise Comparison
-6. Tool Trajectory Eval
-7. RAG Eval
-8. Safety Eval
-9. Cost Eval
-10. Latency Eval
-11. Online Eval
-12. Human Feedback
-13. Regression Gate
-14. Experiment Tracking
-15. Paired Comparison 与 Bootstrap Confidence Interval
-16. Ablation、Feature Flag 与 Native Baseline
-17. Statistical Significance 与 Multiple Comparison 风险
-18. Prompt Sensitivity / Perturbation
-19. Simulation、User Model 与 Environment Stub
-20. Evaluator Agreement、Bias 与 Drift
-
-#### 评测层次
-
-### 确定性评测
-
-- JSON Schema
-- 字段完整性
-- Tool 参数
-- 权限
-- SQL 安全
-- 引用格式
-
-### 语义评测
-
-- Relevance
-- Completeness
-- Groundedness
-- Style
-- Compliance
-
-### Agent 轨迹评测
-
-- Tool 选择
-- Tool 顺序
-- 重复调用
-- 步骤数
-- 是否完成任务
-
-### 业务评测
-
-- 人工修改率
-- 审批通过率
-- Listing 发布成功率
-- 平均任务成本
-- 平均完成时间
-
-#### 实施任务
-
-基础版：用自建 Eval SDK，加上 LangSmith 或 Mastra Dataset / Scorer 之一，运行同一套数据集，建立 CI 门禁与回归阻断。
-
-进阶版：三套工具（LangSmith / Mastra / 自建 Eval SDK）运行同一数据集；对所有已注册 Runtime 使用配对样本，至少完成一次框架消融、一次 Tool / Memory 消融、一次 Prompt 扰动实验。报告 effect size、置信区间、失败分类和运行成本，不只报告平均分。
-
-#### Agent OS 里程碑
-
-完成 Eval Center。
-
-#### 验收标准
-
-核心档（基础版）：
-
-- CI 运行关键 Dataset
-- 质量下降阻断发布
-- Prompt / Model 可对比
-- Eval 结果可追溯到 Agent Version
-- LLM Judge 自身有校准集
-
-> 进阶档验收：见进阶版《COURSE-ADVANCED.md》附录 B。
-
----
-
-## 阶段 8：安全、治理与多租户
-
-### 第 20 周：Agent Security
-
-#### 学习目标
-
-建立 Agent 平台的安全边界。
-
-> **整合复验说明**：本周新增实现只有 Policy Engine（Policy Center）、Credential Broker 与统一攻击测试集；其余验收条目是对第 3 / 5 / 6 / 15 周已有安全能力的整合复验，不是新功能。供应链签名、SBOM、DNS rebinding、break-glass 等条目为进阶版内容（附录 B）。
-
-#### 课程内容
-
-1. Prompt Injection
-2. Indirect Prompt Injection
-3. Tool Injection
-4. Data Exfiltration
-5. SSRF
-6. Path Traversal
-7. Command Injection
-8. SQL Injection
-9. Secret Isolation
-10. PII
-11. Tenant Isolation
-12. RBAC / ABAC
-13. Approval
-14. Audit
-15. Tool Description / Output Poisoning
-16. MCP Server、annotation、Resource 与 Prompt 信任边界
-17. Sandbox Escape 与 Process / Network Isolation
-18. Skill / Extension 供应链、签名与版本固定
-19. Dependency / Model / Prompt Provenance 与 SBOM
-20. Confused Deputy、Capability Token 与最小授权
-21. Credential Broker、短期凭据与 egress policy
-22. 审批疲劳、双人复核与 break-glass
-
-#### 实施任务
-
-建立 Policy Engine：
-
-```ts
-interface PolicyDecision {
-  outcome: 'allow' | 'deny' | 'require_approval'
-  reason: string
-  policyVersion: string
-  redactions: Redaction[]
-}
-```
-
-对 Native、Pi Extension、Mastra Tool、LangChain Tool 与 MCP Server 运行同一攻击测试集；建立 Skill / Extension manifest、来源、hash、权限和签名校验。
-
-#### Agent OS 里程碑
-
-完成 Policy Center。
-
-#### 验收标准
-
-- 外部文档内容不能覆盖系统指令
-- Tool 有最小权限 Scope
-- 写操作必须有审计
-- 高风险操作必须审批
-- 租户 A 无法访问租户 B 数据
-- 完成攻击测试集
-- MCP description / annotation 与 Tool output 不能修改系统策略或扩大权限
-- 未签名或 hash 不匹配的 Skill / Extension 无法加载
-- Sandbox Escape、符号链接、进程树、DNS rebinding 与 egress 绕过测试被阻断
+- Agent Definition 与 Runtime 解耦，可选择 Native / Mastra Runtime，每个 Run 固定版本
+- 成本和权限策略统一生效，Adapter 能力不足时显式失败
+- 一次 Agent Run 可查看完整执行树，Secret 和 PII 被脱敏
+- CI 运行关键 Dataset，质量下降阻断发布，Eval 结果可追溯到 Agent Version
+- 外部文档内容不能覆盖系统指令，Tool 有最小权限 Scope
+- 写操作必须有审计，高风险操作必须审批，租户 A 无法访问租户 B 数据
+- 完成基本攻击测试集，MCP description / annotation 与 Tool output 不能修改系统策略或扩大权限
 - Secret 只以任务级短期凭据注入，不进入 Prompt、Session、Trace 或 Artifact
-- 审批决定记录 Policy、Tool、输入摘要、审批人和不可抵赖时间戳
+
+> 进阶档验收：见进阶版《COURSE-ADVANCED.md》模块 A5、附录 B、附录 C。
 
 ---
 
-## 阶段 9：Multi-Agent 与分布式 Agent（进阶版 · 模块 A4 / A5）
-
-> 第 21–22 周为进阶版内容，见《COURSE-ADVANCED.md》模块 A4（Multi-Agent 设计）与 A5（A2A、远程 Agent 与平台互操作）。
-> 基础版学习者直接进入第 23 周；单 Agent + Workflow 足以完成毕业项目的全部业务场景。
-
----
-
-## 阶段 10：产品体验与生产部署
-
-### 第 23 周：AG-UI、流式协议与产品体验
-
-#### 学习目标
-
-把统一 Runtime Event 通过 AG-UI Adapter 转换成可恢复、可 steering、可人工协作的产品体验。
-
-> **为什么选 AG-UI**：它是目前最框架中立的 Agent 前端事件协议，与课程统一 `AgentEvent` 的映射成本最低；Vercel AI SDK UI 生态更大，但与其模型抽象耦合更深。若团队已在 AI SDK 技术栈上，可用 AI SDK UI 替代实现本周任务，事件映射、恢复与 steering 语义要求不变。
-
-#### 课程内容
-
-1. AG-UI Event 与 Agent / Client State
-2. Snapshot、Delta 与 Patch
-3. Text / Thinking / Tool / State 事件
-4. Activity、Artifact、Citation 与 Custom Event
-5. SSE、WebSocket 与 transport 取舍
-6. Runtime Event → AG-UI Adapter
-7. Native / Pi / LangGraph / Mastra Event 归一化
-8. steering、follow-up 与 interrupt
-9. Approval、Human-in-the-loop 与 editable state
-10. reconnect、resume、event cursor 与去重
-11. optimistic UI、backpressure 与 slow consumer
-12. Conversation / Run / Session Tree UI
-13. Error Recovery、Partial Result 与 Offline State
-14. Accessibility、Sensitive Data 与前端权限边界
-
-#### 实施任务
-
-实现统一事件协议：
-
-```ts
-type AgentEvent =
-  | { type: 'run.started'; runId: string }
-  | { type: 'text.delta'; text: string }
-  | { type: 'tool.started'; tool: string; input: unknown }
-  | { type: 'tool.completed'; tool: string; output: unknown }
-  | { type: 'workflow.step'; step: string; status: string }
-  | { type: 'approval.required'; approvalId: string }
-  | { type: 'artifact.created'; artifact: Artifact }
-  | { type: 'citation'; citation: Citation }
-  | { type: 'run.completed'; result: unknown }
-  | { type: 'run.failed'; error: PublicError }
-```
-
-实现 `ag-ui-adapter`，将统一 `AgentEvent` 映射为 AG-UI snapshot / delta 事件；前端通过 cursor 恢复流，能在运行中发送 steering、排队 follow-up、完成审批，并浏览 Session branch / replay。自定义事件必须命名空间化和版本化。
-
-#### Agent OS 里程碑
-
-完成用户可用的 Web Console。
-
-#### 验收标准
-
-- 页面刷新后可恢复 Run
-- 工具调用可折叠查看
-- 审批可在 UI 完成
-- 文档引用可打开
-- 长任务可离开后返回查看
-- snapshot + delta 可在断线、重复包和乱序包后重建一致状态
-- steering、follow-up、cancel 与 approval 的语义在所有已注册 Runtime 中一致
-- 页面不直接依赖 Pi、LangGraph 或 Mastra 私有事件
-- 慢客户端不会阻塞 Runtime，敏感 Tool 输入默认不发送到浏览器
-- 通过键盘可完成运行、检查、审批和恢复流程
-
----
-
-### 第 24 周：部署、压测、故障演练与毕业答辩
+## 第 10 周（原第 24 周）：部署、压测、故障演练与毕业答辩
 
 #### 学习目标
 
 证明系统可以上线，而不只是本地演示。
 
+> **分档说明**：自定义 AG-UI 流式前端在进阶版模块 A8，本周毕业项目用简化 API / CLI 演示替代（展示 steering / follow-up / cancel / approval 基本流程）。
+
 #### 课程内容
 
-1. Docker Image
-2. Multi-stage Build
-3. Environment
-4. Migration
-5. Horizontal Scaling
-6. Load Balancing
-7. Stateless API
-8. Worker Scaling
-9. Rate Limit
-10. Cache
-11. Load Test
-12. Chaos Test
-13. Backup / Restore
-14. Release / Rollback
-15. SLI / SLO / Error Budget
-16. Capacity Model 与 Provider Quota
-17. RPO / RTO、灾备与区域故障
-18. Runtime Adapter 灰度与回退
-19. Session / Event / Checkpoint 数据迁移
-20. Incident Response 与 Runbook
+1. Docker Image、Multi-stage Build、Environment
+2. Migration、Horizontal Scaling、Load Balancing
+3. Stateless API、Worker Scaling、Rate Limit、Cache
+4. Load Test、Chaos Test
+5. Backup / Restore、Release / Rollback
+6. SLI / SLO / Error Budget
+7. Capacity Model 与 Provider Quota
+8. RPO / RTO、灾备与区域故障
+9. Session / Event 数据迁移
+10. Incident Response 与 Runbook
+11. 简化 API / CLI Demo：steering / follow-up / cancel / approval 基本流程演示
 
 #### 实施任务
 
 - Docker Compose 生产模拟部署
 - GitHub Actions 自动发布
-- 数据库迁移
-- 多实例 Runtime
-- Redis 共享状态
-- Worker 水平扩展
+- 数据库迁移、多实例 Runtime、Redis 共享状态、Worker 水平扩展
 - 100 并发压测
 - 模型 API 故障注入
 - Redis / PostgreSQL / Worker 重启演练
-- Prompt 版本回滚
-- Agent 版本灰度发布
-- Runtime Adapter 灰度、熔断与回退演练
-- Session / Event / Checkpoint 备份、恢复和 Schema Migration
+- Prompt 版本回滚、Agent 版本灰度发布
+- Session / Event 备份、恢复
 - Provider 限流、区域不可用和成本异常演练
+- 实现简化 API / CLI Demo，演示 steering、follow-up、cancel、approval 基本流程
 
 #### 最终验收
 
@@ -1623,81 +986,64 @@ type AgentEvent =
 8. 关键 API 有压测报告。
 9. 完整 README、架构文档和运行手册。
 10. 完成 30 分钟技术答辩。
-11. 核心 SLI、SLO、Error Budget、容量模型、RPO 与 RTO 有证据。
-12. 任一框架 Adapter 关闭时，Native 基线、Trace、Eval 与 UI 仍能运行。
-13. 完成 Pi Harness、LangGraph、LangChain、Mastra 的最终选型与退出策略报告。
+11. 核心 SLI、SLO、Error Budget 有基本证据。
+12. Native / Mastra 双 Runtime 基线可运行。
+13. 简化 API / CLI Demo 可演示 steering / follow-up / cancel / approval 基本流程。
 
-> 第 12–13 条为进阶版验收；基础版以“Native 基线可运行 + Mastra / LangGraph 选型说明”替代。
-
----
-
-## 阶段 11：进阶扩展模块（E1–E4，选修 · 进阶版）
-
-> E1 微调服务、E2 模型路由与成本 / 延迟优化、E3 多模态 Agent、E4 Text-to-SQL / 问数 Agent 位于《COURSE-ADVANCED.md》第五部分。
+> 自定义 AG-UI 前端、五框架选型与退出策略报告为进阶版验收（见《COURSE-ADVANCED.md》模块 A8、附录 B）。
 
 ---
 
 # 六、Agent OS 版本里程碑
 
-| 版本 | 周期 | 交付内容 |
+| 版本 | 周期（新编号） | 交付内容 |
 |---|---|---|
 | v0.1 | 第 1–4 周 | Model Gateway、Tool / Sandbox Runtime、Native Harness、统一事件 |
-| v0.2 | 第 5–6 周 | Pi Adapter、Coding Agent、Session Tree、Compaction、Skill / Extension Registry |
-| v0.3 | 第 7–9 周 | Framework-neutral Knowledge Base、Hybrid RAG、RAG Eval |
-| v0.4 | 第 10–11 周 | LangGraph State、Checkpoint、Interrupt、Replay、Approval |
-| v0.5 | 第 12–15 周 | LangChain Adapter、Mastra Agent / Workspace / Workflow / Memory / MCP / Server |
-| v0.6 | 第 16–17 周 | Event-driven Jobs、steering / follow-up、Agent Registry、五类 Runtime Adapter |
-| v0.7 | 第 18–20 周 | OTel Trace Adapter、实验方法、Policy、供应链与 Sandbox Security |
-| v0.8 | 第 21–22 周 | Multi-Agent、Remote Agent、A2A 与跨框架互操作 |
-| v1.0 | 第 23–24 周 | AG-UI Adapter、Web Console、SLO、灾备、压测与毕业发布 |
-| F 轨道 | 前置 / 并行 | 模型认知、LoRA 微调、DPO 对齐、多模态基础（前置轨道 F1–F6） |
-| v1.1 | 扩展 E1–E2 | 微调服务、模型路由与成本 / 延迟优化 |
-| v1.2 | 扩展 E3–E4 | 多模态 Agent、Text-to-SQL / 问数 Agent |
+| v0.2 | 第 5 周 | 基本 Session Log、Prompt Registry、Framework-neutral Knowledge Base 数据管道 |
+| v0.3 | 第 6 周 | Hybrid RAG、RAG 生成与引用（评测精简版） |
+| v0.4 | 第 7 周 | Mastra Agent / Workspace / Workflow / Durable |
+| v0.5 | 第 8 周 | Mastra Memory / MCP / Server、Event-driven Jobs、steering / follow-up |
+| v0.6 | 第 9 周 | Agent Registry（Native / Mastra 两类 Adapter）、OTel Trace、Eval 基线、Policy 基础版 |
+| v1.0 | 第 10 周 | 简化 API / CLI Demo、SLO、压测与毕业发布 |
 
-> 基础版按同一里程碑推进，但 v0.2 不含 Pi Adapter 与 Skill / Extension Registry（改为 Native Session / Compaction / Prompt Registry），v0.5 不含 LangChain Adapter，v0.6 Runtime Adapter 为三类（Native / LangGraph / Mastra），v0.8 属于进阶版。
+> 进阶版在此基础上补齐：Pi Adapter（v0.2 深化）、Session / Compaction 深度实现与 Skills / Extensions（模块 A2）、LangGraph（模块 A3）、LangChain Adapter（模块 A4）、五类 Runtime Adapter 全集（模块 A5）、Multi-Agent 与 A2A（模块 A6 / A7）、AG-UI 深度版（模块 A8）、Eval / Security 方法论全集（附录 B / C）。
 
 ---
 
 # 七、Senior / Staff 能力矩阵
 
-> 分级对应关系：**基础版毕业 ≈ 可胜任 AI Agent 开发工程师岗位**（7.1 实现能力与质量能力的核心档）；**进阶版毕业 ≈ Senior 全集 + Staff 矩阵**。标注“选修”的能力不影响基础版毕业。
+> 分级对应关系：**基础版毕业 ≈ 可胜任 AI Agent 开发工程师岗位**（7.1 实现能力与质量能力的核心档，已按 10 周精简范围调整）；**进阶版毕业 ≈ Senior 全集 + Staff 矩阵**。标注“进阶版”的能力不影响基础版毕业。
 
-## 7.1 Senior 级要求
+## 7.1 基础版毕业要求
 
 ### 实现能力
 
 - 能独立实现 Tool Calling Agent
-- 能实现 Agent Harness、统一事件、Context Transform 与可回放 Session
-- 能实现受控 Coding Agent、Compaction、Skill / Extension Registry
-- 能实现生产级 RAG
-- 能实现可恢复 Workflow
+- 能实现 Agent Harness、统一事件、Context Transform 与基本 Session 管理
+- 能实现生产级 RAG（检索融合 + Reranker + 引用绑定）
+- 能实现 Mastra Agent、Workflow 与可恢复业务流程
 - 能实现 MCP Server
 - 能完成 Agent 服务部署
-- 能建立 Eval 和 Trace
-- 能用 LoRA / QLoRA 微调一个可用小模型并部署为推理服务（选修，来自前置 F4 / 扩展 E1）
-- 能构建可控、可审计的 Text-to-SQL / 问数 Agent（选修，来自扩展 E4）
+- 能建立基本 Eval 和 Trace
 
 ### 设计能力
 
-- 能按证据选择 Native、Pi、LangChain、LangGraph 或 Mastra，并设计退出路径
+- 能判断何时用 Native、何时用 Mastra，并理解何时需要进阶版的 Pi / LangGraph / LangChain
 - 能设计 Tool Contract
-- 能设计 Agent State、Session Event、Context Budget 与 Compaction Policy
+- 能设计基本 Context Budget 与 Session 管理策略
 - 能设计 Memory Policy
 - 能设计 Retry 和 Idempotency
 - 能设计 Approval Flow
-- 能判断能力应通过 Prompt、RAG、工具、微调还是换模型获得
-- 能设计模型路由与成本 / 延迟优化策略
 
 ### 质量能力
 
 - 能定位检索、模型、Prompt、工具和流程问题
 - 能建立测试集和发布门禁
 - 能控制成本与延迟
-- 能用配对、消融、置信区间和故障注入支持架构结论
 
-## 7.2 Staff 级要求（进阶版）
+## 7.2 进阶版补充能力（Senior / Staff）
 
-> Staff 能力矩阵（平台能力、架构能力、影响力及其代理证据）见《COURSE-ADVANCED.md》第六部分。
+> Session/Compaction 深度实现、LangGraph、LangChain、五类 Runtime Adapter、Multi-Agent、A2A、AG-UI 深度版、Eval 方法论全集、Security 完整攻击测试集、模型层能力（微调 / 对齐 / 多模态 / 模型路由）、Staff 能力矩阵（平台能力、架构能力、影响力及其代理证据）均见《COURSE-ADVANCED.md》。
 
 ---
 
@@ -1713,7 +1059,6 @@ type AgentEvent =
 - 定义权限和副作用
 - 明确验收指标
 - 标出稳定契约、框架 Adapter 和退出路径
-- 声明 capability、版本与 Beta 依赖
 
 ## 8.2 实现
 
@@ -1731,12 +1076,11 @@ type AgentEvent =
 
 - 单元测试
 - 集成测试
-- Eval
+- 基本 Eval
 - 故障注入
 - 性能测试
 - 安全测试
 - Contract Test 与事件快照
-- 配对基线或消融实验
 
 ## 8.4 复盘
 
@@ -1747,8 +1091,7 @@ type AgentEvent =
 - 是否属于模型、Prompt、RAG、Tool、Workflow 或平台问题
 - 修复方式
 - 新增的回归用例
-- 框架是否带来可量化收益，关闭 Adapter 后基线是否仍成立
-- 本周引入的锁定、Beta 风险与退出成本是否变化
+- 本周引入的锁定与退出成本是否变化
 
 ---
 
@@ -1781,7 +1124,9 @@ type AgentEvent =
 7. 运行 RAG Eval
 8. 对比不同模型和检索策略
 
-## 场景三：多 Agent 市场研究
+## 场景三：多 Agent 市场研究（进阶版）
+
+> 需要 Multi-Agent 设计（进阶版模块 A6），基础版不要求实现，仅作为架构认知参考。
 
 1. Supervisor 拆解任务
 2. Researcher 并行搜集信息
@@ -1793,7 +1138,7 @@ type AgentEvent =
 
 ## 场景四：企业数据问答（Text-to-SQL / 问数）（进阶版 E4）
 
-> 企业最高频、最能体现价值的 Agent 形态之一。对接“进阶扩展模块 E4”。
+> 企业最高频、最能体现价值的 Agent 形态之一。对接《COURSE-ADVANCED.md》进阶扩展模块 E4。
 
 1. 用户用自然语言提问（如“计算上季度华东区毛利率”）
 2. 重写意图并拆解查询维度
@@ -1806,7 +1151,7 @@ type AgentEvent =
 
 ## 场景五：多模态商品处理（图文理解与生成）（进阶版 E3）
 
-> 对接“进阶扩展模块 E3”，与场景一（商品上架）天然衔接。
+> 对接《COURSE-ADVANCED.md》进阶扩展模块 E3，与场景一（商品上架）天然衔接。
 
 1. 上传商品图片，VLM 抽取规格与卖点
 2. 多模态检索匹配相似商品 / 竞品
@@ -1850,7 +1195,7 @@ type AgentEvent =
 - Worker 恢复测试通过
 - 数据库恢复演练通过
 - Prompt 和 Agent 版本可回滚
-- 安全攻击集全部通过
+- 基本安全攻击集全部通过（完整攻击测试集见进阶版）
 
 ---
 
@@ -1860,69 +1205,33 @@ type AgentEvent =
 
 1. Agent OS GitHub 仓库
 2. Agent OS 架构文档
-3. Native / Pi 最小 Coding Agent、Session Tree 与 Compaction 保真报告
-4. Native / Pi / LangChain / Mastra Tool Agent 四方配对实验
-5. LangGraph 与 Mastra Workflow 的恢复语义、故障注入与退出策略报告
-6. Model Gateway 与统一 Agent Event Protocol 设计文档
-7. Tool / Sandbox / Skill / Extension / MCP 供应链安全设计文档
-8. RAG Evaluation 与 Retriever Adapter 报告
-9. Eval 方法报告：配对、消融、Prompt 敏感性、置信区间与回归门禁
-10. Multi-Agent Cost / Quality 对比
-11. AG-UI Adapter、可恢复 Session UI 与 Human-in-the-loop Demo
-12. 生产部署、SLO、容量、灾备和压测报告
-13. 10 分钟产品演示与 30 分钟技术答辩材料
-14. 一篇《Harness-first：从 Pi 内核到 Mastra Agent OS》的技术文章
-15. 一篇《生产级 Agent 的质量、安全与成本治理》的技术文章
-16. 一个 LoRA 微调小模型 + 微调 vs RAG vs Prompt 决策报告（前置 F4 / 扩展 E1）
-17. 一份《模型路由与成本 / 延迟优化》实测报告（扩展 E2）
-18. 一个 Text-to-SQL / 问数 Agent 及其 NL2SQL Eval 报告（扩展 E4）
+3. Model Gateway 与统一 Agent Event Protocol 设计文档
+4. RAG 管道与检索报告
+5. Mastra Agent OS 简化 Demo（API / CLI，含 steering / follow-up / cancel / approval）
+6. 生产部署、SLO 与压测报告
+7. 10 分钟产品演示与 30 分钟技术答辩材料
+8. （可选）一篇《生产级 Agent 的质量、安全与成本治理》技术文章
 
-> 基础版求职作品集最低集：第 1、2、6、8、11、12、13 项；其余为进阶版与选修产物。
+> 进阶版补充作品集：Native / Pi 最小 Coding Agent、Session Tree 与 Compaction 保真报告；Native / Pi / LangChain / Mastra 四方配对实验；LangGraph / Mastra Workflow 恢复语义报告；Tool / Sandbox / Skill / Extension / MCP 供应链安全文档；Eval 方法报告；Multi-Agent Cost / Quality 对比；AG-UI Adapter Demo；技术文章《Harness-first：从 Pi 内核到 Mastra Agent OS》；模型层选修产物（LoRA 微调、模型路由、Text-to-SQL）。
 
 ---
 
 # 十二、推荐学习顺序总结
 
 ```text
-[前置 / 并行] 模型基础：DL & Transformer → 语言模型与推理行为 → PEFT/LoRA 微调 → 对齐(DPO) → 多模态
-→ 工程基线
+工程基线
 → 原生模型协议与 Model Gateway
 → Tool / Sandbox / Permission Runtime
 → Native Agent Harness 与统一事件
-→ Pi Agent Core 与最小 Coding Agent
-→ Context / Session Tree / Compaction / Skills / Extensions
-→ RAG
-→ LangGraph State / Checkpoint / Interrupt / Replay
-→ LangChain 生态 Adapter
-→ Mastra Agent / Tool / Workspace
-→ Mastra Workflow / Durable / Async
-→ Mastra Memory / RAG / MCP / Server
-→ Event-driven Async Agent
-→ Agent Runtime Platform
-→ OTel Observability
-→ Eval 与实验方法
-→ Security 与供应链治理
-→ Multi-Agent
-→ A2A
-→ AG-UI 与可恢复产品体验
-→ Production
-[进阶扩展] 微调服务 → 模型路由与成本优化 → 多模态 Agent → Text-to-SQL / 问数
+→ Session / Context 精简版 + RAG 数据管道
+→ 检索系统 + RAG 生成与引用
+→ Mastra Agent / Tool / Workspace + Workflow / Durable
+→ Mastra Memory / MCP / Server + 事件驱动异步 Agent
+→ Agent Runtime 平台化最小实现 + 可观测性 / Eval / Security 基线
+→ 部署、压测、故障演练与毕业答辩
 ```
 
-基础版路径（本册实际执行）：
-
-```text
-工程基线 → Model Gateway → Tool / Sandbox Runtime → Native Harness
-→ Session / Compaction / Prompt Registry（Native 版）
-→ RAG（管道 / 检索 / 生成评测）
-→ LangGraph State / Checkpoint / HITL
-→ Mastra Agent / Workflow / Memory / MCP / Server
-→ 事件驱动异步 Agent → Agent Registry（最小实现）
-→ Tracing 与 Eval（核心档）→ 安全基线
-→ AG-UI 与生产部署毕业
-```
-
-> 模型基础轨道 F1–F6 与进阶扩展模块 E1–E4 位于进阶版（均为选修），不影响基础版毕业；若对模型层原理感兴趣，建议与主线并行完成 F2 / F3。
+> 完成基础版后，进阶版路径为：Pi Harness → Session / Compaction 深度实现 + Skills / Extensions → LangGraph → LangChain Adapter → Runtime 平台化全集 → Multi-Agent → A2A → AG-UI 深度版 → （选修）模型基础轨道 F1–F6 → （选修）扩展模块 E1–E4。
 
 不要采用以下顺序：
 
@@ -1956,15 +1265,6 @@ type AgentEvent =
 
 > Mastra 文档中标注为 Beta 或快速演进的 Durable Agents、Background Tasks、Goals、Schedules、Signals、Agent Controller 等能力，只作为 feature flag 后的实验项；每期课程以文档首页当前状态复核。
 
-## LangChain / LangGraph
-
-- LangChain 文档：https://docs.langchain.com
-- LangGraph JS：https://docs.langchain.com/oss/javascript/langgraph/overview
-- Workflow 与 Agent：https://docs.langchain.com/oss/python/langgraph/workflows-agents
-- Persistence：https://docs.langchain.com/oss/python/langgraph/persistence
-- Interrupts：https://docs.langchain.com/oss/python/langgraph/interrupts
-- Agentic RAG：https://docs.langchain.com/oss/python/langgraph/agentic-rag
-
 ## OpenAI
 
 - API 文档：https://developers.openai.com/api/docs
@@ -1983,36 +1283,30 @@ type AgentEvent =
 - MCP Latest Specification：https://modelcontextprotocol.io/specification/latest
 - 本次修订核对版本（2025-11-25）：https://modelcontextprotocol.io/specification/2025-11-25
 
-## AG-UI
-
-- AG-UI 文档：https://docs.ag-ui.com/
-
 ## 课程与源码参考
 
 - Maths / CS / AI Compendium：https://github.com/HenryNdubuaku/maths-cs-ai-compendium
 - AI Agent Book：https://github.com/bojieli/ai-agent-book/tree/main/book
 - AI Engineering from Scratch：https://github.com/rohitg00/ai-engineering-from-scratch
 - AI Agent Course Code：https://github.com/QuarkGluonPlasma/ai-agent-course-code
-- Pi：https://github.com/earendil-works/pi
+
+> LangChain / LangGraph、AG-UI 与 Pi 的官方资料见《COURSE-ADVANCED.md》官方资料章节（这些主题现为进阶版内容）。
 
 ---
 
 # 十四、课程最终标准
 
-> 下列涉及 Pi、LangChain、多框架对照、微调与模型路由的条目为进阶版能力；基础版毕业以其余条目为准。
+> 下列涉及 Pi、LangChain、LangGraph、多框架对照、微调与模型路由的条目为进阶版能力；基础版毕业以其余条目为准。
 
 完成课程后，学习者不应只会说：
 
-> 我使用过 Pi、LangChain、LangGraph 和 Mastra。
+> 我使用过 Mastra。
 
 而应能够展示：
 
 - 为什么这里使用 Workflow 而不是 Agent
 - 为什么 Harness、Session、Context、Tool 与 Event 必须先于框架选择
-- 为什么这里借鉴 Pi，而不是直接复制一个完整 Coding Agent
-- 为什么这里使用 LangGraph 而不是 Mastra
 - 为什么这里使用 Mastra 而不是自建
-- 为什么 LangChain 只出现在 Adapter 层，以及如何退出
 - 如何保证工具调用不会产生重复副作用
 - 如何在服务重启后恢复任务
 - 如何证明一次版本升级没有降低 Agent 质量
@@ -2020,13 +1314,16 @@ type AgentEvent =
 - 如何处理 Prompt Injection 和间接注入
 - 如何实现多租户知识库与记忆隔离
 - 如何定位模型、Prompt、检索、工具或状态机中的问题
-- 如何对 Session branch / fork / replay / compaction 做保真与恢复验证
-- 如何隔离和审计 Skill、Extension、MCP 与 Coding Tool 的供应链和权限
-- 如何用配对、消融、置信区间和 Prompt 敏感性实验证明框架收益
-- 如何用 AG-UI snapshot / delta 恢复状态并保持 UI 与 Runtime 解耦
-- 如何判断一个能力该用 Prompt、RAG、工具、微调还是换模型来实现
-- 何时该微调一个小模型、何时该上推理模型，以及如何用数据证明这个选择
-- 如何在模型层控制成本与延迟（路由、量化、缓存）
-- 如何让多个业务团队在统一 Agent Platform 上开发和发布 Agent
+- （进阶版）为什么这里借鉴 Pi，而不是直接复制一个完整 Coding Agent
+- （进阶版）为什么这里使用 LangGraph 而不是 Mastra
+- （进阶版）为什么 LangChain 只出现在 Adapter 层，以及如何退出
+- （进阶版）如何对 Session branch / fork / replay / compaction 做保真与恢复验证
+- （进阶版）如何隔离和审计 Skill、Extension、MCP 与 Coding Tool 的供应链和权限
+- （进阶版）如何用配对、消融、置信区间和 Prompt 敏感性实验证明框架收益
+- （进阶版）如何用 AG-UI snapshot / delta 恢复状态并保持 UI 与 Runtime 解耦
+- （进阶版）如何判断一个能力该用 Prompt、RAG、工具、微调还是换模型来实现
+- （进阶版）何时该微调一个小模型、何时该上推理模型，以及如何用数据证明这个选择
+- （进阶版）如何在模型层控制成本与延迟（路由、量化、缓存）
+- （进阶版）如何让多个业务团队在统一 Agent Platform 上开发和发布 Agent
 
-这才是 AI Agent 工程师从中级走向 Senior / Staff 的核心能力。
+这是 AI Agent 工程师达到上岗标准的核心能力；进阶版在此基础上补齐 Senior / Staff 级差异化能力。
