@@ -1,0 +1,20 @@
+{
+  "title": "进阶版",
+  "pages": [
+    "index",
+    "a1-pi-harness",
+    "a2-session-compaction",
+    "a3-langgraph",
+    "a4-langchain",
+    "a5-runtime-platform",
+    "a6-multi-agent",
+    "a7-a2a",
+    "a8-ag-ui",
+    "a9-responsibility",
+    "appendix-b",
+    "appendix-c",
+    "track-f",
+    "track-e",
+    "staff-matrix"
+  ]
+}

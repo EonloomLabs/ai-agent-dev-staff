@@ -1,6 +1,10 @@
+> ⚠️ **本文件已于 2026-07-31 归档。** 课程不再维护独立打卡表，进度以文档站进阶版各页面的验收标准为准。本文件保留作历史快照，不再更新。说明见 [归档区 README](./README.md)。
+
+---
+
 # AI Agent 工程师学习打卡表 · 进阶版（Senior / Staff）
 
-> 配套 [`COURSE-ADVANCED.md`](./COURSE-ADVANCED.md) 使用。前置要求：完成基础版主线（见 [`SYLLABUS-BASIC.md`](./SYLLABUS-BASIC.md)，约 10 周精简版）。
+> 配套文档站 [`/docs/advanced`](https://github.com/chuhemiao/ai-agent-dev-staff/tree/main/apps/docs/content/docs/advanced) 使用（正文唯一事实来源；旧版单文件 `COURSE-ADVANCED.md` 已于 2026-07-31 移入 [`docs/archive/`](./docs/archive/)）。前置要求：完成基础版主线（见 [`SYLLABUS-BASIC.md`](./SYLLABUS-BASIC.md)，约 10 周精简版）。
 > 目标不变：在 Agent 开发工程师就业目标之上，建立 Senior / Staff 级差异化竞争力。
 >
 > **2026-07-21 修订**：基础版压缩为约 10 周精简主线后，LangGraph（原第 10–11 周）与 AG-UI 自定义前端（原第 23 周）整体迁移进阶版；Session / Compaction 深度实现、Eval 方法论全集、Security 完整攻击测试集也只在进阶版覆盖。模块字母因此重新编号，见 [ADR-001 Amendment](docs/decisions/ADR-001-framework-teaching-strategy.md)。
@@ -15,6 +19,7 @@
 - [ ] **A6** Multi-Agent 设计（第 21 周）
 - [ ] **A7** A2A、远程 Agent 与平台互操作（第 22 周）
 - [ ] **A8** AG-UI、流式协议与产品体验深度版（第 23 周，原基础版内容整体迁移）
+- [ ] **A9** Agent 责任边界与合规（2026-07-31 新增，无前置依赖）
 - [ ] **附录 B** 各周进阶档验收回填（含 Eval 方法论全集、Security 完整攻击测试集）
 - [ ] **附录 C** 贯穿对照实验与实验方法
 - [ ] **F 轨道** 模型基础 F1–F6（选修）
@@ -78,6 +83,19 @@
 - [ ] 代码：`ag-ui-adapter` + snapshot / delta / cursor + steering / follow-up / cancel / approval + Session Tree UI
 - [ ] 测试：断线 / 重复 / 乱序 / 敏感数据 / 键盘可访问性
 - [ ] 验收：状态可重建；前端不依赖框架私有事件；长任务可恢复
+
+## A9 · Agent 责任边界与合规
+
+> 2026-07-31 新增模块，对标 microsoft/AI-For-Beginners 的 Responsible AI 一课，但全部落成可测试可审计的工程能力。无前置依赖，可随时插入。
+
+- [ ] 代码：`DecisionRecord` 记录与聚合查询（决策、自主性等级、证据、策略命中、审批人、可逆性）
+- [ ] 代码：可解释性 API，对 user / operator / auditor 三类受众输出不同粒度
+- [ ] 代码：数据权利端点（导出 / 更正 / 删除），删除级联到摘要、向量、缓存、评测集
+- [ ] 测试：级联删除的自动化验证（删除后检索为空）
+- [ ] 测试：偏见分组对照测试集，至少三类分组，进 CI 有基线
+- [ ] 文档：RACI 责任矩阵、自主性分级表、高风险场景与人工介入要求
+- [ ] 文档：模拟听证会三轮问答记录（用户 / 运营主管 / 外部审计）
+- [ ] 验收：决策可追溯到当时生效的 Prompt 版本、策略版本与 Agent 版本
 
 ## 附录 B · 各周进阶档验收回填
 

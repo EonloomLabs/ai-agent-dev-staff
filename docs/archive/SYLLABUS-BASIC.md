@@ -1,11 +1,15 @@
+> ⚠️ **本文件已于 2026-07-31 归档。** 课程不再维护独立打卡表，进度以文档站基础版各页面的验收标准为准。本文件保留作历史快照，不再更新。说明见 [归档区 README](./README.md)。
+
+---
+
 # AI Agent 工程师学习打卡表 · 基础版（就业上岗）
 
-> 配套 [`COURSE-BASIC.md`](./COURSE-BASIC.md) 使用。每个模块勾选四类产物（代码 / 测试 / 文档 / 演示）与核心档验收即视为通关。
+> 配套文档站 [`/docs/basic`](https://github.com/chuhemiao/ai-agent-dev-staff/tree/main/apps/docs/content/docs/basic) 使用（正文唯一事实来源；旧版单文件 `COURSE-BASIC.md` 已于 2026-07-31 移入 [`docs/archive/`](./docs/archive/)）。每个模块勾选四类产物（代码 / 测试 / 文档 / 演示）与核心档验收即视为通关。
 > 课程总目标：找到一份 AI Agent 开发工程师的工作。
 >
 > **2026-07-21 修订**：基础版从约 19 周压缩为约 10 周精简主线——原第 10–11 周 LangGraph、第 23 周 AG-UI 自定义前端整体迁移进阶版；Session/Compaction、RAG 评测、Eval、Security 只保留精简版，深度全集在 [`SYLLABUS-ADVANCED.md`](./SYLLABUS-ADVANCED.md)。下表周次是压缩后的新编号，括号内注明对应原 24 周总课表编号，方便和进阶版、README 对照。
 >
-> 建议每周复盘一次，记录最严重的失败案例与根因（对应 COURSE-BASIC 第八节）。文档与演示产物可在每个阶段结束时合并交付。
+> 建议每周复盘一次，记录最严重的失败案例与根因（对应各周页面的复习与延伸段落）。文档与演示产物可在每个阶段结束时合并交付。
 
 ## 进度总览
 

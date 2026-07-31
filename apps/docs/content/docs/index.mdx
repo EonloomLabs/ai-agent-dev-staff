@@ -1,16 +1,67 @@
 ---
 title: 总览
-description: 四条课程产品线导航
+description: 四条课程产品线导航，以及怎么选一条适合自己的路
 ---
 
-本仓库有四份独立课程产品，服务不同目标读者：
+本仓库有四份独立课程产品，服务不同目标读者。先花一分钟对号入座，别选错了路。
+
+## 我该看哪一份
+
+| 你的情况 | 去这里 | 需要多久 |
+| --- | --- | --- |
+| 完全不懂技术，想搞清楚 AI 和 AI Agent 到底是什么 | [小白科普版](/docs/hook) | 30 分钟 |
+| 产品、运营、设计、财务、销售等非程序员岗位，想在日常工作里用好 AI | [超级普通版](/docs/general) | 2 小时起，按岗位模块查用 |
+| 有后端或全栈经验，想转 AI Agent 开发工程师并拿到 offer | [基础版](/docs/basic) | 约 10 周，每周 15 到 20 小时 |
+| 已完成基础版，想建立 Senior / Staff 级差异化竞争力 | [进阶版](/docs/advanced) | 按模块选修 |
+
+拿不准的话，从[小白科普版](/docs/hook)开始，它 30 分钟内会告诉你自己适合往哪走。
 
 <Cards>
   <Card title="小白科普版" description="写给完全不懂技术的人，10 分钟看懂 AI 和 AI Agent" href="/docs/hook" />
   <Card title="超级普通版" description="非程序员岗位 AI 实战手册，只讲会用不讲原理" href="/docs/general" />
-  <Card title="基础版" description="就业上岗：约 19 周，交付可演示、可部署的 Agent OS" href="/docs/basic" />
-  <Card title="进阶版" description="Senior / Staff 竞争力：Pi 源码、多框架配对、平台化、Multi-Agent、A2A" href="/docs/advanced" />
+  <Card title="基础版" description="就业上岗：约 10 周精简主线，交付可演示、可部署的 Agent OS" href="/docs/basic" />
+  <Card title="进阶版" description="Senior / Staff 竞争力：Pi 源码、多框架配对、平台化、Multi-Agent、A2A、责任与合规" href="/docs/advanced" />
 </Cards>
+
+## 四份课程的关系
+
+小白科普版和超级普通版是**面向所有人**的独立产品，不需要任何编程基础，两者之间也没有先后顺序。
+
+基础版和进阶版是**面向工程师**的就业主线，共建同一个毕业项目 Agent OS：基础版交付可上线的精简形态（Native / Mastra 双 Runtime），进阶版升级为五 Runtime 多框架平台，补齐生产级治理与自定义 AG-UI 前端。进阶版有明确前置要求，必须先完成基础版。
+
+```text
+小白科普版  ──┐
+              ├──> 各自独立，无先后顺序
+超级普通版  ──┘
+
+基础版（约 10 周，上岗线）──> 进阶版（Senior / Staff 线）
+```
+
+## 就业主线的技术架构
+
+基础版和进阶版共用一条主线：
+
+```text
+原生模型协议 → Native Agent Harness → RAG → Mastra Agent OS → Production
+```
+
+先手写，再用框架。第 2 到 4 周不用任何 Agent 框架，亲手实现 Model Gateway、Tool Runtime 和 Agent Loop；第 7 周才引入 Mastra，并且要求你写出 Native 与 Mastra 的量化对照报告。这个顺序是刻意的，它决定了你在面试里能不能答清楚框架帮你做了什么、没做什么。
+
+## 页面结构
+
+基础版和进阶版都已按周 / 按模块拆成独立页面，采用同一套教学模板：
+
+```text
+学前自测 → 学习目标 → 课程内容 → 实施任务 → 动手挑战
+        → 验收标准 → 学后自测 → 作业 → 面试考点 → 复习与延伸
+```
+
+模板参考了 [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) 的单课结构，并按就业导向加了**面试考点**一段：每周学完必须知道这块内容在面试里长什么样，否则就偏离北极星了。
+
+## 设计决策
+
+- [ADR-001：AI Agent 框架教学策略](https://github.com/chuhemiao/ai-agent-dev-staff/blob/main/docs/decisions/ADR-001-framework-teaching-strategy.md)
+- [课程优化路线图（对标 microsoft/AI-For-Beginners）](https://github.com/chuhemiao/ai-agent-dev-staff/blob/main/docs/COURSE-ROADMAP.md)
 
 ## 本地开发
 

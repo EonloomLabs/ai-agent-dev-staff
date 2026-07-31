@@ -1,0 +1,69 @@
+---
+title: 进阶版
+description: Senior / Staff 竞争力，Pi 源码、LangGraph、多框架配对、平台化、Multi-Agent、A2A、AG-UI、责任与合规
+---
+
+**前置要求**：完成[基础版](/docs/basic)主线（约 10 周），Agent OS 精简形态可运行、可观测、可评测。
+
+基础版解决够格上岗，进阶版负责在候选人中建立 Senior / Staff 级差异化竞争力。课程总目标不变：帮助学习者拿到并胜任一份 AI Agent 开发工程师的工作。
+
+<Callout title="2026-07-21 修订">
+LangGraph（模块 A3）与 AG-UI 深度版（模块 A8）从基础版整体迁移进阶版，模块字母因此重新编号。详见 [ADR-001 Amendment](https://github.com/chuhemiao/ai-agent-dev-staff/blob/main/docs/decisions/ADR-001-framework-teaching-strategy.md)。
+</Callout>
+
+## 怎么选模块
+
+进阶版不像基础版那样必须按序走完。九个主线模块里，**A5 是核心枢纽**，其他模块大多是为它供料；A9 是 2026-07-31 新增的责任与合规模块，不依赖任何前置，可以随时插入。
+
+按目标选：
+
+| 你的目标 | 优先做 | 可以缓 |
+| --- | --- | --- |
+| 面 Agent 平台 / 基础设施岗 | A5 → A2 → A1 → A9 | A6、A7、track-e |
+| 面 AI 应用 / 产品工程岗 | A8 → A6 → A9 → A3 | A1、A4、track-f |
+| 面大厂，简历要经得起深挖 | A1 → A2 → A5 → 附录 C | A7 |
+| 已在职，想补短板拿晋升 | A9 → A5 → [Staff 能力矩阵](/docs/advanced/staff-matrix) | 按缺口挑 |
+| 想往模型侧走 | [F 轨道](/docs/advanced/track-f) → [E 模块](/docs/advanced/track-e) | A6、A7、A8 |
+
+建议周期：主线深化约 7 周，加各模块进阶档验收回填，加按需选修的 F / E 轨道。
+
+## 主线模块
+
+| 模块 | 对应总课表 | 内容 |
+| --- | --- | --- |
+| [A1](/docs/advanced/a1-pi-harness) | 第 5 周 | Pi Harness 源码精读与最小 Coding Agent |
+| [A2](/docs/advanced/a2-session-compaction) | 第 6 周进阶档 | Session / Compaction 深度实现 + Skills / Extensions Registry |
+| [A3](/docs/advanced/a3-langgraph) | 第 10–11 周 | LangGraph 状态图、Checkpoint 与 HITL |
+| [A4](/docs/advanced/a4-langchain) | 第 12 周 | LangChain 生态与 Framework Adapter |
+| [A5](/docs/advanced/a5-runtime-platform) | 第 17 周全集 | 五类 Runtime Adapter、Control / Data Plane、framework exit drill |
+| [A6](/docs/advanced/a6-multi-agent) | 第 21 周 | Multi-Agent 设计 |
+| [A7](/docs/advanced/a7-a2a) | 第 22 周 | A2A、远程 Agent 与平台互操作 |
+| [A8](/docs/advanced/a8-ag-ui) | 第 23 周 | AG-UI、流式协议与产品体验深度版 |
+| [A9](/docs/advanced/a9-responsibility) | 新增 | Agent 责任边界与合规 |
+
+## 附录与能力矩阵
+
+| 页面 | 内容 |
+| --- | --- |
+| [附录 B](/docs/advanced/appendix-b) | 各周进阶档验收清单回填，含 Eval 方法论全集与 Security 完整攻击测试集 |
+| [附录 C](/docs/advanced/appendix-c) | 贯穿式对照实验与实验方法全集 |
+| [Staff 能力矩阵](/docs/advanced/staff-matrix) | 平台、架构、影响力三维要求与代理证据 |
+
+## 选修轨道
+
+| 轨道 | 内容 |
+| --- | --- |
+| [F1–F6](/docs/advanced/track-f) | 模型与训练基础：数学 / Transformer / 语言模型 / 微调 / 对齐 / 多模态 |
+| [E1–E4](/docs/advanced/track-e) | 扩展模块：微调服务、模型路由、多模态 Agent、Text-to-SQL |
+
+## 页面结构
+
+进阶版模块页与[基础版](/docs/basic)采用同一套教学模板：学前自测 → 学习目标 → 课程内容 → 实施任务 → 动手挑战 → 验收标准 → 学后自测 → 本模块作业 → 面试考点 → 复习与延伸。
+
+其中**面试考点**是这套模板的重点。进阶版的内容如果只是学过而说不清楚，在面试里换不来职级差异；每个模块的面试考点都写明这块在 Senior / Staff 面试里被问的实际形态和高分答法骨架。
+
+## 毕业项目
+
+进阶版与基础版共建同一个 Agent OS，但把它从双 Runtime 精简形态升级为**五 Runtime 多框架平台**（Native / Pi / LangChain / LangGraph / Mastra），补齐生产级治理、自定义 AG-UI 前端与责任合规能力。
+
+最终交付物是一份能证明你做过平台级取舍的材料包：五框架选型与退出策略报告、贯穿式对照实验数据、framework exit drill 记录、责任边界文档。

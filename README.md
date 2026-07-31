@@ -2,14 +2,16 @@
 
 > **北极星准则：帮助学习者找到并胜任一份 AI Agent 开发工程师的工作。** 所有内容、验收与取舍都服务于这个目标。
 
-课程分为两册，可独立交付与购买：
+课程分为两册，可独立交付与购买。**文档站是唯一事实来源**（2026-07-31 起）：
 
-| 册 | 定位 | 课程文件 | 打卡表 |
+| 册 | 定位 | 源文件 | 站点路径 |
 | --- | --- | --- | --- |
-| **基础版** | 就业上岗：约 10 周精简主线，完成可演示、可部署的 Agent OS 与求职作品集 | [COURSE-BASIC.md](./COURSE-BASIC.md) | [SYLLABUS-BASIC.md](./SYLLABUS-BASIC.md) |
-| **进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangGraph 状态编排、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A、AG-UI 深度版，附选修 F / E 轨道 | [COURSE-ADVANCED.md](./COURSE-ADVANCED.md) | [SYLLABUS-ADVANCED.md](./SYLLABUS-ADVANCED.md) |
+| **基础版** | 就业上岗：约 10 周精简主线，完成可演示、可部署的 Agent OS 与求职作品集 | [`apps/docs/content/docs/basic/`](./apps/docs/content/docs/basic/) | `/docs/basic` |
+| **进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangGraph 状态编排、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A、AG-UI 深度版、责任与合规，附选修 F / E 轨道 | [`apps/docs/content/docs/advanced/`](./apps/docs/content/docs/advanced/) | `/docs/advanced` |
 
-以下两份为独立产品，服务不同目标与读者，不属于上述就业主线，也没有对应打卡表。根目录的 `COURSE-HOOK.md` / `COURSE-GENERAL.md` 是**内部制作手稿**（写作/起号素材，不部署），对外发布的完整版本在文档站 `/docs/hook`、`/docs/general`，与基础版/进阶版同级展示：
+课程不再维护独立打卡表，学习进度以各页面的验收标准为准。旧的单文件 `COURSE-BASIC.md`、`COURSE-ADVANCED.md`、`SYLLABUS*.md` 全部移入 [`docs/archive/`](./docs/archive/)，只作历史快照，不再更新。要改课程，改站点的 MDX。
+
+以下两份为独立产品，服务不同目标与读者，不属于上述就业主线。根目录的 `COURSE-HOOK.md` / `COURSE-GENERAL.md` 是**内部制作手稿**（写作/起号素材，不部署），对外发布的完整版本在文档站 `/docs/hook`、`/docs/general`，与基础版/进阶版同级展示：
 
 | 产品 | 定位 | 内部手稿（不部署） | 对外页面 |
 | --- | --- | --- | --- |
@@ -70,6 +72,7 @@
 ## 设计决策
 
 - [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md)
+- [课程优化路线图（对标 microsoft/AI-For-Beginners）](docs/COURSE-ROADMAP.md)
 
 ## 仓库结构（Monorepo）
 
@@ -100,4 +103,30 @@ pnpm build         # 通过 turbo 跑全仓 build（含所有 packages 的 typec
 pnpm test          # 跑全仓测试
 ```
 
-文档站四个页面（`/docs/basic`、`/docs/advanced`、`/docs/general`、`/docs/hook`）同级展示。基础版/进阶版页面目前是课表摘要，正文仍以根目录 `COURSE-BASIC.md` / `COURSE-ADVANCED.md` 为唯一权威版本；超级普通版/小白科普版页面是完整对外内容，不含"内部手稿"标注，也不引用 `/docs/manuscripts` 或"成品区"概念——根目录同名 `.md` 文件是内部编辑手稿，只保留在项目目录中，不会被这个文档站部署出去。
+文档站共 29 个页面，四条产品线同级展示：
+
+```text
+/docs                       总览与选课判断
+/docs/hook                  小白科普版（单页）
+/docs/general               超级普通版（单页）
+/docs/basic                 基础版导读
+  /docs/basic/week-01..10   逐周页面
+/docs/advanced              进阶版导读与选模块建议
+  /docs/advanced/a1..a9     主线模块（A9 责任与合规为 2026-07-31 新增）
+  /docs/advanced/appendix-b 各周进阶档验收清单
+  /docs/advanced/appendix-c 对照实验与实验方法全集
+  /docs/advanced/track-f    模型与训练基础（选修）
+  /docs/advanced/track-e    进阶扩展模块（选修）
+  /docs/advanced/staff-matrix  Staff 能力矩阵
+```
+
+基础版和进阶版的每一页都采用统一教学模板：
+
+```text
+学前自测 → 学习目标 → 课程内容 → 实施任务 → 动手挑战
+        → 验收标准 → 学后自测 → 作业 → 面试考点 → 复习与延伸
+```
+
+模板参考 [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) 的单课结构，并按就业导向加了**面试考点**一段。对标分析与分期路线图见[课程优化路线图](docs/COURSE-ROADMAP.md)。
+
+超级普通版和小白科普版页面是完整对外内容，不含内部手稿标注；根目录同名 `.md` 文件是内部编辑手稿（写作与起号素材），只保留在项目目录中，不会被这个文档站部署出去。
