@@ -68,26 +68,67 @@ description: 亲手实现框架无关的 Agent Harness、生命周期事件与�
 
 实现下面这个循环：
 
-```text
-START
-  ↓
-Build Context
-  ↓
-Call Model
-  ↓
-Tool Calls?
- ├── No → Final
- └── Yes
-       ↓
-   Validate Tool
-       ↓
-   Approval?
-       ↓
-   Execute Tool
-       ↓
-   Append Result
-       └────────→ Call Model
-```
+<Figure caption="右侧四步是有工具调用时才走的分支，结果回灌进上下文再调一次模型。红色虚线是三道拦截，在循环的任意一步命中都直接跳到终止">
+<svg viewBox="0 0 620 350" role="img" aria-label="Native Agent Loop 流程图">
+  <defs>
+    <marker id="w4a" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+    <marker id="w4b" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-red-500" />
+    </marker>
+  </defs>
+
+  <rect x="40" y="20" width="130" height="32" rx="8" className="fill-fd-muted/60 stroke-fd-border" />
+  <text x="105" y="41" textAnchor="middle" className="fill-fd-foreground text-[12px]">START</text>
+  <path d="M105 52 L105 70" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <rect x="40" y="76" width="130" height="32" rx="8" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="105" y="97" textAnchor="middle" className="fill-fd-foreground text-[12px]">Build Context</text>
+  <path d="M105 108 L105 126" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <rect x="40" y="132" width="130" height="32" rx="8" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="105" y="153" textAnchor="middle" className="fill-fd-foreground text-[12px]">Call Model</text>
+  <path d="M105 164 L105 180" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <path d="M105 184 L167 218 L105 252 L43 218 Z" className="fill-amber-500/12 stroke-amber-500/40" />
+  <text x="105" y="215" textAnchor="middle" className="fill-fd-foreground text-[11px]">有 Tool</text>
+  <text x="105" y="229" textAnchor="middle" className="fill-fd-foreground text-[11px]">Call 吗</text>
+
+  <path d="M105 252 L105 280" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+  <text x="114" y="271" className="fill-fd-muted-foreground text-[10px]">否</text>
+
+  <rect x="40" y="286" width="130" height="32" rx="8" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="105" y="307" textAnchor="middle" className="fill-fd-foreground text-[12px]">Final Answer</text>
+
+  <path d="M167 218 L324 218" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+  <text x="238" y="211" className="fill-fd-muted-foreground text-[10px]">是</text>
+
+  <rect x="330" y="202" width="140" height="32" rx="8" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="400" y="223" textAnchor="middle" className="fill-fd-foreground text-[12px]">Validate Tool</text>
+  <path d="M400 202 L400 184" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <rect x="330" y="146" width="140" height="32" rx="8" className="fill-amber-500/12 stroke-amber-500/35" />
+  <text x="400" y="167" textAnchor="middle" className="fill-fd-foreground text-[12px]">Approval Gate</text>
+  <path d="M400 146 L400 128" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <rect x="330" y="90" width="140" height="32" rx="8" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="400" y="111" textAnchor="middle" className="fill-fd-foreground text-[12px]">Execute Tool</text>
+  <path d="M400 90 L400 72" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+
+  <rect x="330" y="34" width="140" height="32" rx="8" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="400" y="55" textAnchor="middle" className="fill-fd-foreground text-[12px]">Append Result</text>
+
+  <path d="M330 50 L250 50 L250 148 L176 148" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w4a)" />
+  <text x="188" y="104" className="fill-fd-muted-foreground text-[10px]">回灌上下文</text>
+
+  <rect x="330" y="268" width="270" height="70" rx="10" className="fill-red-500/[0.05] stroke-red-500/25" />
+  <text x="344" y="291" className="fill-red-600 dark:fill-red-400 text-[11px] font-medium">三道拦截</text>
+  <text x="344" y="311" className="fill-fd-foreground text-[10px]">Budget 超限 · 重复 Tool Call · Cancellation</text>
+  <text x="344" y="329" className="fill-fd-muted-foreground text-[10px]">在循环的任意一步命中，都直接跳到 Final</text>
+  <path d="M330 300 L178 300" className="stroke-red-500" strokeWidth="1.4" fill="none" strokeDasharray="5 4" markerEnd="url(#w4b)" />
+</svg>
+</Figure>
 
 实现 `AgentHarness`、`ContextEngine` 与版本化 `AgentEvent` discriminated union。Validator 失败时必须产生可见事件并在预算内纠正，不能静默重试。
 
@@ -171,6 +212,16 @@ Tool Calls?
 - [ReAct 论文](https://arxiv.org/abs/2210.03629)：Reasoning 加 Acting 的原始范式
 - [Anthropic：构建高效 Agent](https://www.anthropic.com/engineering/building-effective-agents)：Workflow 与 Agent 的边界，本周设计取舍的重要参考
 - [Anthropic Agent SDK 概览](https://docs.claude.com/en/api/agent-sdk/overview)
+
+**起手代码（测试即规格）**
+
+`examples/week-04/` 是这一周的练习仓：19 条测试对应本周全部验收标准。模型和工具都是桩，不需要 API Key。
+
+```bash
+pnpm --filter @agent-os/example-week-04 test
+```
+
+里面埋了一个真实的契约缺口：`AgentEvent` 的 `StopReason` 枚举描述的是「模型为什么停」，而你的循环停止原因是「预算超了」，两者对不上，发 `run_end` 时必须做一次映射。这个缺口第 9 周做 Trace Explorer 时会再遇到。
 
 **本仓库对应源码**
 

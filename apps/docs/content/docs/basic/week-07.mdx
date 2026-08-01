@@ -82,13 +82,55 @@ description: 用 Mastra 构建产品级 Agent 与可暂停恢复的业务流程�
 
 用 Mastra 重写商品上架 Workflow：
 
-```text
-抓取 → 结构化 → 分析 → 检索 → 定价 → 生成 → 合规
-                                      ↓
-                                Suspend / Approval
-                                      ↓
-                                  创建草稿
-```
+<Figure caption="Suspend 是整条流程的关键点：它把一次可能持续几小时的等待，从占用进程变成持久化状态。服务在这里重启，恢复后从 Suspend 继续，前面六步不会重跑">
+<svg viewBox="0 0 620 250" role="img" aria-label="商品上架 Workflow 与 Suspend 恢复">
+  <defs>
+    <marker id="w7a" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+  </defs>
+
+  <rect x="20" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="54" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">抓取</text>
+  <rect x="105" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="139" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">结构化</text>
+  <rect x="190" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="224" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">分析</text>
+  <rect x="275" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="309" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">检索</text>
+  <rect x="360" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="394" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">定价</text>
+  <rect x="445" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="479" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">生成</text>
+  <rect x="530" y="24" width="69" height="32" rx="7" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="564" y="45" textAnchor="middle" className="fill-fd-foreground text-[11px]">合规</text>
+
+  <path d="M91 40 L102 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+  <path d="M176 40 L187 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+  <path d="M261 40 L272 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+  <path d="M346 40 L357 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+  <path d="M431 40 L442 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+  <path d="M516 40 L527 40" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#w7a)" />
+
+  <path d="M564 56 L564 88 L500 88 L500 100" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w7a)" />
+
+  <rect x="390" y="104" width="220" height="42" rx="9" className="fill-amber-500/12 stroke-amber-500/40" />
+  <text x="500" y="122" textAnchor="middle" className="fill-fd-foreground text-[12px]">Suspend / Approval</text>
+  <text x="500" y="138" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">状态落盘，等人批，进程可以释放</text>
+
+  <path d="M500 146 L500 176" className="stroke-fd-primary" strokeWidth="1.6" fill="none" markerEnd="url(#w7a)" />
+  <rect x="425" y="180" width="150" height="32" rx="8" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="500" y="201" textAnchor="middle" className="fill-fd-foreground text-[12px]">创建草稿</text>
+
+  <rect x="19" y="104" width="340" height="108" rx="10" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="34" y="126" className="fill-fd-foreground text-[11px] font-medium">在这里 kill 掉服务，恢复后必须做到</text>
+  <text x="34" y="150" className="fill-fd-foreground text-[10px]">前面六步不重跑（Snapshot 已落盘）</text>
+  <text x="34" y="170" className="fill-fd-foreground text-[10px]">已发出的通知不重复发（幂等键）</text>
+  <text x="34" y="190" className="fill-fd-foreground text-[10px]">审批 signal 重复投递会被去重</text>
+  <text x="34" y="206" className="fill-fd-muted-foreground text-[10px]">三条里最容易翻车的是第二条</text>
+  <path d="M359 158 L386 133" className="stroke-fd-muted-foreground" strokeWidth="1.4" fill="none" strokeDasharray="5 4" />
+</svg>
+</Figure>
 
 执行服务重启、重复 signal、审批超时、节点失败故障注入。Beta 能力必须位于 Adapter 和 feature flag 后，关闭后主流程仍可运行。
 

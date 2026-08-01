@@ -66,6 +66,75 @@ Snapshot 是完整状态，Delta 是增量补丁。只有 Delta 的话，客户�
 13. Error Recovery、Partial Result 与 Offline State
 14. Accessibility、Sensitive Data 与前端权限边界
 
+## Snapshot、Delta 与 cursor 恢复
+
+<Figure caption="首帧发 Snapshot，之后只发 Delta。断线重连时带上 cursor，服务端补一个 Snapshot 再续 Delta，客户端就能重建到一致状态。只有 Delta 的实现，断一次线就再也追不回来了">
+<svg viewBox="0 0 620 330" role="img" aria-label="AG-UI 的 snapshot delta 与 cursor 恢复机制">
+  <defs>
+    <marker id="a8m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+    <marker id="a8r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-amber-500" />
+    </marker>
+  </defs>
+
+  <rect x="16" y="16" width="128" height="96" rx="9" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="80" y="36" textAnchor="middle" className="fill-fd-foreground text-[10px] font-medium">五类 Runtime</text>
+  <text x="80" y="55" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">Native · Pi</text>
+  <text x="80" y="70" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">LangChain · LangGraph</text>
+  <text x="80" y="85" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">Mastra</text>
+  <text x="80" y="103" textAnchor="middle" className="fill-red-600 dark:fill-red-400 text-[9px]">事件粒度各不相同</text>
+  <path d="M146 64 L164 64" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#a8m)" />
+
+  <rect x="168" y="16" width="130" height="96" rx="9" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="233" y="40" textAnchor="middle" className="fill-fd-foreground text-[10px] font-medium">ag-ui-adapter</text>
+  <text x="233" y="60" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">归一化成统一</text>
+  <text x="233" y="74" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">AgentEvent</text>
+  <text x="233" y="94" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">能力不足就显式降级</text>
+  <path d="M300 64 L318 64" className="stroke-fd-primary" strokeWidth="1.5" fill="none" markerEnd="url(#a8m)" />
+
+  <rect x="322" y="16" width="282" height="96" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="336" y="36" className="fill-fd-foreground text-[10px] font-medium">发给客户端</text>
+  <rect x="336" y="46" width="78" height="26" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <text x="375" y="63" textAnchor="middle" className="fill-fd-foreground text-[9px]">Snapshot</text>
+  <text x="420" y="63" className="fill-fd-muted-foreground text-[9px]">首帧完整状态</text>
+  <rect x="336" y="78" width="78" height="26" rx="6" className="fill-fd-card stroke-fd-border" />
+  <text x="375" y="95" textAnchor="middle" className="fill-fd-foreground text-[9px]">Delta ×N</text>
+  <text x="420" y="95" className="fill-fd-muted-foreground text-[9px]">带单调递增序号，可去重可排序</text>
+
+  <rect x="16" y="132" width="588" height="82" rx="10" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="30" y="152" className="fill-fd-foreground text-[11px] font-medium">断线重连</text>
+  <rect x="30" y="162" width="120" height="40" rx="7" className="fill-fd-card stroke-fd-border" />
+  <text x="90" y="178" textAnchor="middle" className="fill-fd-foreground text-[9px]">客户端记住</text>
+  <text x="90" y="193" textAnchor="middle" className="fill-fd-foreground text-[9px]">最后的 cursor</text>
+  <path d="M152 182 L170 182" className="stroke-amber-500" strokeWidth="1.4" fill="none" markerEnd="url(#a8r)" />
+  <rect x="174" y="162" width="130" height="40" rx="7" className="fill-fd-card stroke-fd-border" />
+  <text x="239" y="178" textAnchor="middle" className="fill-fd-foreground text-[9px]">重连时带上 cursor</text>
+  <text x="239" y="193" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">告诉服务端我看到哪了</text>
+  <path d="M306 182 L324 182" className="stroke-amber-500" strokeWidth="1.4" fill="none" markerEnd="url(#a8r)" />
+  <rect x="328" y="162" width="130" height="40" rx="7" className="fill-fd-card stroke-fd-border" />
+  <text x="393" y="178" textAnchor="middle" className="fill-fd-foreground text-[9px]">服务端补 Snapshot</text>
+  <text x="393" y="193" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">再从 cursor 续 Delta</text>
+  <path d="M460 182 L478 182" className="stroke-amber-500" strokeWidth="1.4" fill="none" markerEnd="url(#a8r)" />
+  <rect x="482" y="162" width="110" height="40" rx="7" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="537" y="178" textAnchor="middle" className="fill-fd-foreground text-[9px]">状态一致</text>
+  <text x="537" y="193" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">任务全程没停</text>
+
+  <rect x="16" y="228" width="288" height="90" rx="10" className="fill-red-500/[0.05] stroke-red-500/25" />
+  <text x="30" y="248" className="fill-red-600 dark:fill-red-400 text-[11px] font-medium">慢消费者会拖垮后端</text>
+  <text x="30" y="268" className="fill-fd-foreground text-[10px]">前端渲染跟不上，事件在服务端堆积</text>
+  <text x="30" y="286" className="fill-fd-foreground text-[10px]">缓冲区满了就合并 text delta 丢中间帧</text>
+  <text x="30" y="304" className="fill-fd-foreground text-[10px]">再满就断开，让它重连拿 Snapshot</text>
+
+  <rect x="316" y="228" width="288" height="90" rx="10" className="fill-red-500/[0.05] stroke-red-500/25" />
+  <text x="330" y="248" className="fill-red-600 dark:fill-red-400 text-[11px] font-medium">敏感数据默认不下发</text>
+  <text x="330" y="268" className="fill-fd-foreground text-[10px]">前端只需知道调了什么工具、成没成</text>
+  <text x="330" y="286" className="fill-fd-foreground text-[10px]">参数细节按需授权查看</text>
+  <text x="330" y="304" className="fill-fd-muted-foreground text-[9px]">和第 9 周的 Trace 脱敏是同一个原则</text>
+</svg>
+</Figure>
+
 ## 实施任务
 
 实现统一事件协议：

@@ -1,0 +1,8 @@
+{
+  "title": "超级普通版",
+  "pages": [
+    "index", "common", "product", "operation", "design",
+    "finance", "sales", "service", "hr", "admin",
+    "workflow", "checklist"
+  ]
+}

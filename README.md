@@ -2,7 +2,9 @@
 
 > **北极星准则：帮助学习者找到并胜任一份 AI Agent 开发工程师的工作。** 所有内容、验收与取舍都服务于这个目标。
 
-课程分为两册，可独立交付与购买。**文档站是唯一事实来源**（2026-07-31 起）：
+[English README](./README.en.md) · 课程正文为中文
+
+课程分为两册。**文档站是唯一事实来源**（2026-07-31 起）：
 
 | 册 | 定位 | 源文件 | 站点路径 |
 | --- | --- | --- | --- |
@@ -15,7 +17,7 @@
 
 | 产品 | 定位 | 内部手稿（不部署） | 对外页面 |
 | --- | --- | --- | --- |
-| **小白科普版** | 写给完全不懂技术的人，10 分钟看懂 AI 和 AI Agent | [COURSE-HOOK.md](./COURSE-HOOK.md) | `/docs/hook` |
+| **小白科普版** | 写给完全不懂技术的人，12 节小课看懂 AI 和 AI Agent，约一小时 | [COURSE-HOOK.md](./COURSE-HOOK.md) | `/docs/hook` |
 | **超级普通版** | 非程序员岗位（产品/运营/设计/财务等）AI 实战手册，只讲会用不讲原理 | [COURSE-GENERAL.md](./COURSE-GENERAL.md) | `/docs/general` |
 
 ## 主线架构
@@ -69,10 +71,17 @@
 - **进阶档**：生产级验收（多框架配对、LangGraph 状态编排、故障注入全集、供应链安全、AG-UI 自定义前端、exit drill），进阶版完成并回填。
 - 评测门禁采用“相对基线”制：安全底线按绝对值执行，数值型指标以“相对已冻结基线不回归”为准。
 
+## 社区与交付
+
+**答疑走会员群**，不走 GitHub Discussions。仓库保持 private，Discussions 只有协作者可见，实际用途是维护者之间的课程内容讨论（模板见 [.github/DISCUSSIONS.md](./.github/DISCUSSIONS.md)）。
+
+**文字内容全部免费公开**，收费产品是视频，以 YouTube 私有链接在会员群分发。规划见 [docs/VIDEO-PLAN.md](./docs/VIDEO-PLAN.md)。
+
 ## 设计决策
 
 - [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md)
 - [课程优化路线图（对标 microsoft/AI-For-Beginners）](docs/COURSE-ROADMAP.md)
+- [视频规划](docs/VIDEO-PLAN.md)：文字免费公开，视频是收费产品，两者怎么分工
 
 ## 仓库结构（Monorepo）
 
@@ -100,33 +109,77 @@ pnpm install
 pnpm docs:dev      # 启动文档站开发服务器
 pnpm docs:build    # 构建文档站
 pnpm build         # 通过 turbo 跑全仓 build（含所有 packages 的 typecheck）
-pnpm test          # 跑全仓测试
+pnpm test          # 跑全仓测试（不含 examples）
 ```
 
-文档站共 29 个页面，四条产品线同级展示：
+## 起手代码仓（examples/）
+
+对标 AI-For-Beginners 的 notebook，形式是**测试即规格**：跑测试看红灯，实现到绿灯即通关。测试文件就是那一周的验收标准。
+
+| 目录 | 周次 | 测试数 |
+| --- | --- | --- |
+| `examples/week-03/` | 第 3 周 · Tool Runtime | 26 |
+| `examples/week-04/` | 第 4 周 · Agent Harness | 19 |
+| `examples/week-05/` | 第 5 周 · RAG 数据管道 | 25 |
+| `examples/week-06/` | 第 6 周 · 检索系统 | 24 |
+| `examples/week-09/` | 第 9 周 · 平台化 | 30 |
+
+```bash
+pnpm --filter @agent-os/example-week-03 test   # 起手，预期全红
+pnpm examples:test:solution                    # 参考解，必须全绿（CI 跑这条）
+```
+
+`examples/` **不参与**根目录的 `pnpm test` 和 `pnpm typecheck`：起手代码本来就该是红的，让它进主测试会让 CI 长期失败。每个例子的 `src/` 是 stub、`solution/` 是参考解，测试通过 `#impl` 别名切换，同一份规格两边都能跑——`solution` 全绿是这套规格可满足的证明。详见 [examples/README.md](./examples/README.md)。
+
+文档站共 53 个页面，四条产品线全部按课 / 按模块拆页：
 
 ```text
-/docs                       总览与选课判断
-/docs/hook                  小白科普版（单页）
-/docs/general               超级普通版（单页）
-/docs/basic                 基础版导读
-  /docs/basic/week-01..10   逐周页面
-/docs/advanced              进阶版导读与选模块建议
-  /docs/advanced/a1..a9     主线模块（A9 责任与合规为 2026-07-31 新增）
-  /docs/advanced/appendix-b 各周进阶档验收清单
-  /docs/advanced/appendix-c 对照实验与实验方法全集
-  /docs/advanced/track-f    模型与训练基础（选修）
-  /docs/advanced/track-e    进阶扩展模块（选修）
+/docs                          总览与选课判断
+/docs/hook                     小白科普版导读
+  /docs/hook/lesson-01..12     12 节小课（认知 → 边界 → Agent → 判断 → 动手）
+/docs/general                  超级普通版导读 + 提示词公式
+  /docs/general/common         人人必会 12 场景
+  /docs/general/{8 个岗位}      product / operation / design / finance
+                               sales / service / hr / admin，各 12 场景
+  /docs/general/workflow       把单次提问串成流程
+  /docs/general/checklist      交付前自查清单
+/docs/basic                    基础版导读
+  /docs/basic/week-01..10      逐周页面
+/docs/advanced                 进阶版导读与选模块建议
+  /docs/advanced/a1..a9        主线模块（A9 责任与合规为新增）
+  /docs/advanced/appendix-b    各周进阶档验收清单
+  /docs/advanced/appendix-c    对照实验与实验方法全集
+  /docs/advanced/track-f       模型与训练基础（选修）
+  /docs/advanced/track-e       进阶扩展模块（选修）
   /docs/advanced/staff-matrix  Staff 能力矩阵
+/docs/portfolio                作品集与结业自查
 ```
 
-基础版和进阶版的每一页都采用统一教学模板：
+**基础版和进阶版**每页采用统一教学模板：
 
 ```text
 学前自测 → 学习目标 → 课程内容 → 实施任务 → 动手挑战
         → 验收标准 → 学后自测 → 作业 → 面试考点 → 复习与延伸
 ```
 
-模板参考 [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) 的单课结构，并按就业导向加了**面试考点**一段。对标分析与分期路线图见[课程优化路线图](docs/COURSE-ROADMAP.md)。
+模板参考 [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) 的单课结构，并按就业导向加了**面试考点**一段。全站另有 22 张内联 SVG 架构图（对标 AFB 的 sketchnote），基础版 8 张、进阶版 7 张、小白科普版 7 张。
 
-超级普通版和小白科普版页面是完整对外内容，不含内部手稿标注；根目录同名 `.md` 文件是内部编辑手稿（写作与起号素材），只保留在项目目录中，不会被这个文档站部署出去。
+**小白科普版**每课配折叠自测，七节课有 SVG 图解。**超级普通版**每个岗位 12 个场景，每场景固定「什么时候用 → 可复制提示词 → 翻车点」，全站共 119 张提示词卡片。
+
+对标分析与分期路线图见[课程优化路线图](docs/COURSE-ROADMAP.md)。
+
+### 教学展示组件
+
+`apps/docs/components/course.tsx` 提供五个自定义 MDX 组件，另在 `mdx.tsx` 注册了 fumadocs 自带的 `Accordions` / `Steps` / `Tabs`：
+
+| 组件 | 用途 |
+| --- | --- |
+| `PromptCard` | 一键复制提示词，`{占位符}` 自动高亮 |
+| `Compare` | 差 / 好并排对照 |
+| `Dialog` + `Turn` | 带批注的人机对话回放 |
+| `Spectrum` | 任务适配二维光谱图 |
+| `Figure` | 图解包装，内联 SVG 跟随明暗主题 |
+
+> **注意**：提示词必须走 `PromptCard` 的 `text` prop，不能放 children。MDX 会把正文里的 `{占位符}` 当成 JSX 表达式求值，导致渲染期 `ReferenceError`。
+
+根目录的 `COURSE-HOOK.md` / `COURSE-GENERAL.md` 是内部编辑手稿（写作与起号素材），只保留在项目目录中，不会被文档站部署出去。

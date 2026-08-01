@@ -8,12 +8,14 @@
   "packageManager": "pnpm@11.10.0",
   "scripts": {
     "dev": "turbo run dev",
-    "build": "turbo run build",
+    "build": "turbo run build --filter='!./examples/*'",
     "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
+    "typecheck": "turbo run typecheck --filter='!./examples/*'",
+    "test": "turbo run test --filter='!./examples/*'",
     "docs:dev": "pnpm --filter docs dev",
-    "docs:build": "pnpm --filter docs build"
+    "docs:build": "pnpm --filter docs build",
+    "examples:test": "turbo run test --filter='./examples/*' --continue",
+    "examples:test:solution": "turbo run test:solution --filter='./examples/*'"
   },
   "devDependencies": {
     "turbo": "^2.5.0"

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "#impl": ["./src/rag-pipeline.ts"]
+    }
+  },
+  "include": ["src", "solution"]
+}

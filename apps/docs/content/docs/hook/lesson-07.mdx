@@ -1,0 +1,92 @@
+---
+title: 第 7 课 · 为什么突然全世界都在聊这个？
+description: 从出主意的顾问变成能动手的员工，这一步跨越是这波热潮的核心
+---
+
+AI 聊天工具其实已经火了好几年了，为什么最近 Agent 这个词突然到处都是？
+
+## 从顾问变成员工
+
+打个比方：以前的 AI 像一个**特别聪明但只能远程电话指导的实习生**，你什么都得替他做，他只负责出主意。
+
+现在的 Agent，像这个实习生**终于能自己上手干活了**。你只需要交代清楚要做什么，他自己去操作、自己去核对结果，做错了自己会发现再改。
+
+从出主意的顾问变成能动手的员工，这一步跨越就是这波热潮的核心。因为它第一次让 AI 从辅助变成了能独立完成一件事。
+
+## 为什么是现在
+
+两层原因叠加：
+
+**第一，模型想清楚该干什么的能力变强了。** 早几年的模型让它自己拆解一个五步任务，走到第三步就跑偏了。现在能处理更长、更复杂的任务而不迷路。
+
+**第二，围绕模型搭建的那套循环机制成熟了。** 也就是第 5 课讲的观察思考行动那一套，加上工具怎么接、权限怎么管、出错怎么办这些工程问题，最近两年才逐渐有了稳定做法。
+
+<Figure caption="两条线都得到位。只有一条的时候，Agent 只能在演示视频里跑通">
+<svg viewBox="0 0 440 160" role="img" aria-label="模型能力与工程机制的叠加">
+  <defs>
+    <marker id="a7" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" className="fill-fd-muted-foreground" />
+    </marker>
+  </defs>
+  <line x1="40" y1="130" x2="410" y2="130" className="stroke-fd-muted-foreground" markerEnd="url(#a7)" />
+  <line x1="40" y1="130" x2="40" y2="20" className="stroke-fd-muted-foreground" markerEnd="url(#a7)" />
+  <text x="360" y="148" className="fill-fd-muted-foreground text-[10px]">时间 →</text>
+  <text x="14" y="80" className="fill-fd-muted-foreground text-[10px]" transform="rotate(-90 14 80)">成熟度 →</text>
+
+  <path d="M40 118 Q160 108 250 72 T400 34" className="stroke-fd-primary" strokeWidth="2.2" fill="none" />
+  <text x="300" y="30" className="fill-fd-primary text-[10px]">模型自己拆任务的能力</text>
+
+  <path d="M40 126 Q180 124 260 96 T400 52" className="stroke-emerald-500" strokeWidth="2.2" fill="none" strokeDasharray="5 4" />
+  <text x="290" y="70" className="fill-emerald-600 dark:fill-emerald-400 text-[10px]">工程机制（循环 / 工具 / 权限）</text>
+
+  <line x1="300" y1="20" x2="300" y2="130" className="stroke-fd-border" strokeDasharray="3 3" />
+  <text x="304" y="122" className="fill-fd-foreground text-[10px] font-medium">两条线都到位</text>
+  <text x="304" y="136" className="fill-fd-muted-foreground text-[9px]">Agent 走出实验室</text>
+</svg>
+</Figure>
+
+## 所以讨论的性质变了
+
+这也是为什么最近各行各业都在讨论要不要引入 AI Agent。
+
+因为讨论的已经不是「要不要用一个更聪明的搜索工具」，而是「要不要让它替你完成一部分工作」。这是完全不同量级的问题，也难怪讨论度这么高。
+
+## 常见问题
+
+<Accordions>
+<Accordion title="是不是每个新出的 AI 产品都算 Agent？">
+
+不一定。很多产品只是更好用的聊天工具，套了个新说法。
+
+一个简单的分辨方法：**看它敢不敢承诺帮你完成一件事，而不是回答一个问题。** 真 Agent 产品会说「我帮你把会议纪要整理好并同步到你的文档里」，假的会说「我能帮你更好地整理会议纪要」。
+
+</Accordion>
+<Accordion title="这波会不会又是炒作？">
+
+Agent 这个概念确实被过度使用了，很多产品名不副实。但底层的变化是真的：AI 从只能给建议到能执行动作，这一步在技术上确实发生了。
+
+理性的态度是：**不必因为词被滥用就否定变化本身，也不必因为变化是真的就相信每个自称 Agent 的产品。**
+
+</Accordion>
+</Accordions>
+
+## 本课自测
+
+<Accordions>
+<Accordion title="用「实习生」的比喻讲清楚这波变化，你会怎么说？">
+
+参考：以前是一个只能打电话给你出主意的实习生，你还得自己跑腿；现在他能到你办公室来，自己动手把活干了，干完还会自己检查一遍。
+
+</Accordion>
+<Accordion title="为什么说「模型变强了」不足以解释这波热潮？">
+
+因为光模型强，没有那套循环、工具、权限的工程机制，它还是只能说不能做。
+
+反过来，光有工程机制而模型不够强，任务走到一半就跑偏，同样落不了地。**两条线必须同时到位**，这也是为什么这件事发生在现在而不是三年前。
+
+</Accordion>
+</Accordions>
+
+> **小结**：这一波不是 AI 变聪明了的渐进升级，而是 AI 能不能动手办事的跨越，背后是模型能力和运行机制两方面共同成熟的结果。
+
+**下一课**：[第 8 课 · 会不会取代我？会不会乱来？](/docs/hook/lesson-08)

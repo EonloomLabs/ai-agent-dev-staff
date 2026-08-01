@@ -1,0 +1,37 @@
+title: "[作品集] "
+labels: ["作品集"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        贴出你的 Agent OS 仓库，让别人帮你看看**面试官会怎么看它**。
+        参考 [作品集与结业自查](https://github.com/chuhemiao/ai-agent-dev-staff/blob/main/apps/docs/content/docs/portfolio.mdx)。
+  - type: input
+    id: repo
+    attributes:
+      label: 仓库链接
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 进度
+      options:
+        - 基础版进行中
+        - 基础版已完成
+        - 进阶版进行中
+        - 进阶版已完成
+    validations:
+      required: true
+  - type: textarea
+    id: highlight
+    attributes:
+      label: 你觉得最拿得出手的是哪一份产出
+      description: 配对基准报告？红队测试？exit drill？说说为什么
+    validations:
+      required: true
+  - type: textarea
+    id: ask
+    attributes:
+      label: 你希望别人重点看什么
+      placeholder: README 讲不讲得清楚 / 架构决策站不站得住 / 简历那三句话怎么改

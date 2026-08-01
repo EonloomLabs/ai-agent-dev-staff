@@ -1,0 +1,52 @@
+title: "[求助] "
+labels: ["求助"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问前先花两分钟看一眼：**九成的卡住是没读懂需求，不是不会写。**
+        如果你在做 `examples/` 的起手代码，先把对应的测试读一遍。
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 卡在哪
+      options:
+        - 基础版 · 第 1-4 周（工程基线 / Model Gateway / Tool Runtime / Harness）
+        - 基础版 · 第 5-6 周（RAG 管道 / 检索）
+        - 基础版 · 第 7-8 周（Mastra / MCP / 异步）
+        - 基础版 · 第 9-10 周（平台化 / 部署）
+        - 进阶版 A1-A9
+        - examples/ 起手代码
+        - 环境与依赖问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想做到什么
+      description: 一句话说清目标，不是描述报错
+      placeholder: 我想让第 4 周的 Agent Loop 在检测到重复调用时停下
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 你已经试过什么
+      description: 这一栏空着的问题通常没人愿意回答
+      placeholder: |
+        1. 读了 agent-loop.test.ts 里「循环里检测到重复调用就停下」这条
+        2. 试了用 JSON.stringify 比对参数，但键顺序不同的情况过不了
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 报错或实际行为
+      description: 贴完整的错误输出。**先确认里面没有 API Key 和公司数据**
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: "Node 22.x / pnpm 11.x / macOS 15"

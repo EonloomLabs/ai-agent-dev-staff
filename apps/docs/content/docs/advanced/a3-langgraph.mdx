@@ -62,6 +62,74 @@ Reducer 定义某个状态字段收到新值时怎么合并。需要它是因为
 13. Stream
 14. Graph Visualization
 
+### 状态图与 Checkpoint
+
+<Figure caption="Reducer 决定并行分支同时写一个字段时怎么合并，这是正确性问题不是风格问题。每个超级步之后自动落 checkpoint，time travel 就是回到任意一个 checkpoint 改状态重跑">
+<svg viewBox="0 0 620 330" role="img" aria-label="LangGraph 状态图与 Checkpoint 机制">
+  <defs>
+    <marker id="a3m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+    <marker id="a3r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-amber-500" />
+    </marker>
+  </defs>
+
+  <rect x="16" y="14" width="344" height="76" rx="10" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="30" y="34" className="fill-fd-foreground text-[11px] font-medium">State + Reducer</text>
+  <text x="30" y="54" className="fill-fd-foreground text-[10px]">messages　Reducer = 追加</text>
+  <text x="220" y="54" className="fill-fd-muted-foreground text-[9px]">并行分支各写一条，都保留</text>
+  <text x="30" y="72" className="fill-fd-foreground text-[10px]">pricing 　Reducer = 覆盖</text>
+  <text x="220" y="72" className="fill-fd-muted-foreground text-[9px]">后写的赢，要想清楚谁该赢</text>
+
+  <rect x="374" y="14" width="230" height="76" rx="10" className="fill-red-500/[0.05] stroke-red-500/25" />
+  <text x="388" y="34" className="fill-red-600 dark:fill-red-400 text-[10px] font-medium">最容易翻车的地方</text>
+  <text x="388" y="54" className="fill-fd-foreground text-[9px]">Reducer 定成覆盖，两个并行节点</text>
+  <text x="388" y="68" className="fill-fd-foreground text-[9px]">同时写 messages，丢一条且不报错</text>
+  <text x="388" y="83" className="fill-fd-muted-foreground text-[9px]">测试要专门覆盖并行写同一字段</text>
+
+  <path d="M188 90 L188 108" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a3m)" />
+
+  <rect x="16" y="112" width="108" height="44" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="70" y="139" textAnchor="middle" className="fill-fd-foreground text-[11px]">抓取</text>
+  <path d="M126 134 L138 134" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a3m)" />
+
+  <rect x="142" y="112" width="108" height="44" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="196" y="139" textAnchor="middle" className="fill-fd-foreground text-[11px]">分析</text>
+  <path d="M252 134 L264 134" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a3m)" />
+
+  <rect x="268" y="112" width="108" height="44" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="322" y="139" textAnchor="middle" className="fill-fd-foreground text-[11px]">定价</text>
+  <path d="M378 134 L390 134" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a3m)" />
+
+  <rect x="394" y="112" width="108" height="44" rx="9" className="fill-amber-500/12 stroke-amber-500/40" />
+  <text x="448" y="132" textAnchor="middle" className="fill-fd-foreground text-[11px]">interrupt</text>
+  <text x="448" y="147" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">人工审批</text>
+  <path d="M504 134 L516 134" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a3m)" />
+
+  <rect x="520" y="112" width="84" height="44" rx="9" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="562" y="139" textAnchor="middle" className="fill-fd-foreground text-[11px]">草稿</text>
+
+  <circle cx="70" cy="176" r="5" className="fill-fd-primary" />
+  <circle cx="196" cy="176" r="5" className="fill-fd-primary" />
+  <circle cx="322" cy="176" r="5" className="fill-fd-primary" />
+  <circle cx="448" cy="176" r="5" className="fill-fd-primary" />
+  <path d="M70 158 L70 170" className="stroke-fd-primary" strokeWidth="1.2" fill="none" />
+  <path d="M196 158 L196 170" className="stroke-fd-primary" strokeWidth="1.2" fill="none" />
+  <path d="M322 158 L322 170" className="stroke-fd-primary" strokeWidth="1.2" fill="none" />
+  <path d="M448 158 L448 170" className="stroke-fd-primary" strokeWidth="1.2" fill="none" />
+
+  <rect x="16" y="188" width="588" height="50" rx="10" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="30" y="208" className="fill-fd-foreground text-[11px] font-medium">Checkpointer</text>
+  <text x="126" y="208" className="fill-fd-muted-foreground text-[10px]">每个超级步之后自动落盘，按 thread id 组织</text>
+  <text x="30" y="228" className="fill-fd-muted-foreground text-[10px]">服务重启从最后一个 checkpoint 继续；副作用节点要两阶段提交，否则「已执行但未落盘」的窗口一崩就重复</text>
+
+  <path d="M448 244 Q260 300 200 250" className="stroke-amber-500" strokeWidth="1.5" fill="none" strokeDasharray="5 4" markerEnd="url(#a3r)" />
+  <text x="310" y="296" textAnchor="middle" className="fill-fd-foreground text-[10px]">time travel：回到任意历史 checkpoint，改中间状态重跑</text>
+  <text x="310" y="314" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">调试长流程时比从头跑一遍省一个数量级的时间和 Token</text>
+</svg>
+</Figure>
+
 ### 实施任务
 
 实现日本电商商品上架 Workflow：

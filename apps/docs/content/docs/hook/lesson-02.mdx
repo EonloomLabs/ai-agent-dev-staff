@@ -1,0 +1,97 @@
+---
+title: 第 2 课 · 大模型和普通程序，差在哪？
+description: 一个靠规则死板执行，一个靠理解生成，好产品把两者结合起来用
+---
+
+你有没有想过，为什么用计算器算数从来不会出错，但让 AI 帮你算个稍微复杂点的数学题，它有时候反而会算错？
+
+这一课讲清楚：大模型和你平时用的普通程序，根本是两套不同的逻辑。
+
+## 普通程序像自动售货机
+
+投币、按数字、掉货，规则写死了，1 号键永远出可乐，不会有例外。
+
+好处是极其精确、极其可靠。坏处是**只能处理设计好的情况**，你说「随便来点什么」，它是听不懂的。
+
+## 大模型像请来吃饭的师傅
+
+你不需要精确说「我要 300 克米饭配 200 克青菜」，你只需要说「我想吃点清淡的」，师傅就能理解你的意思，做出合理的菜。
+
+它处理的是**没有标准答案、需要理解意思**的事情，而不是死板的规则。
+
+<Figure caption="两条路各有各的强项，选错了路，再好的工具也不好用">
+<svg viewBox="0 0 470 190" role="img" aria-label="普通程序与大模型的对比">
+  <rect x="8" y="8" width="215" height="174" rx="12" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="115" y="32" textAnchor="middle" className="fill-fd-foreground text-[12px] font-medium">普通程序</text>
+  <text x="115" y="52" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">自动售货机</text>
+  <text x="24" y="82" className="fill-fd-foreground text-[11px]">规则提前写死</text>
+  <text x="24" y="104" className="fill-fd-foreground text-[11px]">同样输入永远同样输出</text>
+  <text x="24" y="126" className="fill-emerald-600 dark:fill-emerald-400 text-[11px]">强：精确、可靠、便宜</text>
+  <text x="24" y="148" className="fill-red-600 dark:fill-red-400 text-[11px]">弱：只认设计好的情况</text>
+  <text x="24" y="170" className="fill-fd-muted-foreground text-[10px]">算账、查库存、转账</text>
+
+  <rect x="247" y="8" width="215" height="174" rx="12" className="fill-fd-primary/[0.07] stroke-fd-primary/25" />
+  <text x="354" y="32" textAnchor="middle" className="fill-fd-foreground text-[12px] font-medium">大模型</text>
+  <text x="354" y="52" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">请来吃饭的师傅</text>
+  <text x="263" y="82" className="fill-fd-foreground text-[11px]">理解意思再生成</text>
+  <text x="263" y="104" className="fill-fd-foreground text-[11px]">同样输入可能不同输出</text>
+  <text x="263" y="126" className="fill-emerald-600 dark:fill-emerald-400 text-[11px]">强：灵活、能处理模糊要求</text>
+  <text x="263" y="148" className="fill-red-600 dark:fill-red-400 text-[11px]">弱：不保证精确、会说错</text>
+  <text x="263" y="170" className="fill-fd-muted-foreground text-[10px]">写文案、总结、聊天</text>
+</svg>
+</Figure>
+
+## 好产品是把两者搭配着用
+
+这也是为什么大模型能写文案、能聊天、能总结长文，这些事都没有唯一正确答案，靠的是理解加生成，不是查表。
+
+反过来，像计算 1234 乘以 5678 这种有唯一标准答案的事，普通程序（计算器）反而比大模型更快更准。因为大模型本质是在接话，不是在精确运算。虽然它现在也能算得八九不离十，但原理上就不是为这个设计的。
+
+正因为这样，很多真正好用的 AI 产品，其实是把两者**搭配着用**：
+
+- 需要理解意思、生成内容的部分交给大模型，比如「帮我把这段话润色一下」
+- 需要精确计算、查询数据库的部分交给普通程序，比如「查一下这个订单到底多少钱」
+
+后面会学到的 AI Agent，很大一部分工作，其实就是负责判断这一步该交给大模型理解，还是该交给普通程序精确执行，然后把两者串起来。
+
+## 常见问题
+
+<Accordions>
+<Accordion title="AI 现在数学也挺准的呀？">
+
+是的，新一代模型在算术和逻辑推理上已经进步很多，有些甚至内置了调用计算器或写代码验证的能力（这其实正是「两者搭配着用」的例子）。
+
+但底层逻辑仍然是理解加生成，遇到超出训练规律的复杂计算，还是可能出错。**重要数字务必自己复核。**
+
+</Accordion>
+<Accordion title="那是不是普通程序更笨？">
+
+不是笨，是分工不同。普通程序在规则明确的场景里比大模型更可靠、更便宜、更快。
+
+一个真实的判断标准：如果这件事你能写出一份「第一步做什么，第二步做什么」的完整说明书，且没有例外情况，那就该用普通程序，用 AI 是浪费钱还容易出错。
+
+</Accordion>
+</Accordions>
+
+## 本课自测
+
+<Accordions>
+<Accordion title="你手头有哪三件事，其实更适合用普通程序（Excel 公式、现成软件）而不是 AI？">
+
+参考方向：算工资、按固定条件筛数据、生成固定格式的表格编号。
+
+判断依据就一条：**规则能不能写死，有没有例外。** 能写死且没例外的，用 AI 反而更慢更贵还可能出错。
+
+</Accordion>
+<Accordion title="为什么同一个问题问 AI 两次，答案可能不一样？">
+
+因为它是按概率接话的，每次接的时候都在若干个候选里挑，不一定每次挑同一个。这不是 bug，是它的工作方式。
+
+这也意味着：**任何需要「每次结果必须完全一致」的场景，都不能直接交给它。**
+
+</Accordion>
+</Accordions>
+
+> **小结**：普通程序靠规则死板执行，胜在精确可靠；大模型靠理解加生成处理没有标准答案的事，胜在灵活。好产品往往是把两者结合起来用。
+
+**下一课**：[第 3 课 · AI 现在做不到什么？](/docs/hook/lesson-03)

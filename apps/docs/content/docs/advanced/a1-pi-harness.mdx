@@ -60,6 +60,55 @@ description: 精读一个最小 Agent Harness 参考实现的包边界与源码�
 11. 源码阅读方法：入口、状态、不变量、失败路径
 12. Native Harness 与 Pi 事件映射
 
+## 包边界与职责划分
+
+<Figure caption="右边这条线是评估任何 Harness 的核心标准。划得清楚，你换模型、换工具、换 UI 都不用碰循环代码；划不清楚，想换个 Provider 却发现要改状态机">
+<svg viewBox="0 0 620 320" role="img" aria-label="Pi 的包边界与核心职责划分">
+  <defs>
+    <marker id="a1m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+  </defs>
+
+  <text x="16" y="22" className="fill-fd-muted-foreground text-[10px]">包依赖方向</text>
+
+  <rect x="16" y="30" width="290" height="60" rx="9" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="30" y="50" className="fill-fd-foreground text-[11px] font-medium">packages/coding-agent</text>
+  <text x="30" y="68" className="fill-fd-muted-foreground text-[9px]">read / search / edit / bash</text>
+  <text x="30" y="82" className="fill-fd-muted-foreground text-[9px]">Workspace Root · Protected Path · 审批</text>
+  <path d="M161 90 L161 106" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a1m)" />
+
+  <rect x="16" y="110" width="290" height="74" rx="9" className="fill-emerald-500/12 stroke-emerald-500/40" />
+  <text x="30" y="130" className="fill-fd-foreground text-[11px] font-medium">packages/agent　最小核心</text>
+  <text x="30" y="148" className="fill-fd-muted-foreground text-[9px]">Agent Loop · 消息状态 · 事件流</text>
+  <text x="30" y="162" className="fill-fd-muted-foreground text-[9px]">Context Transform · abort 与错误传播</text>
+  <text x="30" y="176" className="fill-fd-muted-foreground text-[9px]">headless 嵌入 · JSON Event Stream</text>
+  <path d="M161 184 L161 200" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a1m)" />
+
+  <rect x="16" y="204" width="290" height="60" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="30" y="224" className="fill-fd-foreground text-[11px] font-medium">packages/ai</text>
+  <text x="30" y="242" className="fill-fd-muted-foreground text-[9px]">Provider 抽象与统一消息边界</text>
+  <text x="30" y="256" className="fill-fd-muted-foreground text-[9px]">对应你基础版第 2 周的 Model Gateway</text>
+
+  <rect x="326" y="30" width="278" height="112" rx="10" className="fill-emerald-500/10 stroke-emerald-500/30" />
+  <text x="340" y="52" className="fill-fd-foreground text-[11px] font-medium">核心保留的职责</text>
+  <text x="340" y="74" className="fill-fd-foreground text-[10px]">循环怎么转、什么时候停</text>
+  <text x="340" y="92" className="fill-fd-foreground text-[10px]">消息状态怎么累积</text>
+  <text x="340" y="110" className="fill-fd-foreground text-[10px]">发什么事件、事件长什么样</text>
+  <text x="340" y="130" className="fill-fd-muted-foreground text-[9px]">这三样换宿主也不该变</text>
+
+  <rect x="326" y="154" width="278" height="118" rx="10" className="fill-amber-500/12 stroke-amber-500/35" />
+  <text x="340" y="176" className="fill-fd-foreground text-[11px] font-medium">交给宿主的职责</text>
+  <text x="340" y="198" className="fill-fd-foreground text-[10px]">模型怎么调（Provider 实现）</text>
+  <text x="340" y="216" className="fill-fd-foreground text-[10px]">工具怎么执行、有没有权限</text>
+  <text x="340" y="234" className="fill-fd-foreground text-[10px]">状态存哪、怎么渲染</text>
+  <text x="340" y="254" className="fill-fd-muted-foreground text-[9px]">你的 Tool Runtime 和 Policy Gate 接在这一侧</text>
+
+  <text x="310" y="298" textAnchor="middle" className="fill-red-600 dark:fill-red-400 text-[10px]">动手挑战：不看代码，用四十行复刻这个循环，再对照你砍掉了什么</text>
+  <text x="310" y="313" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">砍掉的每一处标注：必要复杂度还是可选复杂度</text>
+</svg>
+</Figure>
+
 ## 实施任务
 
 - 阅读 Pi `packages/ai`、`packages/agent` 与 `packages/coding-agent` 的关键入口

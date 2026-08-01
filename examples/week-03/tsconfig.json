@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "#impl": ["./src/tool-runtime.ts"]
+    }
+  },
+  "include": ["src", "solution"]
+}

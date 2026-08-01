@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "#impl": ["./src/platform.ts"]
+    }
+  },
+  "include": ["src", "solution"]
+}

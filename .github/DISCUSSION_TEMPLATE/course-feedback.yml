@@ -1,0 +1,29 @@
+title: "[课程反馈] "
+labels: ["课程反馈"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 内容有错（事实、代码、链接）
+        - 讲不清楚，看不懂
+        - 起手代码的测试有问题
+        - 建议补充内容
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 哪一页
+      placeholder: /docs/basic/week-06 的「RRF 融合」那一段
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体说明
+      description: 如果是内容有错，请说明正确的应该是什么，最好带来源
+    validations:
+      required: true

@@ -63,6 +63,64 @@ description: 理解什么时候不应该使用 Multi-Agent，以及必须用时�
 18. Fan-out / Fan-in、Quorum 与 Straggler Control
 19. Recursive Delegation / Agent Loop Prevention
 
+## 隔离与预算传播
+
+<Figure caption="预算必须从父向下扣减，不是每个子 Agent 各算各的。不做传播，一个 Supervisor 派五个子任务，实际花费就是五倍。这是 Multi-Agent 成本失控的头号原因">
+<svg viewBox="0 0 620 340" role="img" aria-label="Multi-Agent 的隔离边界与预算传播">
+  <defs>
+    <marker id="a6m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
+    </marker>
+  </defs>
+
+  <rect x="196" y="14" width="228" height="52" rx="10" className="fill-amber-500/12 stroke-amber-500/40" />
+  <text x="310" y="34" textAnchor="middle" className="fill-fd-foreground text-[11px] font-medium">Supervisor</text>
+  <text x="310" y="52" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">持有全局预算与 deadline，负责派发与聚合</text>
+
+  <path d="M310 66 L310 82 L84 82 L84 100" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a6m)" />
+  <path d="M310 82 L232 82 L232 100" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a6m)" />
+  <path d="M310 82 L388 82 L388 100" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a6m)" />
+  <path d="M310 82 L536 82 L536 100" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#a6m)" />
+
+  <rect x="16" y="104" width="136" height="58" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="84" y="124" textAnchor="middle" className="fill-fd-foreground text-[10px]">Market Researcher</text>
+  <text x="84" y="140" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">分到 30% 预算</text>
+  <text x="84" y="154" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">超时可丢弃降级</text>
+
+  <rect x="164" y="104" width="136" height="58" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="232" y="124" textAnchor="middle" className="fill-fd-foreground text-[10px]">Pricing Analyst</text>
+  <text x="232" y="140" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">分到 25% 预算</text>
+  <text x="232" y="154" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">超时可丢弃降级</text>
+
+  <rect x="320" y="104" width="136" height="58" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
+  <text x="388" y="124" textAnchor="middle" className="fill-fd-foreground text-[10px]">Copywriter</text>
+  <text x="388" y="140" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">分到 25% 预算</text>
+  <text x="388" y="154" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">超时可丢弃降级</text>
+
+  <rect x="468" y="104" width="136" height="58" rx="9" className="fill-emerald-500/12 stroke-emerald-500/35" />
+  <text x="536" y="124" textAnchor="middle" className="fill-fd-foreground text-[10px]">Compliance Reviewer</text>
+  <text x="536" y="140" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">分到 20% 预算</text>
+  <text x="536" y="154" textAnchor="middle" className="fill-red-600 dark:fill-red-400 text-[9px]">缺不得，必须等到</text>
+
+  <rect x="16" y="178" width="288" height="98" rx="10" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="30" y="198" className="fill-fd-foreground text-[11px] font-medium">四类隔离，缺一不可</text>
+  <text x="30" y="219" className="fill-fd-foreground text-[10px]">Context　只给它这个子任务需要的</text>
+  <text x="30" y="237" className="fill-fd-foreground text-[10px]">Tool　　 只给它这一步用得到的</text>
+  <text x="30" y="255" className="fill-fd-foreground text-[10px]">Memory　 不共享长期记忆</text>
+  <text x="30" y="270" className="fill-fd-foreground text-[10px]">凭据　　 任务级短期，最容易被漏掉</text>
+
+  <rect x="316" y="178" width="288" height="98" rx="10" className="fill-red-500/[0.05] stroke-red-500/25" />
+  <text x="330" y="198" className="fill-red-600 dark:fill-red-400 text-[11px] font-medium">递归派发失控</text>
+  <text x="330" y="219" className="fill-fd-foreground text-[10px]">子 Agent 又派子 Agent，层层嵌套</text>
+  <text x="330" y="237" className="fill-fd-foreground text-[10px]">极端情况 A 派给 B、B 又派回 A</text>
+  <text x="330" y="257" className="fill-fd-muted-foreground text-[9px]">防护：派发深度上限 + 调用链路径记录检测环</text>
+  <text x="330" y="271" className="fill-fd-muted-foreground text-[9px]">子 Agent 默认不给派发工具</text>
+
+  <text x="310" y="304" textAnchor="middle" className="fill-fd-foreground text-[11px]">做完先别急着上：跑单 Agent 对照，四个维度比一遍</text>
+  <text x="310" y="322" textAnchor="middle" className="fill-red-600 dark:fill-red-400 text-[10px]">成功率没有显著优势就回退单 Agent，并写清楚为什么</text>
+</svg>
+</Figure>
+
 ## 实施任务
 
 实现日本电商运营多 Agent：
