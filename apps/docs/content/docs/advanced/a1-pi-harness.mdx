@@ -6,13 +6,13 @@ description: 精读一个最小 Agent Harness 参考实现的包边界与源码�
 **本模块产出**：`pi-adapter`、最小 Coding Agent Demo、不少于 2 页的对照报告 · **对应总课表**：第 5 周
 
 <Callout title="教材可替换">
-参考实现默认使用 Pi。若 Pi 停止维护或大幅重构，可替换为 Claude Agent SDK、OpenAI Agents SDK 或 OpenCode 等最小 Harness 级实现做同等源码分析，学习目标与验收不变。基础版学习者不学本模块。
+参考实现默认使用 Pi。若 Pi 停止维护或大幅重构，可替换为 Claude Agent SDK、OpenAI Agents SDK 或 OpenCode 等最小 Harness 级实现做同等源码分析，学习目标与验收不变。程序员基础版学习者不学本模块。
 </Callout>
 
 ## 学前自测
 
 <details>
-<summary>1. 你在基础版第 4 周手写过 Agent Loop。现在读别人的实现，你打算先看哪三个东西？</summary>
+<summary>1. 你在程序员基础版第 4 周手写过 Agent Loop。现在读别人的实现，你打算先看哪三个东西？</summary>
 
 入口（一次 Run 从哪个函数开始）、状态（循环之间靠什么数据结构传递）、失败路径（错误在哪里被捕获、怎么向上传播）。绝大多数人读源码从头往下顺着读，效率极低。带着这三个问题读，一个下午能读透一个 Harness。
 
@@ -88,7 +88,7 @@ description: 精读一个最小 Agent Harness 参考实现的包边界与源码�
   <rect x="16" y="204" width="290" height="60" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
   <text x="30" y="224" className="fill-fd-foreground text-[11px] font-medium">packages/ai</text>
   <text x="30" y="242" className="fill-fd-muted-foreground text-[9px]">Provider 抽象与统一消息边界</text>
-  <text x="30" y="256" className="fill-fd-muted-foreground text-[9px]">对应你基础版第 2 周的 Model Gateway</text>
+  <text x="30" y="256" className="fill-fd-muted-foreground text-[9px]">对应你程序员基础版第 2 周的 Model Gateway</text>
 
   <rect x="326" y="30" width="278" height="112" rx="10" className="fill-emerald-500/10 stroke-emerald-500/30" />
   <text x="340" y="52" className="fill-fd-foreground text-[11px] font-medium">核心保留的职责</text>
@@ -112,7 +112,7 @@ description: 精读一个最小 Agent Harness 参考实现的包边界与源码�
 ## 实施任务
 
 - 阅读 Pi `packages/ai`、`packages/agent` 与 `packages/coding-agent` 的关键入口
-- 用 Pi Agent Core 接入基础版第 2 到 3 周的 Model Gateway 与 Tool Runtime
+- 用 Pi Agent Core 接入程序员基础版第 2 到 3 周的 Model Gateway 与 Tool Runtime
 - 实现一个只允许在测试 Workspace 内 read / search / edit / bash 的最小 Coding Agent
 - 编写 `pi-adapter`，把 Pi 事件转换为统一 `AgentEvent`
 - 注入模型失败、工具失败、取消和越权写入，验证失败路径
@@ -160,7 +160,7 @@ description: 精读一个最小 Agent Harness 参考实现的包边界与源码�
 <details>
 <summary>2. 你的 Coding Agent 能被诱导写到 Workspace 之外吗？你试了几种方式？</summary>
 
-至少要试相对路径穿越、软链接、绝对路径、以及通过 bash 工具间接写入四种。前三种在基础版第 3 周已经防过，第四种是 Coding Agent 特有的：`edit` 工具防住了，但 `bash` 里一句重定向就绕过去了。这就是为什么权限必须在 Executor 层统一拦，不能按工具各自实现。
+至少要试相对路径穿越、软链接、绝对路径、以及通过 bash 工具间接写入四种。前三种在程序员基础版第 3 周已经防过，第四种是 Coding Agent 特有的：`edit` 工具防住了，但 `bash` 里一句重定向就绕过去了。这就是为什么权限必须在 Executor 层统一拦，不能按工具各自实现。
 
 </details>
 

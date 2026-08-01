@@ -62,7 +62,7 @@ Architecture Decision Record，一份记录某个技术决策的背景、可选�
 
 这一周最重要的一条架构不变量，用一张图就能说清：
 
-<Figure caption="箭头只能向内。contracts 不 import 任何实现，实现之间也不互相 import。守住这一条，第 9 周的双 Runtime 和进阶版的 exit drill 才做得成；守不住，每加一个框架都要改一遍业务代码">
+<Figure caption="箭头只能向内。contracts 不 import 任何实现，实现之间也不互相 import。守住这一条，第 9 周的双 Runtime 和程序员进阶版的 exit drill 才做得成；守不住，每加一个框架都要改一遍业务代码">
 <svg viewBox="0 0 620 330" role="img" aria-label="依赖方向指向 contracts 的架构图">
   <defs>
     <marker id="w1m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
@@ -94,7 +94,7 @@ Architecture Decision Record，一份记录某个技术决策的背景、可选�
 
   <rect x="454" y="140" width="150" height="40" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
   <text x="529" y="157" textAnchor="middle" className="fill-fd-foreground text-[11px]">adapter-langgraph</text>
-  <text x="529" y="172" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">进阶版 A3</text>
+  <text x="529" y="172" textAnchor="middle" className="fill-fd-muted-foreground text-[9px]">程序员进阶版 A3</text>
   <path d="M452 160 L409 160" className="stroke-fd-primary" strokeWidth="1.4" fill="none" markerEnd="url(#w1m)" />
 
   <rect x="76" y="252" width="158" height="40" rx="9" className="fill-fd-primary/10 stroke-fd-primary/30" />
@@ -131,7 +131,7 @@ Architecture Decision Record，一份记录某个技术决策的背景、可选�
 
 ## 验收标准
 
-**核心档（基础版毕业线）**
+**核心档（程序员基础版毕业线）**
 
 - `pnpm test` 可运行
 - `docker compose up` 可启动基础设施

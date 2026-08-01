@@ -3,10 +3,10 @@ title: 第 9 周 · Runtime 平台化最小实现 + 可观测性/Eval/Security �
 description: 从一个 Agent 升级到 Agent 平台，建立追踪、评测与安全的最小可行版本
 ---
 
-**本周产出**：Agent Registry、Trace Explorer、Eval Center 基线、Policy Center 基础版 · **预计投入**：15 到 20 小时 · **对应原 24 周编号**：第 17 到 20 周
+**本周产出**：Agent Registry、Trace Explorer、Eval Center 基线、Policy Center 程序员基础版 · **预计投入**：15 到 20 小时 · **对应原 24 周编号**：第 17 到 20 周
 
 <Callout title="分档说明">
-五 Runtime 全集（含 Pi / LangGraph / LangChain）、Eval 方法论全集、Security 完整攻击测试集与供应链治理均为[进阶版](/docs/advanced)内容（模块 A5、附录 B、附录 C），本周只要求最小可行版本。
+五 Runtime 全集（含 Pi / LangGraph / LangChain）、Eval 方法论全集、Security 完整攻击测试集与供应链治理均为[程序员进阶版](/docs/advanced)内容（模块 A5、附录 B、附录 C），本周只要求最小可行版本。
 </Callout>
 
 ## 学前自测
@@ -43,7 +43,7 @@ LLM Judge 本身有偏差、有成本、结果不完全稳定，而且它评不�
 
 从一个 Agent 升级到 Agent 平台的最小可行版本，并建立基本的可观测性、评测与安全能力。
 
-这一周是基础版的收敛周，把前八周的组件装配成一个有统一入口、统一策略、统一观测的平台。
+这一周是程序员基础版的收敛周，把前八周的组件装配成一个有统一入口、统一策略、统一观测的平台。
 
 ## 课程内容
 
@@ -78,8 +78,8 @@ LLM Judge 本身有偏差、有成本、结果不完全稳定，而且它评不�
 
 ## 平台最小形态
 
-<Figure caption="基础版只要求两个 Adapter，但下面四根柱子必须是共用的。共用了，进阶版 A5 把 Adapter 扩到五个时才不用重做；不共用，每加一个框架就要重写一遍观测和评测">
-<svg viewBox="0 0 620 272" role="img" aria-label="基础版 Agent 平台最小形态">
+<Figure caption="程序员基础版只要求两个 Adapter，但下面四根柱子必须是共用的。共用了，程序员进阶版 A5 把 Adapter 扩到五个时才不用重做；不共用，每加一个框架就要重写一遍观测和评测">
+<svg viewBox="0 0 620 272" role="img" aria-label="程序员基础版 Agent 平台最小形态">
   <defs>
     <marker id="w9m" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
       <path d="M0,0 L9,4.5 L0,9 z" className="fill-fd-primary" />
@@ -181,11 +181,11 @@ PolicyDecision
 
 ## Agent OS 里程碑
 
-完成 Agent Registry、Trace Explorer、Eval Center 基线与 Policy Center 基础版。
+完成 Agent Registry、Trace Explorer、Eval Center 基线与 Policy Center 程序员基础版。
 
 ## 验收标准
 
-**核心档（基础版毕业线）**
+**核心档（程序员基础版毕业线）**
 
 - Agent Definition 与 Runtime 解耦，可选择 Native / Mastra Runtime，每个 Run 固定版本
 - 成本和权限策略统一生效，Adapter 能力不足时显式失败
@@ -196,7 +196,7 @@ PolicyDecision
 - 完成基本攻击测试集，MCP description / annotation 与 Tool output 不能修改系统策略或扩大权限
 - Secret 只以任务级短期凭据注入，不进入 Prompt、Session、Trace 或 Artifact
 
-> 进阶档验收见[进阶版](/docs/advanced)模块 A5、附录 B、附录 C。
+> 进阶档验收见[程序员进阶版](/docs/advanced)模块 A5、附录 B、附录 C。
 
 ## 学后自测
 

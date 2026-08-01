@@ -14,7 +14,7 @@ description: 掌握 LangChain 最有价值的组件生态，用反腐层接入�
 <details>
 <summary>1. 什么是 Anti-Corruption Layer？为什么叫反腐？</summary>
 
-领域驱动设计里的概念：在两个模型之间放一层翻译，防止外部系统的概念污染自己的领域模型。腐化指的是外部类型渗透进核心业务代码之后，你的模型逐渐变成外部系统的形状，最后想换掉它却发现改不动了。你从基础版第 1 周立下的「业务包不 import 框架私有类型」这条规矩，就是在防这个。
+领域驱动设计里的概念：在两个模型之间放一层翻译，防止外部系统的概念污染自己的领域模型。腐化指的是外部类型渗透进核心业务代码之后，你的模型逐渐变成外部系统的形状，最后想换掉它却发现改不动了。你从程序员基础版第 1 周立下的「业务包不 import 框架私有类型」这条规矩，就是在防这个。
 
 </details>
 
@@ -65,7 +65,7 @@ Contract Test：用同一批输入输出契约测试 Adapter，锁版本 + CI �
 实现 `langchain-adapter`：
 
 - 把统一 `ModelRequest`、`ToolContract`、`RetrieverContract` 转换为 LangChain 类型
-- 使用 Runnable 组合商品研究流程，但复用基础版第 3 周 Tool Runtime
+- 使用 Runnable 组合商品研究流程，但复用程序员基础版第 3 周 Tool Runtime
 - 将 Callback / Stream Event 转换为统一 `AgentEvent`
 - 运行 Native 与 LangChain 配对基准，并执行升级兼容测试
 

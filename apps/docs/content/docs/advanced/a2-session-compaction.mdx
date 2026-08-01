@@ -5,8 +5,8 @@ description: 把基本 Session Log 升级为可分支、可压缩、可回放的
 
 **本模块产出**：`SessionStore`（append-only JSONL、branch / fork / replay）、`SkillRegistry`、`ExtensionRuntime` · **对应总课表**：第 6 周进阶档
 
-<Callout title="这是进阶版与基础版的核心分水岭">
-基础版第 5 周只教精简版 `ContextEngine`（budget / transform）加基本 Session Log，不要求 branch / fork / replay 或压缩保真度测试。本模块补齐完整的 Session 深度实现，再叠加 Skills / Extensions。
+<Callout title="这是程序员进阶版与程序员基础版的核心分水岭">
+程序员基础版第 5 周只教精简版 `ContextEngine`（budget / transform）加基本 Session Log，不要求 branch / fork / replay 或压缩保真度测试。本模块补齐完整的 Session 深度实现，再叠加 Skills / Extensions。
 </Callout>
 
 ## 学前自测
@@ -43,7 +43,7 @@ branch 是在同一个 Session 内部从某个节点长出一条新路径，共�
 
 ### 学习目标
 
-把基础版的基本 Session Log 升级为可分支、可压缩、可回放的完整会话系统。
+把程序员基础版的基本 Session Log 升级为可分支、可压缩、可回放的完整会话系统。
 
 ### 课程内容
 
@@ -53,7 +53,7 @@ branch 是在同一个 Session 内部从某个节点长出一条新路径，共�
 4. 压缩前后事实、指令、开放任务与来源保真
 5. Context Rot、Lost-in-the-middle 与敏感性测试
 6. Session 数据保留、删除和租户隔离
-7. Prompt Registry、版本、变量、依赖和回滚（若基础版未覆盖，在此补齐）
+7. Prompt Registry、版本、变量、依赖和回滚（若程序员基础版未覆盖，在此补齐）
 
 ### 实施任务
 
@@ -136,7 +136,7 @@ Web Console 可浏览 Session Tree、对比分支、查看 compaction 摘要并�
 - **「对话太长了怎么办？」**：中级答摘要压缩，Senior 答压缩加保真度门禁。把你测出的丢失率和约束丢失案例讲出来，档次立刻拉开。
 - **「用户想回到几轮之前重新试一次，怎么实现？」**：答事件日志加 branch，讲清共享历史的所有权和删除语义。这题很多人只想到重开一个对话。
 - **「你怎么保证 Agent 不违反用户之前给的约束？」**：这是动手挑战直接对应的问题。答约束要单独提取存储、不能只靠压缩后的摘要携带。能说出这个设计的人非常少。
-- **「插件体系怎么做安全隔离？」**：答信任等级、权限白名单、超时中断、失败不污染主日志四层。和基础版第 8 周的 MCP 安全串起来讲，形成完整的第三方代码治理观点。
+- **「插件体系怎么做安全隔离？」**：答信任等级、权限白名单、超时中断、失败不污染主日志四层。和程序员基础版第 8 周的 MCP 安全串起来讲，形成完整的第三方代码治理观点。
 - **场景题**：「Session 数据要不要给用户导出和删除？」答要，讲级联删除范围（含派生的摘要），顺带引到 [A9 责任与合规](/docs/advanced/a9-responsibility)。
 
 ## 复习与延伸

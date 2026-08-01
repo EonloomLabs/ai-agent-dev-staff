@@ -5,8 +5,8 @@ description: 掌握确定性 Workflow、显式状态管理，以及跨进程跨�
 
 **本模块产出**：`langgraph-adapter`、商品上架状态图、Approval Center · **对应总课表**：第 10–11 周
 
-<Callout title="原基础版内容">
-2026-07-21 起整体迁移进阶版，基础版不再教授。学习目标与验收标准与修订前完全一致，只是不再属于基础版毕业要求。
+<Callout title="原程序员基础版内容">
+2026-07-21 起整体迁移程序员进阶版，程序员基础版不再教授。学习目标与验收标准与修订前完全一致，只是不再属于程序员基础版毕业要求。
 </Callout>
 
 ## 学前自测
@@ -26,7 +26,7 @@ Reducer 定义某个状态字段收到新值时怎么合并。需要它是因为
 </details>
 
 <details>
-<summary>3. Checkpoint 和你在基础版第 7 周做的 Mastra Snapshot，本质区别在哪？</summary>
+<summary>3. Checkpoint 和你在程序员基础版第 7 周做的 Mastra Snapshot，本质区别在哪？</summary>
 
 本质相同，都是把执行状态持久化以支持恢复。差别在粒度和显式程度：Checkpointer 是每个超级步之后自动落盘，且支持 time travel（回到任意历史 checkpoint 重新走）。time travel 是 Snapshot 通常不提供的能力，它让调试和「改一个中间状态重跑」成为可能。
 
@@ -245,7 +245,7 @@ Reducer 定义某个状态字段收到新值时怎么合并。需要它是因为
 2. 商品上架状态图，每个节点可独立测试
 3. Approval Center：审批、拒绝、修改后重试、超时策略
 4. 三类破坏性测试：Schema 升级、checkpoint 损坏、并发恢复
-5. `docs/langgraph-vs-mastra.md`：与基础版第 7 周 Mastra Workflow 的对照报告
+5. `docs/langgraph-vs-mastra.md`：与程序员基础版第 7 周 Mastra Workflow 的对照报告
 
 ## 面试考点
 
