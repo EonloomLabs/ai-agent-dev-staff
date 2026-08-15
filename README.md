@@ -9,7 +9,7 @@
 | 册 | 定位 | 源文件 | 站点路径 |
 | --- | --- | --- | --- |
 | **程序员基础版** | 就业上岗：约 10 周精简主线，完成可演示、可部署的 Agent OS 与求职作品集 | [`apps/docs/content/docs/basic/`](./apps/docs/content/docs/basic/) | `/docs/basic` |
-| **程序员进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangGraph 状态编排、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A、AG-UI 深度版、责任与合规，附选修 F / E 轨道 | [`apps/docs/content/docs/advanced/`](./apps/docs/content/docs/advanced/) | `/docs/advanced` |
+| **程序员进阶版** | Senior / Staff 竞争力：Pi 源码精读、LangGraph 状态编排、LangChain Adapter、多框架配对与 exit drill、Runtime 平台化、Multi-Agent、A2A、AG-UI 深度版、责任与合规、Agno 跨语言 Runtime，附选修 F / E 轨道 | [`apps/docs/content/docs/advanced/`](./apps/docs/content/docs/advanced/) | `/docs/advanced` |
 
 课程不再维护独立打卡表，学习进度以各页面的验收标准为准。旧的单文件 `COURSE-BASIC.md`、`COURSE-ADVANCED.md`、`SYLLABUS*.md` 全部移入 [`docs/archive/`](./docs/archive/)，只作历史快照，不再更新。要改课程，改站点的 MDX。
 
@@ -24,7 +24,7 @@
 
 原生模型协议 → Native Agent Harness → RAG → Mastra Agent OS → Production（程序员基础版主线，不含 LangGraph/AG-UI 深度实现）
 
-毕业项目：**Agent OS（Agent Platform）**——两册共建同一个项目，但不再共用同一条 24 周时间轴。程序员基础版交付可上线的精简形态（Native / Mastra 双 Runtime），程序员进阶版升级为五 Runtime 多框架平台（含 Pi / LangGraph / LangChain）并补齐生产级治理与自定义 AG-UI 前端。
+毕业项目：**Agent OS（Agent Platform）**——两册共建同一个项目，但不再共用同一条 24 周时间轴。程序员基础版交付可上线的精简形态（Native / Mastra 双 Runtime），程序员进阶版升级为六 Runtime 多框架平台（Native / Pi / LangChain / LangGraph / Mastra 五个同进程 TypeScript，加上 Agno 这一个跨语言跨进程）并补齐生产级治理与自定义 AG-UI 前端。
 
 ## 24 周总课表归属（内容基准，不代表程序员基础版实际学习周期）
 
@@ -40,7 +40,7 @@
 | 12 | LangChain 生态 Adapter | 程序员进阶版 A4 |
 | 13–15 | Mastra Agent / Workflow / Memory / MCP / Server | 程序员基础版 |
 | 16 | 事件驱动异步 Agent | 程序员基础版 |
-| 17 | Runtime 平台化（程序员基础版最小实现，仅 Native / Mastra 双 Adapter；五 Runtime 全集与 exit drill → 程序员进阶版 A5） | 双册 |
+| 17 | Runtime 平台化（程序员基础版最小实现，仅 Native / Mastra 双 Adapter；五 Runtime 全集与 exit drill → 程序员进阶版 A5，跨语言 Runtime → A10） | 双册 |
 | 18–19 | Tracing 与 Eval（程序员基础版仅基本追踪 + 自动化回归测试；四层 Eval Center / 消融 / 置信区间全集 → 程序员进阶版附录 B / C） | 双册（程序员基础版精简） |
 | 20 | Security（程序员基础版仅基本权限沙箱与输入校验；完整攻击测试集与供应链治理 → 程序员进阶版附录 B） | 双册（程序员基础版精简） |
 | 21–22 | Multi-Agent、A2A 与平台互操作 | 程序员进阶版 A6 / A7 |
@@ -80,6 +80,7 @@
 ## 设计决策
 
 - [ADR-001：AI Agent 框架教学策略](docs/decisions/ADR-001-framework-teaching-strategy.md)
+- [ADR-002：跨语言 Runtime 的教学定位（Agno / AgentOS）](docs/decisions/ADR-002-cross-language-runtime.md)
 - [课程优化路线图（对标 microsoft/AI-For-Beginners）](docs/COURSE-ROADMAP.md)
 - [视频规划](docs/VIDEO-PLAN.md)：文字免费公开，视频是收费产品，两者怎么分工
 
@@ -99,10 +100,13 @@ packages/
   adapter-langgraph/         # 第10-11周（程序员进阶版 A3，程序员基础版不再教授）：LangGraph.js StateGraph 适配
   adapter-langchain/         # 第12周（程序员进阶版 A4）：LangChain.js 工具/消息 Anti-Corruption Layer
   adapter-mastra/            # 第13-15周：Mastra Agent OS 主实现适配
+  runtime-agno/              # 进阶版 A10：跨进程跨语言 Runtime，A2A 客户端 + 事件映射 + 策略覆盖率
   eval-kit/                  # 第18-19周：统一 EvalCase/EvalResult 对照实验工具
+services/
+  agno-os/                   # 进阶版 A10 的 Python 侧：最小 AgentOS 服务（唯一的非 TS 目录，不进 workspace）
 ```
 
-技术栈：TS-only（全仓 TypeScript），pnpm workspaces + Turborepo。语言与 LangGraph/LangChain 用 JS 版本、Mastra 用 `@mastra/core`（不是 CLI 包 `mastra`）、Pi 用 `@earendil-works/pi-ai` / `@earendil-works/pi-agent-core`（注意：npm 上无 scope 的 `pi-ai` / `pi-agent-core` 是无关的占位包，不要误装）。每个包都已验证 `pnpm typecheck` / `pnpm test` 通过，`adapter-*` 与 `harness-pi` 都在跑真实的 LangGraph / LangChain / Mastra / Pi 依赖，只是还不需要真实模型 API Key（工具执行走 `@agent-os/tool-runtime`，模型调用点留给对应周次的课程练习去接真实 Provider）。
+技术栈：packages 与 apps 全部 TypeScript，pnpm workspaces + Turborepo。唯一例外是 `services/agno-os/`（Python），它不在 pnpm workspace 里，也不进 `pnpm test` / `pnpm typecheck`，理由见 [ADR-002](docs/decisions/ADR-002-cross-language-runtime.md)。它有一条独立的语法校验 `pnpm agno:check`。语言与 LangGraph/LangChain 用 JS 版本、Mastra 用 `@mastra/core`（不是 CLI 包 `mastra`）、Pi 用 `@earendil-works/pi-ai` / `@earendil-works/pi-agent-core`（注意：npm 上无 scope 的 `pi-ai` / `pi-agent-core` 是无关的占位包，不要误装）。每个包都已验证 `pnpm typecheck` / `pnpm test` 通过，`adapter-*` 与 `harness-pi` 都在跑真实的 LangGraph / LangChain / Mastra / Pi 依赖，只是还不需要真实模型 API Key（工具执行走 `@agent-os/tool-runtime`，模型调用点留给对应周次的课程练习去接真实 Provider）。
 
 ```bash
 pnpm install
@@ -110,7 +114,10 @@ pnpm docs:dev      # 启动文档站开发服务器
 pnpm docs:build    # 构建文档站
 pnpm build         # 通过 turbo 跑全仓 build（含所有 packages 的 typecheck）
 pnpm test          # 跑全仓测试（不含 examples）
+pnpm agno:check    # services/agno-os 的 Python 语法校验（不含依赖与运行期）
 ```
+
+**关于 CI**：本仓库目前**没有接任何 CI**（`.github/` 下只有 Discussion 模板，无 `workflows/`）。上面这些命令需要在本地跑。文档里出现的「不进 CI」是给将来接 CI 时的约束，不是对现状的描述。
 
 ## 起手代码仓（examples/）
 
@@ -126,27 +133,27 @@ pnpm test          # 跑全仓测试（不含 examples）
 
 ```bash
 pnpm --filter @agent-os/example-week-03 test   # 起手，预期全红
-pnpm examples:test:solution                    # 参考解，必须全绿（CI 跑这条）
+pnpm examples:test:solution                    # 参考解，必须全绿
 ```
 
-`examples/` **不参与**根目录的 `pnpm test` 和 `pnpm typecheck`：起手代码本来就该是红的，让它进主测试会让 CI 长期失败。每个例子的 `src/` 是 stub、`solution/` 是参考解，测试通过 `#impl` 别名切换，同一份规格两边都能跑——`solution` 全绿是这套规格可满足的证明。详见 [examples/README.md](./examples/README.md)。
+`examples/` **不参与**根目录的 `pnpm test` 和 `pnpm typecheck`：起手代码本来就该是红的，让它进主测试会让整个仓库长期处于失败状态。每个例子的 `src/` 是 stub、`solution/` 是参考解，测试通过 `#impl` 别名切换，同一份规格两边都能跑——`solution` 全绿是这套规格可满足的证明。详见 [examples/README.md](./examples/README.md)。
 
-文档站共 53 个页面，四条产品线全部按课 / 按模块拆页：
+文档站共 54 个页面，四条产品线全部按课 / 按模块拆页：
 
 ```text
 /docs                          总览与选课判断
 /docs/hook                     小白科普版导读
   /docs/hook/lesson-01..12     12 节小课（认知 → 边界 → Agent → 判断 → 动手）
 /docs/general                  超级普通版导读 + 提示词公式
-  /docs/general/common         人人必会 12 场景
+  /docs/general/common         人人必会 18 场景
   /docs/general/{8 个岗位}      product / operation / design / finance
-                               sales / service / hr / admin，各 12 场景
+                               sales / service / hr / admin，各 18 场景
   /docs/general/workflow       把单次提问串成流程
   /docs/general/checklist      交付前自查清单
 /docs/basic                    程序员基础版导读
   /docs/basic/week-01..10      逐周页面
 /docs/advanced                 程序员进阶版导读与选模块建议
-  /docs/advanced/a1..a9        主线模块（A9 责任与合规为新增）
+  /docs/advanced/a1..a10       主线模块（A9 责任与合规、A10 跨语言 Runtime 为新增）
   /docs/advanced/appendix-b    各周进阶档验收清单
   /docs/advanced/appendix-c    对照实验与实验方法全集
   /docs/advanced/track-f       模型与训练基础（选修）

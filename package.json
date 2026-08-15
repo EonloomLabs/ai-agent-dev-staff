@@ -15,7 +15,8 @@
     "docs:dev": "pnpm --filter docs dev",
     "docs:build": "pnpm --filter docs build",
     "examples:test": "turbo run test --filter='./examples/*' --continue",
-    "examples:test:solution": "turbo run test:solution --filter='./examples/*'"
+    "examples:test:solution": "turbo run test:solution --filter='./examples/*'",
+    "agno:check": "python3 -m py_compile services/agno-os/*.py"
   },
   "devDependencies": {
     "turbo": "^2.5.0"

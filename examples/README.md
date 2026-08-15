@@ -59,7 +59,7 @@ pnpm --filter @agent-os/example-week-03 test:solution  # 跑 solution，应该�
 
 不只是给学习者兜底，更重要的是**防止题目本身写错**。
 
-一套规格如果没有任何实现验证过，很容易出现自相矛盾或者根本做不到的断言，学习者会卡在一道无解的题上还以为是自己菜。`test:solution` 全绿就是这套规格可满足的证明，CI 会跑它：
+一套规格如果没有任何实现验证过，很容易出现自相矛盾或者根本做不到的断言，学习者会卡在一道无解的题上还以为是自己菜。`test:solution` 全绿就是这套规格可满足的证明。改完规格记得在本地跑一遍：
 
 ```bash
 pnpm examples:test:solution
@@ -69,7 +69,7 @@ pnpm examples:test:solution
 
 `examples/` **不参与**根目录的 `pnpm test` 和 `pnpm typecheck`。
 
-原因很直白：起手代码本来就该是红的，让它进主测试会让整个仓库长期处于失败状态，CI 就失去意义了。
+原因很直白：起手代码本来就该是红的，让它进主测试会让整个仓库长期处于失败状态，`pnpm test` 就失去意义了。
 
 ```bash
 pnpm test                    # 只跑 packages 和 apps，应该全绿

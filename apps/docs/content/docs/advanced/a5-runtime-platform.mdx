@@ -1,12 +1,14 @@
 ---
 title: A5 · Runtime 平台化与 framework exit drill
-description: 五类 Runtime Adapter 全集、Control / Data Plane 分离、能力协商与框架退出演练
+description: 六类 Runtime Adapter 全集、Control / Data Plane 分离、能力协商与框架退出演练
 ---
 
-**本模块产出**：五 Runtime 全集、Adapter Capability Matrix、一次完整 exit drill · **对应总课表**：第 17 周全集
+**本模块产出**：六 Runtime 全集、Adapter Capability Matrix、一次完整 exit drill · **对应总课表**：第 17 周全集
 
 <Callout title="程序员进阶版的核心枢纽">
 程序员基础版第 9 周已完成 Agent Registry 与 Run API 的最小实现（Native / Mastra 两种 Runtime）。本模块把它升级为真正的平台。A1 的 Pi、A3 的 LangGraph、A4 的 LangChain 都是为这里供料，建议在那三个模块之后做。
+
+第六个 Runtime（Agno，跨语言跨进程）在 [A10](/docs/advanced/a10-agno) 单独成模块。**先做完本模块的五个同进程 Adapter 再去 A10**，顺序反了会看不出跨进程到底多付出了什么。
 </Callout>
 
 ## 学前自测
@@ -19,7 +21,7 @@ Control Plane 管定义与策略：Agent Definition、版本、Policy、配额�
 </details>
 
 <details>
-<summary>2. 五个 Runtime 的能力不一样，平台怎么处理这种差异？</summary>
+<summary>2. 多个 Runtime 的能力不一样，平台怎么处理这种差异？</summary>
 
 用 Capability Matrix 显式声明每个 Adapter 支持什么，请求进来先做能力协商。关键原则是**能力不足要显式失败，不能静默改变语义**。比如某个 Adapter 不支持中途取消，就必须在接受请求时拒绝，而不是接受了然后取消时假装成功。静默降级是平台最难排查的一类问题。
 
@@ -49,11 +51,12 @@ Control Plane 管定义与策略：Agent Definition、版本、Policy、配额�
 
 程序员基础版已完成 Agent Registry / Run API 的最小实现（Native / Mastra 两种 Runtime）。程序员进阶版补齐：
 
-1. Pi、LangGraph、LangChain Runtime Adapter，形成五类 Adapter 全集
+1. Pi、LangGraph、LangChain Runtime Adapter，形成五类同进程 Adapter 全集
 2. Control Plane 与 Data Plane 分离
 3. Adapter Capability Matrix 与版本协商
 4. Tenant Quota、Concurrency、Rate Limit 与 Fairness 的平台化策略
 5. Feature Flag、fallback 与 framework exit drill
+6. 为跨进程 Runtime 预留的三列：进程边界、语言边界、故障域（在 [A10](/docs/advanced/a10-agno) 填满）
 
 ## 平台分层
 
@@ -135,6 +138,7 @@ Control Plane 管定义与策略：Agent Definition、版本、Policy、配额�
 - 实现租户配额、并发上限与公平调度
 - 每个框架 Adapter 挂 Feature Flag，可独立关闭并 fallback 到 Native
 - 执行一次完整的 framework exit drill
+- Capability Matrix 预留进程边界、语言边界、故障域三列，五个同进程 Adapter 先各自填一遍
 
 ## 动手挑战
 
@@ -152,7 +156,7 @@ Control Plane 管定义与策略：Agent Definition、版本、Policy、配额�
 
 ## Agent OS 里程碑
 
-Agent Registry 支持五类 Runtime，Control / Data Plane 分离，Capability Matrix 可查询。
+Agent Registry 支持五类同进程 Runtime，Control / Data Plane 分离，Capability Matrix 可查询。
 
 ## 验收标准
 
@@ -184,10 +188,19 @@ Agent Registry 支持五类 Runtime，Control / Data Plane 分离，Capability M
 
 </details>
 
+<details>
+<summary>4. 五个 Adapter 全部通过了 exit drill，能证明你的抽象是框架无关的吗？</summary>
+
+不能，只能证明它**TypeScript 无关**。五个 Adapter 都是同语言同进程，共用同一个 Tool Runtime，共用同一套编译期类型，很多本该由抽象承担的工作其实是被语言和进程免费兜住的。
+
+真正的检验是接一个不在你语言里的 Runtime，那时候你会发现 Permission Gate 直接失效。这是 [A10](/docs/advanced/a10-agno) 的内容，做完再回头看这张 Capability Matrix，感受会完全不一样。
+
+</details>
+
 ## 本模块作业
 
 1. Agent Registry 扩展：五类 Runtime Adapter 注册与选择
-2. `docs/capability-matrix.md`：五个 Adapter 的实测能力矩阵
+2. `docs/capability-matrix.md`：五个 Adapter 的实测能力矩阵，含为跨进程预留的三列
 3. Control / Data Plane 分离，含 Control Plane 停机测试
 4. 租户配额、并发与公平调度实现
 5. `docs/exit-drill-report.md`：抽签演练报告，含耗时、改动面、能力缺口清单
@@ -201,6 +214,7 @@ Agent Registry 支持五类 Runtime，Control / Data Plane 分离，Capability M
 - **「多租户怎么防噪声邻居？」**：答配额加并发上限加公平调度三层，强调光有配额不够还要有公平性。这题从传统平台工程迁移过来，答得好说明你有基础设施背景。
 - **「不同框架能力不一样怎么办？」**：答显式失败不静默降级。展开讲静默降级为什么是平台最难排查的问题类型。
 - **「你觉得这套多 Runtime 架构值得吗？」**：诚实答。适合的场景是平台服务多个团队、各团队技术栈不统一；不适合的是单团队单产品，那种情况下五个 Adapter 就是过度设计。能主动划边界，比坚持自己的方案更能拿分。
+- **「你的抽象经受过跨语言检验吗？」**：这题专门戳同语言 Adapter 的软肋。答五个同进程 Adapter 证明的只是 TypeScript 无关，然后讲 [A10](/docs/advanced/a10-agno) 接 Agno 时 Permission Gate 失效那件事。能主动说出自己抽象的边界在哪，比声称框架无关可信得多。
 
 ## 复习与延伸
 
@@ -212,7 +226,8 @@ Agent Registry 支持五类 Runtime，Control / Data Plane 分离，Capability M
 
 **相关模块**
 
-- [A1](/docs/advanced/a1-pi-harness)、[A3](/docs/advanced/a3-langgraph)、[A4](/docs/advanced/a4-langchain) 提供三个 Adapter
+- [A1](/docs/advanced/a1-pi-harness)、[A3](/docs/advanced/a3-langgraph)、[A4](/docs/advanced/a4-langchain) 提供三个同进程 Adapter
+- [A10](/docs/advanced/a10-agno) 提供第六个 Runtime（Agno，跨语言跨进程），并把 Capability Matrix 的三列预留位填满
 - [附录 C](/docs/advanced/appendix-c) 的贯穿式对照实验在这五个 Runtime 上运行
 
-**下一步**：[A6 · Multi-Agent 设计](/docs/advanced/a6-multi-agent)
+**下一步**：[A6 · Multi-Agent 设计](/docs/advanced/a6-multi-agent)，或者直接去 [A10 · Agno 跨语言 Runtime](/docs/advanced/a10-agno) 检验这套抽象经不经得起换语言

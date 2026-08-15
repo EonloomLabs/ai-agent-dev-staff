@@ -31,6 +31,9 @@ COLORS = {
     'stroke-amber-500': '#f59e0b', 'stroke-emerald-500': '#22c55e',
     'stroke-fd-card': '#ffffff', 'fill-fd-background': '#ffffff',
     'fill-red-600': '#dc2626', 'fill-emerald-600': '#16a34a', 'fill-white': '#ffffff',
+    'fill-amber-600': '#d97706',
+    'fill-emerald-500/[0.07]': '#eefaf3', 'fill-amber-500/[0.07]': '#fef7ea',
+    'stroke-emerald-500/30': '#86efac',
 }
 
 

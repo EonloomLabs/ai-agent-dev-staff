@@ -15,7 +15,7 @@ description: 就业上岗，约 10 周精简主线，交付可演示、可部署
 | --- | --- |
 | 有 Node.js / TypeScript 后端或全栈经验，想转 AI Agent 方向 | 正合适，直接从第 1 周开始 |
 | 会调 OpenAI API 写过聊天机器人，但没做过工程化 Agent | 正合适，第 2 周开始会覆盖你的盲区 |
-| 只会 Python，不写 TypeScript | 可以学，但要先补两周 TS 严格模式与 Zod |
+| 只会 Python，不写 TypeScript | 可以学，但要先补两周 TS 严格模式与 Zod。第 7 周有 Python 侧同类框架的对照表，第 9 周有一个 Python Runtime 的选做 |
 | 完全没有后端经验 | 先看[小白科普版](/docs/hook)建立概念，再补后端基础 |
 | 只想在日常工作里用好 AI，不打算写代码 | 去[超级普通版](/docs/general) |
 
@@ -48,12 +48,29 @@ description: 就业上岗，约 10 周精简主线，交付可演示、可部署
 | [6](/docs/basic/week-06) | 检索系统 + RAG 生成与引用（评测精简版） | Dense/BM25/Metadata 融合 + Reranker、Context Packing、引用绑定 |
 | [7](/docs/basic/week-07) | Mastra Agent/Tool/Workspace + Workflow/Durable | mastra-adapter、商品运营 Agent、Suspend/Resume |
 | [8](/docs/basic/week-08) | Mastra Memory/RAG/MCP/Server + 事件驱动异步 Agent | 三层 Memory、MCP Server、BullMQ Job Center |
-| [9](/docs/basic/week-09) | Runtime 平台化最小实现 + 可观测性/Eval/Security 基线 | Agent Registry、OTel、基本回归测试、Policy Center 程序员基础版 |
+| [9](/docs/basic/week-09) | Runtime 平台化最小实现 + 可观测性/Eval/Security 基线 | Agent Registry、OTel、基本回归测试、Policy Center 程序员基础版（选做：跨语言 Runtime） |
 | [10](/docs/basic/week-10) | 部署、压测、故障演练与毕业答辩 | 生产部署、压测报告、简化 API/CLI Demo、技术答辩 |
+
+## 关于框架
+
+主线用 TypeScript，框架选型是 **Mastra**（第 7、8 周），加上你自己在第 4 周手写的 Native Harness。这两条实现跑同一批契约测试，是整个平台抽象的地基。
+
+其余框架按用途分布在两个地方：
+
+| 框架 | 在哪学 | 为什么放这里 |
+| --- | --- | --- |
+| Mastra | 程序员基础版第 7、8 周 | TypeScript 产品级 Agent 的主实现 |
+| Agno（Python） | 第 7 周认一下，第 9 周选做接入，深度在[进阶版 A10](/docs/advanced/a10-agno) | Python 岗绕不开，但它是跨语言跨进程，治理问题独立成一块 |
+| Pi | [进阶版 A1](/docs/advanced/a1-pi-harness) | 源码精读，不是拿来用的 |
+| LangGraph / LangChain | [进阶版 A3](/docs/advanced/a3-langgraph) / [A4](/docs/advanced/a4-langchain) | 面试高频但基础版时间不够，压缩时整体迁出 |
+
+**基础版不追求框架数量。** 一个手写的加一个产品级的，能把契约打磨到位就够上岗了。想在候选人里做出差异，去[程序员进阶版](/docs/advanced)。
 
 ## 版本说明
 
 > **2026-07-21 修订**：程序员基础版从约 19 周压缩为约 10 周精简主线。LangGraph、AG-UI 自定义前端整体迁移[程序员进阶版](/docs/advanced)；Session/Compaction、RAG 评测、Eval、Security 只保留精简版，深度全集在程序员进阶版。
+>
+> **2026-08-01 修订**：新增 Agno（Python）作为对照框架。第 7 周加一张三框架对照表（认得出即可），第 9 周加一个跨语言 Runtime 的**选做**（不进毕业线）。深度实现在[进阶版 A10](/docs/advanced/a10-agno)。毕业标准十条不变。
 
 对应原 24 周总课表编号：第 5、10–12、17（全集）、18–20（全集）、21–23 周为程序员进阶版内容，程序员基础版不再教授或只保留精简版。每周页面顶部会标注对应的原编号，方便和程序员进阶版对照。
 

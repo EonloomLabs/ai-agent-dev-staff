@@ -136,6 +136,20 @@ description: 理解什么时候不应该使用 Multi-Agent，以及必须用时�
 - 任选 LangGraph Subgraph 或 Mastra Agent / Workflow 组合完成一个实现
 - 对未选框架提交设计评估文档（可选做双实现并配对对比）
 
+### 三种编排范式的对照
+
+多 Agent 编排有三种典型形态，同一个电商运营场景可以各实现一遍，这是很有说服力的对照实验：
+
+| 范式 | 代表实现 | 控制粒度 | 什么时候选它 |
+| --- | --- | --- | --- |
+| **显式状态图** | LangGraph Subgraph | 最细，每条边都是你写的 | 流程固定、需要 checkpoint 和 time travel 调试 |
+| **代码编排** | Mastra Workflow、你自己的 Harness | 中，靠代码结构表达 | 流程固定且团队更信代码而不是 DSL |
+| **模型分派** | Agno `Team`，三种模式 `coordinate` / `route` / `tasks` | 最粗，交给 leader 模型判断 | 流程不固定、成员职责清晰、可接受不确定性 |
+
+Agno 的 `Team` 值得单独试一次，因为它把「谁来决定下一步」这个问题直接交给了模型：`coordinate` 是 leader 分派并汇总，`route` 是纯路由，`tasks` 是带 `max_iterations` 上限的迭代循环。
+
+**跑一遍你会发现它的代价**：同一个输入两次运行的分派路径可能不同，这对 Eval 的稳定性是个真问题。把这个不稳定性量化出来（同一 Dataset 跑十次，统计分派路径的分布），比任何主观评价都有说服力。Agno 的接入方式见 [A10](/docs/advanced/a10-agno)。
+
 ## 动手挑战
 
 先做单 Agent 版本，再做 Multi-Agent 版本，然后诚实比较。
@@ -213,10 +227,15 @@ description: 理解什么时候不应该使用 Multi-Agent，以及必须用时�
 - [Anthropic：多 Agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [LangGraph Subgraph](https://docs.langchain.com/oss/javascript/langgraph/overview)
 - [Mastra Agents](https://mastra.ai/docs/agents/overview)
+- [Agno Team 与三种模式](https://docs.agno.com/teams/building-teams)，模型分派范式的参考实现
 
 **本仓库对应源码**
 
 - `packages/contracts/src/agent.ts`：父子 Run 关联所需的定义
 - `packages/eval-kit/src/evaluate.ts`：对照实验的数据采集入口
+
+**相关模块**
+
+- [A10](/docs/advanced/a10-agno) 提供 Agno 的接入方式，做完那个模块才能把 `Team` 加进这里的对照实验
 
 **下一步**：[A7 · A2A、远程 Agent 与平台互操作](/docs/advanced/a7-a2a)

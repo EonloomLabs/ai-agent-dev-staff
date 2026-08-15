@@ -14,8 +14,9 @@ description: 平台、架构、影响力三维要求，以及单人学习情境�
 - [ ] 建立统一 Trace 与 Eval 标准
 - [ ] 建立平台 SLO
 - [ ] 设计 Control Plane / Data Plane、Sandbox、Policy 和框架退出演练
+- [ ] 能把不在自己语言里的 Runtime 纳入统一治理，并说清哪一部分治理确实失效了
 
-主要来自 [A5](/docs/advanced/a5-runtime-platform)、[A2](/docs/advanced/a2-session-compaction) 与程序员基础版[第 9 周](/docs/basic/week-09)。
+主要来自 [A5](/docs/advanced/a5-runtime-platform)、[A2](/docs/advanced/a2-session-compaction)、[A10](/docs/advanced/a10-agno) 与程序员基础版[第 9 周](/docs/basic/week-09)。
 
 ## 架构能力
 
@@ -28,8 +29,9 @@ description: 平台、架构、影响力三维要求，以及单人学习情境�
 - [ ] 能推动 Agent 安全、成本和质量治理
 - [ ] 能在模型层建立成本 / 延迟 / 质量的三角权衡与 SLO
 - [ ] 能为多个业务团队提供可复用基础设施
+- [ ] 能评估异构技术栈的长期成本，且把数据迁移成本单独算清楚
 
-主要来自 [A1](/docs/advanced/a1-pi-harness)、[A3](/docs/advanced/a3-langgraph)、[A4](/docs/advanced/a4-langchain)、[A7](/docs/advanced/a7-a2a)、[A8](/docs/advanced/a8-ag-ui)、[F 轨道](/docs/advanced/track-f)与 [E 模块](/docs/advanced/track-e)。
+主要来自 [A1](/docs/advanced/a1-pi-harness)、[A3](/docs/advanced/a3-langgraph)、[A4](/docs/advanced/a4-langchain)、[A7](/docs/advanced/a7-a2a)、[A8](/docs/advanced/a8-ag-ui)、[A10](/docs/advanced/a10-agno)、[F 轨道](/docs/advanced/track-f)与 [E 模块](/docs/advanced/track-e)。
 
 ## 责任与治理能力
 
@@ -70,6 +72,7 @@ Staff 级面试和高级工程师面试的差别，不在于技术深度，而�
 | 你们用什么 Agent 框架 | 用了 Mastra | 用 Mastra，因为类型安全和 Workflow 持久化更好 | 用 Mastra 但做了 Adapter 隔离，做过退出演练，删掉它业务包零改动，能力缺口清单在这 |
 | 怎么保证质量 | 写了测试 | 有 Eval 数据集和 CI 门禁 | 四层评测加置信区间，门禁阈值是这么定的，误报率控制在多少，团队没关掉它 |
 | Agent 出错了怎么办 | 看日志 | Trace Explorer 三次点击定位根因 | 有 Decision Record 能追责到人和策略版本，模拟听证会三轮问题都能答 |
+| 你的抽象真的框架无关吗 | 我们做了 Adapter 层 | 五个 Runtime 都能跑同一份 Definition，做过退出演练 | 五个都是 TS 同进程，只证明了 TypeScript 无关；接 Python Runtime 之后 Policy Gate 策略覆盖率掉到多少，这是我抽象的真实边界 |
 
 右边一列的共同点是：**有数据、有边界、有对失败的准备**。这三点比任何技术名词都更能证明职级。
 

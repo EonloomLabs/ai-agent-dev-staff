@@ -149,7 +149,6 @@ LangChain 占一周主线，重点讲授 Chat Model、Message、Structured Outpu
 
 ## References
 
-- [课程强化设计](../superpowers/specs/2026-07-18-agent-harness-curriculum-design.md)
 - [Pi Documentation](https://pi.dev/docs/latest)
 - [Pi Agent Core](https://github.com/earendil-works/pi/tree/main/packages/agent)
 - [Pi Coding Agent](https://github.com/earendil-works/pi/tree/main/packages/coding-agent)

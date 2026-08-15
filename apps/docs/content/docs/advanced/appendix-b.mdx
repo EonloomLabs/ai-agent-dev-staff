@@ -55,6 +55,19 @@ description: 按总课表周次回填到程序员基础版已有模块上的进�
 
 全部条目见[模块 A5](/docs/advanced/a5-runtime-platform)。
 
+## 跨语言 Runtime（无对应总课表周次）
+
+这一组不回填到程序员基础版任何一周，因为程序员基础版主线里没有跨进程 Runtime。第 9 周的选做只要求跑通并见过 Policy Gate 失效，下面这些是把它做成生产级的部分。全部条目见[模块 A10](/docs/advanced/a10-agno)。
+
+- [ ] 跨进程取消：远端中断可用，不可靠时显式失败而非静默成功
+- [ ] 事件映射表：`RunOutputEvent` 到 `AgentEvent` 逐类对照，无法对应的显式丢弃并记录，**禁止硬塞进最像的类型**
+- [ ] Tool Governance 方案落地：薄工具回调或受限租户二选一，混合边界画清楚
+- [ ] 薄工具回调的延迟开销实测（单次往返毫秒数，以及在高工具调用密度任务上的累加）
+- [ ] 受限租户的可见性缺口清单：哪些内部行为在你的 Trace 里看不到
+- [ ] 部分可用的表达：Capability Matrix 可查当前不可用、Registry 能降级或显式拒绝、监控区分平台故障与 Runtime 故障
+- [ ] Trace 归一化路径选型（双写 / 只认边界 / 拉取）并说明取舍理由
+- [ ] 跨语言 exit drill：**代码迁移成本与数据迁移成本分开记**
+
 ## 第 18 周 · Tracing
 
 - [ ] 补齐 Pi / LangGraph / LangChain Trace Adapter，五类 Runtime 事件映射统一 OTel Semantic Convention

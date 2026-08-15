@@ -7,6 +7,8 @@ description: 从一个 Agent 升级到 Agent 平台，建立追踪、评测与�
 
 <Callout title="分档说明">
 五 Runtime 全集（含 Pi / LangGraph / LangChain）、Eval 方法论全集、Security 完整攻击测试集与供应链治理均为[程序员进阶版](/docs/advanced)内容（模块 A5、附录 B、附录 C），本周只要求最小可行版本。
+
+本周新增一个**选做**：接一个跑在别的语言里的 Runtime（Agno，Python）。选做不进毕业线，但它是这一周投入产出比最高的一项，理由见下面「选做：接一个不在你语言里的 Runtime」。
 </Callout>
 
 ## 学前自测
@@ -165,6 +167,69 @@ PolicyDecision
 - 用自建 Eval SDK 运行一套确定性加语义两层测试集，建立 CI 门禁与回归阻断
 - 建立 Policy Engine（`PolicyDecision`：allow / deny / require_approval）与 Credential Broker
 - 对 Native、Mastra Tool 与 MCP Server 运行基本攻击测试（Prompt 投毒、Tool 投毒、非法参数）
+- **选做**：接入第三个 Runtime（Agno / Python），验证 Agent Registry 的抽象不依赖 TypeScript
+
+## 选做：接一个不在你语言里的 Runtime
+
+这一节不进毕业线，但如果你还有半天时间，它比再补一条评测用例值钱得多。
+
+### 为什么值得做
+
+三条理由：
+
+1. **求职面**：AI Agent 岗位里 Python 岗占比不低。简历上只有 TypeScript 的候选人会被直接过滤掉一批机会。有一个跑通的 Python Runtime，你在面试里就能说「我的平台调度过跨语言的执行后端」，这句话的分量和「我会写 Python」完全不同。
+2. **验证面**：你的 Native 和 Mastra 两个 Adapter 都是 TypeScript，共用同一个 Tool Runtime，共用同一套编译期类型。它们通过契约测试**只能证明抽象 TypeScript 无关**。换一门语言，才知道 `AgentDefinition` 是不是真的和运行时解耦了。
+3. **成本低**：Agno 的 AgentOS 自带 A2A 接口，接入面就是三个 HTTP 端点，不需要学一套私有协议。
+
+### 最小做法
+
+Python 侧大约二十行：
+
+```python
+from agno.agent import Agent
+from agno.os import AgentOS
+from agno.db.sqlite import SqliteDb
+
+researcher = Agent(
+    name="Researcher",
+    id="researcher",
+    model="openai:gpt-5.5",
+    db=SqliteDb(db_file="agentos.db"),
+    instructions="只做检索和总结，不要执行任何写操作。",
+)
+
+agent_os = AgentOS(agents=[researcher], db=SqliteDb(db_file="agentos.db"),
+                   tracing=True, a2a_interface=True)
+app = agent_os.get_app()
+```
+
+TypeScript 侧的骨架已经在仓库里（`packages/runtime-agno/`，29 条测试全绿），走这三个端点：
+
+- `/a2a/agents/researcher/.well-known/agent-card.json` 发现
+- `/a2a/agents/researcher/v1/message:stream` 流式执行
+- `/a2a/agents/researcher/v1/message:send` 同步执行
+
+然后把返回的事件流映射成你的 `AgentEvent`，让它和 Native、Mastra 跑同一批契约测试。
+
+```bash
+pnpm --filter @agent-os/runtime-agno test
+```
+
+Python 侧的最小服务在 `services/agno-os/`，`README.md` 里有起服务和做实验的完整步骤。
+
+### 你一定会撞到的那件事
+
+跑通之后做一个实验：**把 Policy Center 的策略调到最严，拒绝一切网络出口工具，然后让 Agno 侧的 Agent 去调一个联网 toolkit。**
+
+它会成功，而你的审批日志里一条记录都没有。
+
+原因很简单：Native 和 Mastra 的工具执行最终都落到 `@agent-os/tool-runtime`，所以 Policy Gate 自动生效；Agno 的工具跑在 Python 进程里，根本不经过你这一层。
+
+这不是配置错了，是**跨进程之后这个抽象就是失效的**。程序员基础版到这里为止，知道有这回事、能在面试里说清楚就够了。完整的两种解法（薄工具回调 vs 受限租户）在程序员进阶版 [A10](/docs/advanced/a10-agno)。
+
+<Callout title="不要为了这个选做拖慢主线">
+主线的十条毕业标准一条都不能少。这个选做的正确时机是主线做完之后还有余力，或者你的目标岗位明确写了 Python。**做了没跑通不如不做**，半成品写进简历会在面试里被追问到露馅。
+</Callout>
 
 ## 动手挑战
 
@@ -239,6 +304,7 @@ PolicyDecision
 - **「怎么防 Prompt Injection？」**：这题的高分答法是承认防不住，然后讲权限层兜底。展开：输入侧做检测但不指望它、外部内容标记为不可信、工具权限最小化、高风险操作强制审批。声称能百分百防住的候选人反而会被扣分。
 - **「Agent 平台和 Agent 应用有什么区别？」**：答 Definition 与 Runtime 解耦，讲你的 Agent Registry 怎么支持多 Runtime。这题能答好说明你有平台视角。
 - **「成本怎么控制？」**：这时候可以给出完整三层答案：第 2 周的可观测、第 5 周的上下文预算、第 9 周的 Policy 层预算。三层串起来讲，是很完整的架构回答。
+- **「你只会 TypeScript 吗？」**（Python 岗必问）：如果做了上面那个选做，答你的平台调度过跨语言的执行后端，然后讲 Policy Gate 在跨进程之后失效那件事。**能说出自己抽象的失效边界，比声称什么都会更能拿分**。没做选做的话就诚实说主线是 TS，但把 Agent Loop、Session、Tool Runtime 这几样迁移过去只是补 API 记忆。
 
 ## 复习与延伸
 
@@ -248,6 +314,7 @@ PolicyDecision
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Mastra Observability](https://mastra.ai/docs/observability/overview)
 - [Mastra Scorers 与 Eval](https://mastra.ai/docs/evals/overview)
+- [Agno AgentOS](https://docs.agno.com/agent-os/introduction) 与 [它的 A2A 接口](https://docs.agno.com/agent-os/interfaces/a2a/introduction)：选做用得上
 
 **起手代码（测试即规格）**
 

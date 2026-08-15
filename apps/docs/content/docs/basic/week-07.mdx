@@ -138,6 +138,22 @@ description: 用 Mastra 构建产品级 Agent 与可暂停恢复的业务流程�
 
 比较 Native 与 Mastra 的 Agent Definition、Tool 调用、stream、取消、事件完整性、类型安全、代码量、延迟与成本。程序员进阶版补齐 Pi / LangChain / LangGraph 后做多方对照。
 
+### 顺便认一下同类框架
+
+Mastra 是 TypeScript 侧的选择。找工作的时候你会发现，**AI Agent 岗位里 Python 岗占比不低**，简历上只有 TS 栈会被直接过滤掉一批机会。花二十分钟把下面这张表读懂，面试被问到「你只会 TS 吗」时能答得上来。
+
+| | Mastra（TS） | Agno（Python） | LangGraph（两种语言都有） |
+| --- | --- | --- | --- |
+| 核心抽象 | Agent / Tool / Workflow / Step | Agent / Team / Workflow / Step | 状态图的 Node 与 Edge |
+| 编排风格 | 代码编排，类型强 | 代码编排 + 模型分派（`Team` 的三种模式） | 显式状态图 |
+| 长流程 | Suspend / Resume + Snapshot | AgentOS 的 checkpoint 与审批流 | Checkpointer + Interrupt |
+| 自带运行时 | Server 与 Client SDK | AgentOS：FastAPI、五十多个端点、JWT 加 RBAC、内置 MCP / A2A / AG-UI 接口 | 无，要自己搭或用 LangGraph Platform |
+| 你这一周学的东西迁得过去吗 | 迁得过去 | 迁得过去 | 迁得过去 |
+
+最后一行才是重点。**Agent Loop、Session、Tool Runtime、事件协议、幂等和恢复，这几样在哪个框架里都是同一套问题。** 你第 4 周手写过一遍 Harness，换语言换框架之后要补的只是 API 记忆，不是理解。
+
+程序员进阶版的 [A10](/docs/advanced/a10-agno) 会把 Agno 真的接进平台，那时候才会碰到跨语言带来的真问题。这一周只要求认得出它是什么。
+
 ## 动手挑战
 
 在 Workflow 跑到审批节点时，把整个服务 kill 掉，然后重启。
@@ -219,6 +235,7 @@ description: 用 Mastra 构建产品级 Agent 与可暂停恢复的业务流程�
 - [Mastra Agents](https://mastra.ai/docs/agents/overview)
 - [Mastra Workflows](https://mastra.ai/docs/workflows/overview)
 - [Mastra Suspend and Resume](https://mastra.ai/docs/workflows/suspend-and-resume)
+- [Agno 文档](https://docs.agno.com)：对照着看 Python 侧同类框架怎么组织这几个概念，不要求动手
 
 注意用 `@mastra/core`，不是 CLI 包 `mastra`。
 

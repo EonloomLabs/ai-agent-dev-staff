@@ -9,7 +9,7 @@ description: 三组跨框架对照实验，以及能让实验结论站得住脚�
 
 ## 三组贯穿式对照实验
 
-第 1 组必做，第 2、3 组二选一，未选者以设计评估文档代替。
+第 1 组必做，第 2、3 组二选一，未选者以设计评估文档代替。第 4 组在完成 [A10](/docs/advanced/a10-agno) 之后做，它是唯一一组能检验抽象跨语言的实验。
 
 ### 第 1 组：同一个 Tool Calling Agent，四种实现
 
@@ -29,6 +29,27 @@ Native、Pi、LangGraph、Mastra 输出统一事件流，并由同一 Dataset、
 
 依赖模块：[A5](/docs/advanced/a5-runtime-platform)。
 
+### 第 4 组：同一份 Agent Definition，跨进程跨语言执行
+
+前三组的实现全是 TypeScript 同进程，共用同一个 Tool Runtime。这一组把同一份 `AgentDefinition` 交给 Agno（Python）执行，量的是**语言和进程免费兜住了多少本该由抽象承担的工作**。
+
+依赖模块：[A10](/docs/advanced/a10-agno)、[A7](/docs/advanced/a7-a2a)。
+
+必须单独量化的四项，前三组的维度表在这里都要重测一遍，另外加：
+
+| 维度 | 怎么测 | 为什么前三组测不出来 |
+| --- | --- | --- |
+| 取消可靠性 | 取消一百次，统计远端真正中断的比例 | 同进程 `AbortSignal` 是百分之百的 |
+| 事件丢失率 | 对比 AgentOS 侧记录的事件数与你收到的事件数 | 同进程直接构造对象，不会丢 |
+| 策略覆盖率 | Policy Gate 实际拦住的工具调用 / 该拦的总数 | 同进程共用 Tool Runtime，这个比例恒等于 1 |
+| 数据退出成本 | exit drill 里数据迁移的实际耗时 | 同进程 Adapter 不持有独立的 session 库 |
+
+**第三行是这一组的核心。** 前三组无论怎么做，策略覆盖率都是 100%，因为工具执行本来就在你手里。这一组会给出一个小于 1 的数字，那个数字才是你抽象的真实边界。
+
+### 顺带一组可选：三种编排范式
+
+如果 [A6](/docs/advanced/a6-multi-agent) 也做了，同一个多 Agent 场景可以再跑一遍显式状态图（LangGraph Subgraph）、代码编排（Mastra Workflow）、模型分派（Agno `Team`）的对照。**重点量化模型分派的不稳定性**：同一 Dataset 跑十次，统计分派路径的分布。这个数字对「要不要把编排交给模型」这个决策比任何主观评价都有用。
+
 ## 对照报告必须量化的维度
 
 | 维度 | 怎么测 |
@@ -40,7 +61,7 @@ Native、Pi、LangGraph、Mastra 输出统一事件流，并由同一 Dataset、
 | 延迟 | P50 / P95 端到端，以及首 Token |
 | 成本 | 单次 Run 平均 Token 与金额 |
 | 可观测性 | Trace 能还原到哪一层 |
-| 退出成本 | 删除该框架后的报错数与修复耗时 |
+| 退出成本 | 删除该框架后的报错数与修复耗时；跨进程 Runtime 额外记数据迁移耗时 |
 
 所有框架能力必须能通过 feature flag 关闭，以 Native Harness 作为消融基线。
 

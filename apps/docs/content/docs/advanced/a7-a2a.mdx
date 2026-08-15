@@ -130,6 +130,7 @@ MCP 暴露的是**工具**：调用方知道自己要什么，传参数拿结果
 - LangGraph Agent 调用同一远程 Agent
 - 将 A2A Task / Artifact / Status 转换为统一 Agent Event
 - 模拟远端超时、重复回调、版本不兼容、伪造 Agent Card 和部分 Artifact
+- **接一个真实的第三方 A2A 对端**：起一个 Agno AgentOS 服务（`AgentOS(agents=[...], a2a_interface=True)`），用你的客户端读它的 `agent-card.json` 并跑 `message:stream`。自己发布自己调用只能验证代码，接别人实现的服务端才能验证协议理解
 
 ## 动手挑战
 
@@ -205,10 +206,15 @@ MCP 暴露的是**工具**：调用方知道自己要什么，传参数拿结果
 
 - [A2A 协议规范](https://a2a-protocol.org/latest/)（早期演进中，按当期版本复核）
 - [MCP 协议规范](https://modelcontextprotocol.io/)，用来对照两类协议的差异
+- [Agno AgentOS 的 A2A 接口](https://docs.agno.com/agent-os/interfaces/a2a/introduction)：一个现成的第三方实现，端点是 `/a2a/agents/{id}/.well-known/agent-card.json`、`message:stream`、`message:send`
 
 **本仓库对应源码**
 
 - `packages/contracts/src/event.ts`：远程 Task / Artifact / Status 要映射到这套统一事件
 - `packages/tool-runtime/src/policy-gate.ts`：远程调用同样要过 Policy 判定
+
+**相关模块**
+
+- [A10](/docs/advanced/a10-agno) 把这里的 A2A 客户端复用成一个正式的跨语言 Runtime Adapter。**这个模块只是调用远程 Agent，A10 要把远程 Agent 变成平台可调度的执行后端**，两者的治理要求完全不同
 
 **下一步**：[A8 · AG-UI、流式协议与产品体验深度版](/docs/advanced/a8-ag-ui)
