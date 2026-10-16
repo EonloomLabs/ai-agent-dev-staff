@@ -1,0 +1,152 @@
+---
+title: 第 10 课附篇 · 各家 AI 到底差在哪
+description: 不报跑分，只讲那四件真正有差别的事，以及为什么追新不如用熟
+---
+
+上一课讲了怎么用自己的活去挑工具。这一课补一个很多人会问的问题：各家 AI 到底差在哪？
+
+先说清楚一件事：**结论会过时，方法不会。** 这一课不会告诉你哪家最强，因为这个答案几个月就要重写一次。要告诉你的是差别落在哪几件事上，这个框架能用很久。
+
+## 每家都有大中小三档
+
+这是最容易被忽略的一点。大家讨论哪家强的时候，其实在拿一家的大号跟另一家的小号比，这就像拿卡车跟轿车比谁快。
+
+每一家都同时卖三档：一个贵的大号，一个日常用的中号，一个便宜的小号。你在免费版里用到的，通常是中号或者小号。
+
+<Figure caption="每家都有这三档。上面两行三档已经基本拉平，下面两行才是真差别。所以真正要挑的是档位，不是品牌">
+<svg viewBox="0 0 620 300" role="img" aria-label="大中小三档模型的四项能力对照">
+  <text x="16" y="32" className="fill-fd-muted-foreground text-[11px]">比的是什么</text>
+
+  <rect x="176" y="12" width="144" height="30" rx="6" className="fill-fd-muted/40 stroke-fd-border" />
+  <rect x="324" y="12" width="144" height="30" rx="6" className="fill-fd-muted/40 stroke-fd-border" />
+  <rect x="472" y="12" width="138" height="30" rx="6" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="248" y="32" textAnchor="middle" className="fill-fd-foreground text-[11px] font-medium">小号</text>
+  <text x="396" y="32" textAnchor="middle" className="fill-fd-foreground text-[11px] font-medium">中号</text>
+  <text x="541" y="32" textAnchor="middle" className="fill-fd-foreground text-[11px] font-medium">大号</text>
+
+  <text x="16" y="74" className="fill-fd-foreground text-[11px] font-medium">会不会看图</text>
+  <rect x="176" y="46" width="144" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <rect x="324" y="46" width="144" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <rect x="472" y="46" width="138" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <text x="248" y="80" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">一般都会</text>
+  <text x="396" y="80" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">都会</text>
+  <text x="541" y="80" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">都会</text>
+
+  <text x="16" y="136" className="fill-fd-foreground text-[11px] font-medium">一次能读多少</text>
+  <rect x="176" y="108" width="144" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <rect x="324" y="108" width="144" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <rect x="472" y="108" width="138" height="58" rx="6" className="fill-fd-muted/30 stroke-fd-border" />
+  <text x="248" y="142" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">几十万字</text>
+  <text x="396" y="142" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">几十万字</text>
+  <text x="541" y="142" textAnchor="middle" className="fill-fd-muted-foreground text-[10px]">几十万字</text>
+
+  <text x="16" y="198" className="fill-fd-foreground text-[11px] font-medium">难题上的表现</text>
+  <rect x="176" y="170" width="144" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <rect x="324" y="170" width="144" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <rect x="472" y="170" width="138" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <text x="248" y="204" textAnchor="middle" className="fill-fd-foreground text-[10px]">简单的活够用</text>
+  <text x="396" y="204" textAnchor="middle" className="fill-fd-foreground text-[10px]">多数的活够用</text>
+  <text x="541" y="204" textAnchor="middle" className="fill-fd-foreground text-[10px]">难的活才值</text>
+
+  <text x="16" y="254" className="fill-fd-foreground text-[11px] font-medium">同样一份活多贵</text>
+  <text x="16" y="270" className="fill-fd-muted-foreground text-[9px]">圆圈大小就是价钱差距</text>
+  <rect x="176" y="232" width="144" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <rect x="324" y="232" width="144" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <rect x="472" y="232" width="138" height="58" rx="6" className="fill-amber-500/12 stroke-amber-500/35" />
+  <circle cx="222" cy="261" r="4" className="fill-amber-500/85" />
+  <circle cx="366" cy="261" r="9" className="fill-amber-500/85" />
+  <circle cx="506" cy="261" r="14" className="fill-amber-500/85" />
+  <text x="236" y="265" className="fill-fd-foreground text-[10px]">1 份钱</text>
+  <text x="389" y="265" className="fill-fd-foreground text-[10px]">20 份钱</text>
+  <text x="534" y="265" className="fill-fd-foreground text-[10px]">100 份钱</text>
+</svg>
+</Figure>
+
+这张图里最该记住的是两件事。
+
+第一，**看图和记性这两项，三档已经基本拉平了。** 几年前大号才会看图、才能读长文档，现在小号也能。拿这两项去比各家，已经比不出什么。
+
+第二，**真正的差距在难题和价钱上，而且价钱差一百倍。** 所以挑档位比挑品牌重要得多。你每天用来改文案、整理会议记录的活，小号和中号就够了，上大号纯粹是多花钱。
+
+## 那各家之间呢
+
+三档的结构各家都差不多，剩下的差别落在三件事上，而且全都是上一课那三个测试能测出来的。
+
+| 差在哪 | 怎么体现 | 怎么试 |
+| --- | --- | --- |
+| **中文的语感** | 有的出来就是一股翻译腔和公文味，有的像人说的 | 上一课的测试 2 |
+| **肯不肯说不知道** | 有的老实说不确定，有的编得特别笃定 | 上一课的测试 3 |
+| **会不会先问你** | 信息不够时，有的追问，有的直接开始编 | 上一课的测试 1 |
+
+这三件事有个共同点：**榜单基本不测，但你一试就能感觉出来。** 这也是为什么这一课不报跑分。跑分测的是标准题，而你在意的是它写出来的中文顺不顺、靠不靠谱。
+
+至于能不能帮你动手办事，那不是模型大小的差别，是产品有没有接上你的邮箱和表格。这一点在[第 5 课](/docs/hook/lesson-05)讲过，Agent 和聊天工具的区别不在模型本身。
+
+## 还有一类你可能听说过的
+
+新闻里常说某家开源了模型。这里有个用词要分清：**多数情况是开放权重，不是开源。**
+
+打个比方。开源软件好比菜谱和原料全公开，你能照着做一遍。开放权重更像是餐厅把做好的菜给你带走，你能在家加热、切开、配着别的吃，但不会告诉你配方和食材哪来的。
+
+对你的实际影响有两点：
+
+- 这些模型可以装在公司自己的机器上跑，数据不出内网。所以一些对数据敏感的公司会选这条路
+- 跟它同名的那个网页版，能力常常不一样。同一个名字，下载下来的那份可能不会看图，窗口也更小
+
+这件事对普通人用不上，但在工作里听到同事讨论要不要自己部署，你知道他们在说什么，也知道该追问一句是哪个版本。
+
+## 常见问题
+
+<Accordions>
+<Accordion title="那到底哪家最强？">
+
+这个问题没有稳定答案。隔几个月就换一次座次，而且各家强的地方不一样。
+
+更有用的问题是：**我的那几件常做的活，哪家做得最顺？** 这个答案只有你自己试得出来，而且一旦试出来，能稳定用好几个月。
+
+</Accordion>
+<Accordion title="新版本出了要不要马上换？">
+
+不用。追新的收益通常远小于用熟一个的收益。
+
+值得换的信号只有一个：**你因为现在这个的某个毛病反复卡住过。** 卡住过才换，没卡住就别折腾，每次换工具你都要重新适应它的脾气。
+
+</Accordion>
+<Accordion title="上下文长度、参数量这些词要懂吗？">
+
+不用记名词，记两件事就够。
+
+上下文长度就是它一次能读多少内容，上面那张图的第二行。参数量跟你的实际体感关系很弱，可以直接忽略，看到广告里拿这个数字说事也不用在意。
+
+</Accordion>
+</Accordions>
+
+## 本课自测
+
+<Accordions>
+<Accordion title="别人说 A 家比 B 家强，你应该先问哪一句？">
+
+先问比的是哪一档。拿一家的大号跟另一家的小号比，结论没有意义。
+
+接着问第二句：你拿什么活比的。标准题上的结论不一定在你的活上成立。
+
+</Accordion>
+<Accordion title="你平时的活，该用哪一档？">
+
+多数日常文字活，中号甚至小号就够了。价钱差一百倍，而这些活在三档上的差别很小。
+
+把大号留给真正难的那几件事，这是最省钱也最省心的用法。
+
+</Accordion>
+<Accordion title="同事说我们公司要自己部署一个开源模型，你会追问什么？">
+
+追问是哪个版本。开放权重的那份和同名的网页版经常不是一套能力，视觉和长文档这些常常只有网页版才有。
+
+能问出这一句，说明你真懂这件事，而不是只听过名词。
+
+</Accordion>
+</Accordions>
+
+> **小结**：每家都有大中小三档，看图和记性三档已经拉平，真差距在难题表现和价钱上，而价钱差一百倍。各家之间的差别在中文语感、肯不肯说不知道、会不会先问你这三件事上，用上一课那三个测试就能试出来。**结论会过时，方法不会**，所以别记哪家最强，记这个框架。
+
+**下一课**：[第 11 课 · 三个五分钟零门槛小实验](/docs/hook/lesson-11)

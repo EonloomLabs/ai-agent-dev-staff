@@ -40,7 +40,7 @@
 | 12 | LangChain 生态 Adapter | 程序员进阶版 A4 |
 | 13–15 | Mastra Agent / Workflow / Memory / MCP / Server | 程序员基础版 |
 | 16 | 事件驱动异步 Agent | 程序员基础版 |
-| 17 | Runtime 平台化（程序员基础版最小实现，仅 Native / Mastra 双 Adapter；五 Runtime 全集与 exit drill → 程序员进阶版 A5，跨语言 Runtime → A10） | 双册 |
+| 17 | Runtime 平台化（程序员基础版最小实现，仅 Native / Mastra 双 Adapter；五个同进程 Adapter 全集与 exit drill → 程序员进阶版 A5，第六个跨语言 Runtime → A10） | 双册 |
 | 18–19 | Tracing 与 Eval（程序员基础版仅基本追踪 + 自动化回归测试；四层 Eval Center / 消融 / 置信区间全集 → 程序员进阶版附录 B / C） | 双册（程序员基础版精简） |
 | 20 | Security（程序员基础版仅基本权限沙箱与输入校验；完整攻击测试集与供应链治理 → 程序员进阶版附录 B） | 双册（程序员基础版精简） |
 | 21–22 | Multi-Agent、A2A 与平台互操作 | 程序员进阶版 A6 / A7 |

@@ -4,6 +4,13 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { Compare, Dialog, Figure, PromptCard, Spectrum, Turn } from './course';
+import {
+  ComputerUseTable,
+  HostedModelTable,
+  ModelsAsOf,
+  OpenWeightTable,
+  ServingTable,
+} from './models';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -15,9 +22,14 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab,
     Tabs,
     Compare,
+    ComputerUseTable,
     Dialog,
     Figure,
+    HostedModelTable,
+    ModelsAsOf,
+    OpenWeightTable,
     PromptCard,
+    ServingTable,
     Spectrum,
     Turn,
     ...components,

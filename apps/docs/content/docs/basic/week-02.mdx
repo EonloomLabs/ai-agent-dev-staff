@@ -78,6 +78,12 @@ interface ModelGateway {
 
 支持至少两个 Provider。
 
+然后加第三个：一个 OpenAI 兼容的本地端点。vLLM、SGLang、llama.cpp、Ollama 都暴露 `/v1/chat/completions`，所以这不需要任何新抽象，换个 baseURL 和 apiKey 就是一个新 Provider，可选方案见[模型地图](/docs/models)。
+
+加它的理由不是多凑一家，是这一个 Provider 会把你前面写的 capability 预检真正用上。本地端点经常缺结构化输出，工具调用常常只是提示词层面的模拟，并行工具调用更是普遍没有。云上两家的差异是细微的，本地这一家的差异是缺项，预检不做就会在 Agent 走了几十步之后才暴露。
+
+中文市场相当比例的 Agent 岗位是私有化交付，面试必问能不能脱离公网跑。这个 Provider 就是那道题的答案，成本是半小时。
+
 用同一输入集对两个 Provider 做配对测试，记录成功率、Schema 合规率、首 Token 延迟、总延迟、Token 与成本。禁止把 Provider 原始对象泄漏到业务层。
 
 ## 动手挑战
@@ -138,6 +144,8 @@ interface ModelGateway {
 2. `docs/model-gateway.md`：设计文档，说明 Provider 抽象边界、错误分类表、降级策略
 3. `docs/provider-comparison.md`：两个 Provider 的配对测试报告，六个指标的实测数据加你的选型结论
 
+`packages/model-gateway/` 仓库里没有，它是你这周的产出，不是链接失效，哪些包是仓库给的参考实现见[仓库给的包和你要交付的包](/docs/basic#仓库给的包和你要交付的包)。
+
 配对测试报告是这周最值钱的作品集素材，因为它证明你做过量化选型，而不是跟风。
 
 ## 面试考点
@@ -147,6 +155,7 @@ interface ModelGateway {
 - **「模型 API 超时了你怎么办？」**：不要只答重试。完整答法是分层：超时归一化 → 判断是否可重试（幂等性）→ 指数退避 → 熔断 → 降级到备用模型 → 最终失败时的用户可见错误。能把这条链路说完整，直接拉开和其他候选人的差距。
 - **「你怎么控制 AI 功能的成本？」**：这一周的答案是可观测（Token、延迟、成本全记录），后面第 5 周会补上下文预算，第 9 周补 Policy 层预算。面试时按这三层答。
 - **「为什么不直接用 LangChain 的 LLM 抽象？」**：答你需要 capability 预检和错误语义归一化，而通用抽象为了兼容所有 Provider 会把这两件事削平。注意态度要中立，不要显得为了造轮子而造轮子，重点讲你的具体需求。
+- **「能不能不连公网跑？」**：答开放权重模型加 OpenAI 兼容端点，你的 Gateway 多一个 Provider 就够。关键是补上后半句：本地端点的 capability 是缺项而不是细微差异，所以预检必须在请求前拦。能讲到这一层，说明你真接过而不只是听说过。
 - **手写题**：现场实现一个带超时和取消的流式包装函数。这道题高频，建议提前手写熟练。
 
 ## 复习与延伸
@@ -158,6 +167,7 @@ interface ModelGateway {
 - [Anthropic Messages API](https://docs.claude.com/en/api/messages)
 - [Anthropic Tool Use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
 - [Google Gemini API](https://ai.google.dev/gemini-api/docs)
+- [vLLM OpenAI 兼容服务](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html)，第三个 Provider 对着这页接
 
 **本仓库对应源码**
 

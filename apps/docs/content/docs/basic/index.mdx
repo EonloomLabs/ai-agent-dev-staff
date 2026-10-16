@@ -36,6 +36,36 @@ description: 就业上岗，约 10 周精简主线，交付可演示、可部署
 7. **面试考点**：这块内容在面试里怎么被问
 8. **复习与延伸**：官方文档，以及本仓库对应 package 的源码入口
 
+## 仓库给的包和你要交付的包
+
+每周页面里出现的 `packages/xxx/` 分两类，看清是哪一类再动手，不然会以为链接失效。
+
+**仓库已经给了的参考实现**，可以直接打开读，位置就在本仓库的 `packages/` 下。这些不是你的作业，它们的作用是让你写完自己那版之后有东西可对照。
+
+| 包 | 对应周次 | 它是什么 |
+| --- | --- | --- |
+| `packages/contracts/` | 全程 | 框架无关的稳定内核类型，`AgentEvent`、`ModelRequest`、`PolicyDecision` 等都在这里，你的实现应该依赖它而不是另起一套 |
+| `packages/tool-runtime/` | 第 3 周 | Tool Registry、Permission Gate、Sandbox 超时执行 |
+| `packages/harness-native/` | 第 4 周 | Native Agent Loop（observe-think-act）的参考实现 |
+| `packages/rag-kit/` | 第 5、6 周 | 内存向量库与余弦相似度检索，检索的最小形态 |
+| `packages/adapter-mastra/` | 第 7、8 周 | Mastra Agent OS 的适配层 |
+| `packages/eval-kit/` | 第 9 周 | 统一 `EvalCase` / `EvalResult` 的对照实验工具 |
+| `packages/runtime-agno/` | 第 9 周选做 | 跨语言跨进程 Runtime 的 TypeScript 侧骨架，深度在[进阶版 A10](/docs/advanced/a10-agno) |
+| `packages/harness-pi/`、`packages/adapter-langchain/`、`packages/adapter-langgraph/` | 程序员基础版不教 | 进阶版 A1 / A4 / A3 的材料，仓库里有，基础版不要求读 |
+
+**你自己要交付的包**，仓库里**没有**，是各周作业的产出。你在自己的仓库里建它们，名字照下表取，这样作品集的目录结构和课程说法对得上。
+
+| 包 | 哪一周交付 |
+| --- | --- |
+| `packages/model-gateway/` | 第 2 周 |
+| `packages/agent-core/`、`packages/context-engine/`、`packages/event-protocol/` | 第 4 周 |
+| `packages/session/`、`packages/prompt-registry/`、`packages/rag-pipeline/` | 第 5 周 |
+| `packages/retriever/`、`packages/rag-answer/` | 第 6 周 |
+| `packages/memory/`、`packages/job-center/` | 第 8 周 |
+| `packages/agent-registry/`、`packages/policy-engine/` | 第 9 周 |
+
+两类包会出现同名也会出现不同名，最容易看混的是第 4 周：你要交付的是 `packages/agent-core/`，仓库给的参考实现叫 `packages/harness-native/`，两个名字指的是同一件事。名字故意不一样，就是为了让你先自己写完再去对照，而不是照着抄一遍。第 2 周的 `model-gateway` 和第 5 周的 `context-engine` 同理，仓库里找不到不是链接坏了，是还没有被你写出来。
+
 ## 课表（约 10 周）
 
 | 周次 | 主题 | 核心产出 |

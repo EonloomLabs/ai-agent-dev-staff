@@ -6,14 +6,16 @@ import {
   GraduationCap,
   Rocket,
 } from 'lucide-react';
+import { courseFacts } from '@/lib/shared';
 
+// 周期、课数、页数这类数字不要在本文件里硬写，一律从 lib/shared.ts 的
+// courseFacts 读，否则课程改版后首页会悄悄过期。
 const products = [
   {
     href: '/docs/hook',
     icon: <Sparkles />,
     title: 'AI 小白科普版',
-    description:
-      '写给完全不懂技术的你——8 节小课看懂 AI 和 AI Agent 到底是什么，不教编程，只求讲透。',
+    description: `写给完全不懂技术的你。${courseFacts.hook.lessonCount} 节小课看懂 AI 和 AI Agent 到底是什么，不教编程，只求讲透。`,
     tag: '零基础 · 科普',
   },
   {
@@ -27,7 +29,7 @@ const products = [
   {
     href: '/docs/basic',
     icon: <GraduationCap />,
-    title: '基础版',
+    title: '程序员基础版',
     description:
       '就业上岗课程，交付可演示、可部署的 Agent OS，目标是找到一份 AI Agent 开发工程师的工作。',
     tag: '工程师 · 就业',
@@ -35,7 +37,7 @@ const products = [
   {
     href: '/docs/advanced',
     icon: <Rocket />,
-    title: '进阶版',
+    title: '程序员进阶版',
     description:
       'Senior / Staff 竞争力：Pi 源码精读、多框架配对、Runtime 平台化、Multi-Agent、A2A。',
     tag: '工程师 · 进阶',
@@ -48,7 +50,7 @@ export default function HomePage() {
       <section className="flex flex-col items-center text-center gap-4 px-4 pt-16 pb-10 max-w-2xl">
         <h1 className="text-3xl md:text-4xl font-bold">AI Agent 课程体系</h1>
         <p className="text-fd-muted-foreground text-base md:text-lg">
-          从"完全不懂技术"到"AI Agent 开发工程师"，四条产品线覆盖不同起点和目标——
+          从完全不懂技术到 AI Agent 开发工程师，四条产品线覆盖不同起点和目标。
           按自己现在所在的位置选一条路径开始，不需要从头读到尾。
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-2">
@@ -62,7 +64,7 @@ export default function HomePage() {
             href="/docs/basic"
             className="rounded-full border border-fd-border px-5 py-2 text-sm font-medium"
           >
-            想转行做工程师？看基础版课表
+            想转行做工程师？看程序员基础版课表
           </Link>
         </div>
       </section>
@@ -93,7 +95,8 @@ export default function HomePage() {
         <ol className="flex flex-col gap-3 text-sm text-fd-muted-foreground">
           <li>
             <strong className="text-fd-foreground">完全没接触过 AI</strong> → 先看
-            《AI 小白科普版》，10 分钟建立"AI 和 AI Agent"的基本认知。
+            《AI 小白科普版》，{courseFacts.hook.readingTime}建立 AI 和 AI Agent
+            的基本认知。
           </li>
           <li>
             <strong className="text-fd-foreground">日常工作想用上 AI，但不是程序员</strong> →
@@ -101,11 +104,12 @@ export default function HomePage() {
           </li>
           <li>
             <strong className="text-fd-foreground">想转行做 AI Agent 开发工程师</strong> →
-            从《基础版》开始，约 19 周搭出一个可上线的 Agent OS，作为求职作品集。
+            从《程序员基础版》开始，约 {courseFacts.basic.weekCount} 周搭出一个可上线的
+            Agent OS，作为求职作品集。
           </li>
           <li>
             <strong className="text-fd-foreground">已有基础，想要 Senior / Staff 竞争力</strong> →
-            完成基础版主线后接《进阶版》，补齐 Pi 源码、多框架配对与平台化能力。
+            完成程序员基础版主线后接《程序员进阶版》，补齐 Pi 源码、多框架配对与平台化能力。
           </li>
         </ol>
       </section>
